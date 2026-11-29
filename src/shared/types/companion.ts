@@ -28,6 +28,8 @@ export interface UserSummary {
   id: number
   nickname: string
   pictureUrl?: string | null
+  /** The emoji chosen instead of a photo: drawn before the photo. */
+  avatarEmoji?: string | null
   /** Self-introduction written on My Page. */
   bio?: string | null
 }

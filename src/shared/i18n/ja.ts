@@ -1143,6 +1143,30 @@ export const ja = {
     // A title or venue that is too long for its line in the share image.
     shareImageCut: (text: string) => `${text}…`,
   },
+  // The emoji a person shows instead of a profile photo (src/shared/ui/EmojiAvatar.tsx).
+  avatarEmoji: {
+    // What a screen reader says for the avatar.
+    label: (name: string) => `アイコン：${name}`,
+    // The set to choose from on My Page (in this order), each with its spoken name.
+    names: {
+      '🐱': 'ねこ',
+      '🐶': 'いぬ',
+      '🐰': 'うさぎ',
+      '🐻': 'くま',
+      '🐼': 'パンダ',
+      '🦊': 'きつね',
+      '🐧': 'ペンギン',
+      '🐥': 'ひよこ',
+      '🚃': '電車',
+      '🚅': '新幹線',
+      '🛫': '飛行機',
+      '🎫': 'きっぷ',
+      '🧳': 'スーツケース',
+      '📷': 'カメラ',
+      '🌸': 'さくら',
+      '🍙': 'おにぎり',
+    },
+  },
   // My Page (S15: src/features/mypage/MyPageScreen.tsx).
   myPage: {
     // Screen name for screen readers in the states without the visible heading.
@@ -1158,6 +1182,10 @@ export const ja = {
       changePhoto: 'プロフィール写真を変える',
       photoChanging: '写真を変更中…',
       photoFailed: '写真を変えられませんでした。もう一度お試しください。',
+      emojiAdd: 'アイコンを絵文字にする',
+      emojiChange: 'アイコンの絵文字を変える',
+      emojiTitle: 'アイコンにする絵文字を選ぶ',
+      emojiRemove: '絵文字を外す',
       bioAdd: '自己紹介を書く（趣味や好きなこと）',
       editBio: '自己紹介を編集',
       bioLabel: '自己紹介（200文字まで）',

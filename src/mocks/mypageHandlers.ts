@@ -19,6 +19,11 @@ const NAME_MAX_LENGTH = 50
 let changedBio = ''
 // The profile photo PATCH /me set in this visit; null: none.
 let changedPicture: string | null = null
+// The avatar emoji PATCH /me set in this visit; null: none.
+let changedEmoji: string | null = null
+// One emoji, with the pieces that join or colour it.
+const ONE_EMOJI =
+  /^\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*$/u
 const BIO_MAX_LENGTH = 300
 
 function parsePositiveInt(value: string | null, fallback: number) {
@@ -39,13 +44,15 @@ export const mypageHandlers = [
       provider: 'line',
       nickname: changedNickname ?? (mypageLongName() ? LONG_NICKNAME : 'ゆい'),
       profileImage: changedPicture,
+      avatarEmoji: changedEmoji,
       bio: changedBio,
     }
     return HttpResponse.json(user)
   }),
 
-  // `displayName` (1 to 50 characters), `bio` (up to 300) and `pictureUrl` are read; a field
-  // that is not sent stays. A name that contains "error" fails with a 500, to see the failed save.
+  // `displayName` (1 to 50 characters), `bio` (up to 300), `pictureUrl` and `avatarEmoji` (one
+  // emoji, or null to take it off) are read; a field that is not sent stays. A name that contains
+  // "error" fails with a 500, to see the failed save.
   http.patch('/api/me', async ({ request }) => {
     await mockDelay()
     const userId = currentUserId(request)
@@ -54,11 +61,13 @@ export const mypageHandlers = [
       displayName?: unknown
       bio?: unknown
       pictureUrl?: unknown
+      avatarEmoji?: unknown
     } | null
     const name = body?.displayName
     const bio = body?.bio
     const picture = body?.pictureUrl
-    if (name === undefined && bio === undefined && picture === undefined) {
+    const emoji = body?.avatarEmoji
+    if (name === undefined && bio === undefined && picture === undefined && emoji === undefined) {
       return errorResponse(400, 'VALIDATION_ERROR', 'nothing to change')
     }
     if (
@@ -70,17 +79,26 @@ export const mypageHandlers = [
     if (bio !== undefined && (typeof bio !== 'string' || bio.length > BIO_MAX_LENGTH)) {
       return errorResponse(400, 'VALIDATION_ERROR', 'bio: up to 300 characters')
     }
+    if (
+      emoji !== undefined &&
+      emoji !== null &&
+      !(typeof emoji === 'string' && ONE_EMOJI.test(emoji))
+    ) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'avatarEmoji: one emoji or null', 'avatarEmoji')
+    }
     if (typeof name === 'string' && name.includes('error')) {
       return errorResponse(500, 'INTERNAL_ERROR', 'mock failure')
     }
     if (typeof name === 'string') changedNickname = name
     if (typeof bio === 'string') changedBio = bio
     if (typeof picture === 'string') changedPicture = picture
+    if (typeof emoji === 'string' || emoji === null) changedEmoji = emoji
     const user: User = {
       id: userId,
       provider: 'line',
       nickname: changedNickname ?? (mypageLongName() ? LONG_NICKNAME : 'ゆい'),
       profileImage: changedPicture,
+      avatarEmoji: changedEmoji,
       bio: changedBio,
     }
     return HttpResponse.json(user)

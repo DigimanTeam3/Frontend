@@ -27,8 +27,13 @@ export function useUpdateProfileMutation() {
   const queryClient = useQueryClient()
   return useMutation({
     // Only the fields that are given change.
-    mutationFn: (patch: { displayName?: string; bio?: string; pictureUrl?: string }) =>
-      apiClient<User>('/me', { method: 'PATCH', body: JSON.stringify(patch) }),
+    mutationFn: (patch: {
+      displayName?: string
+      bio?: string
+      pictureUrl?: string
+      /** One emoji; null takes it off. */
+      avatarEmoji?: string | null
+    }) => apiClient<User>('/me', { method: 'PATCH', body: JSON.stringify(patch) }),
     onSuccess: (user) => queryClient.setQueryData(queryKeys.me.profile(), user),
   })
 }

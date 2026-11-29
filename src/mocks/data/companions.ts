@@ -16,10 +16,11 @@ const users: Record<number, UserSummary> = {
   1: { id: 1, nickname: 'りん' },
   // Proposed to the backend: the self-introduction. さき and そら have none.
   11: { id: 11, nickname: 'ゆい', bio: 'ソウル2年目。カフェめぐりと写真が好きです。' },
-  12: { id: 12, nickname: 'さき' },
+  12: { id: 12, nickname: 'さき', avatarEmoji: '🚃' },
   13: {
     id: 13,
     nickname: 'みほ',
+    avatarEmoji: '🐱',
     bio: 'ワーホリで来て3か月です。韓国語は勉強中。展示とK-POPが好き！',
   },
   14: { id: 14, nickname: 'はるな', bio: '語学堂に通っています。食べ歩きが趣味です。' },
