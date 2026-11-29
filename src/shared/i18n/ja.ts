@@ -1088,7 +1088,7 @@ export const ja = {
       empty: '参加したイベントはまだありません。',
       // Link under an event: the next step of that visit.
       next: {
-        checkIn: '到着チェックへ',
+        checkIn: '改札へ',
         missions: 'ミッションへ',
         card: 'カードを見る',
       },
