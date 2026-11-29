@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick, type TrackableEvent } from '@/shared/lib/analytics'
 
 // Fixed bottom bar: entrances to S07 (write a companion post) and S09 (arrival check).
 // It sits over the tab bar on this screen, as in the Figma S05 frame.
-export function EventDetailCta({ eventId }: { eventId: number }) {
+export function EventDetailCta({ event }: { event: TrackableEvent }) {
+  const eventId = event.id
   const t = ja.eventDetail
 
   return (
@@ -21,6 +23,7 @@ export function EventDetailCta({ eventId }: { eventId: number }) {
         </Link>
         <Link
           to={`/events/${eventId}/check-in`}
+          onClick={() => trackClick(event, 'detail')}
           className="flex h-[52px] flex-1 items-center justify-center rounded-[14px] bg-gate px-5 text-[15px] font-bold text-ink"
         >
           {t.checkIn}

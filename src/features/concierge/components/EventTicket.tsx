@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import { serial, ticketPeriod } from '@/features/concierge/lib/format'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick } from '@/shared/lib/analytics'
+import { useImpression } from '@/shared/lib/useImpression'
 import type { ConciergeEventCategory, ConciergeRecommendation } from '@/shared/types/concierge'
 import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
@@ -32,9 +34,12 @@ export function EventTicket({ recommendation, revealDelay }: EventTicketProps) {
   const style = known ? CATEGORY_STYLE[event.category] : OTHER_STYLE
   const category = known ? t.category[event.category] : t.otherCategory
   const venue = event.venueNameJa ?? event.venueName
+  const impressionRef = useImpression<HTMLElement>(event, 'concierge')
+  const onDetail = () => trackClick(event, 'concierge')
 
   return (
     <article
+      ref={impressionRef}
       aria-label={event.titleJa ?? event.title}
       className={`relative overflow-hidden rounded-xl ${style.paper} text-ink shadow-[0_1px_0_rgba(30,34,48,0.08),0_6px_16px_-10px_rgba(30,34,48,0.45)]`}
     >
@@ -55,7 +60,7 @@ export function EventTicket({ recommendation, revealDelay }: EventTicketProps) {
           </div>
 
           <h3 className="mt-2 font-mincho text-[20px] leading-[1.3] font-extrabold">
-            <Link to={`/events/${event.id}`} className="grid">
+            <Link to={`/events/${event.id}`} onClick={onDetail} className="grid">
               {event.titleJa ? (
                 <>
                   <span
@@ -132,6 +137,7 @@ export function EventTicket({ recommendation, revealDelay }: EventTicketProps) {
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             to={`/events/${event.id}`}
+            onClick={onDetail}
             className="flex min-h-10 items-center rounded-full bg-ink px-4 text-[13px] font-bold text-surface transition-transform duration-150 ease-out active:scale-[0.97]"
           >
             {t.detail}

@@ -7,6 +7,8 @@ import { homeCategoryLabel, ticketCategory } from '@/features/events/lib/popup'
 import { ticketDate, ticketNumber } from '@/features/events/lib/ticketText'
 import { TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick } from '@/shared/lib/analytics'
+import { useImpression } from '@/shared/lib/useImpression'
 import type { EventSummary } from '@/shared/types/event'
 import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
@@ -72,15 +74,20 @@ export function EventTicket({ event }: EventTicketProps) {
   const color = TICKET_COLORS[kind]
   const [ref, seen] = useSeenOnce<HTMLAnchorElement>(0.6)
   const venue = preferJa(event.venueNameJa, event.venueName)
+  const impressionRef = useImpression<HTMLElement>(event, 'home')
 
   return (
     <Link
       ref={ref}
       to={`/events/${event.id}`}
+      onClick={() => trackClick(event, 'home')}
       className={`relative flex min-h-[196px] overflow-hidden rounded-[10px] shadow-[0_2px_10px_rgba(26,29,38,0.08)] outline-offset-2 transition-transform duration-150 ease-out active:scale-[0.99] ${color.paper}`}
     >
       <PaperGrain />
-      <article className="relative flex min-w-0 flex-1 flex-col gap-2 py-3.5 pr-3 pl-4">
+      <article
+        ref={impressionRef}
+        className="relative flex min-w-0 flex-1 flex-col gap-2 py-3.5 pr-3 pl-4"
+      >
         <div className="flex items-center gap-2">
           <p
             className={`flex shrink-0 items-center gap-1.5 rounded-[2px] py-1 pr-2.5 pl-1.5 leading-[1.4] whitespace-nowrap ${color.text}`}

@@ -6,6 +6,7 @@ export const paths = {
   map: () => '/map',
   concierge: () => '/concierge',
   eventDetail: (eventId: number) => `/events/${eventId}`,
+  brand: (brandId: number) => `/brands/${brandId}`,
   checkIn: (eventId: number) => `/events/${eventId}/check-in`,
   badge: (eventId: number) => `/events/${eventId}/badge`,
   missions: (eventId: number) => `/events/${eventId}/missions`,

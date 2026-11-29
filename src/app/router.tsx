@@ -40,6 +40,10 @@ export const router = createBrowserRouter([
           import('@/pages/CompanionListPage').then((m) => ({ Component: m.CompanionListPage })),
       },
       {
+        path: 'brands/:brandId', // S21
+        lazy: () => import('@/pages/BrandPage').then((m) => ({ Component: m.BrandPage })),
+      },
+      {
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
       },

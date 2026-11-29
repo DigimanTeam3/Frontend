@@ -356,6 +356,7 @@ export const eventDetails: MockEventDetail[] = [
     description: '인기 캐릭터 굿즈와 포토존을 만날 수 있는 기간 한정 팝업스토어입니다.',
     descriptionJa:
       '人気キャラクターのグッズとフォトスポットがある期間限定のポップアップストアです。',
+    brandId: 1, // S21 brand page (mocks/data/brands.ts)
   },
 ]
 
