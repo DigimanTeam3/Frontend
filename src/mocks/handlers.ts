@@ -4,6 +4,7 @@ import { companionHandlers } from '@/mocks/companionHandlers'
 import { companionTalkHandlers } from '@/mocks/companionTalkHandlers'
 import { conciergeHandlers } from '@/mocks/conciergeHandlers'
 import { badgeHandlers } from '@/mocks/badgeHandlers'
+import { brandHandlers } from '@/mocks/brandHandlers'
 import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
 import { favoriteHandlers } from '@/mocks/favoriteHandlers'
@@ -224,4 +225,5 @@ export const handlers = [
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
+  ...brandHandlers,
 ]
