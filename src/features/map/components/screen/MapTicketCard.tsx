@@ -94,16 +94,16 @@ export function MapTicketCard({ event, selected }: MapTicketCardProps) {
           </p>
         </div>
 
-        <dl className="flex gap-4">
+        <dl className="flex gap-3">
           <div className="shrink-0">
-            <dt className="font-mono text-[8px] tracking-[0.14em] text-ink-muted">{t.dateCode}</dt>
+            <dt className="font-mono text-[9px] tracking-[0.14em] text-ink-muted">{t.dateCode}</dt>
             <dd className="font-mono text-xs font-semibold whitespace-nowrap text-ink">
               {ticketPeriod(event.startDate, event.endDate)}
             </dd>
           </div>
           <div className={`min-w-0 ${event.isFree ? 'pr-11' : ''}`}>
-            <dt className="font-mono text-[8px] tracking-[0.14em] text-ink-muted">{t.venueCode}</dt>
-            <dd className="truncate text-xs font-bold text-ink">
+            <dt className="font-mono text-[9px] tracking-[0.14em] text-ink-muted">{t.venueCode}</dt>
+            <dd className="truncate text-[13px] font-bold text-ink">
               {preferJa(event.venueNameJa, event.venueName)}
             </dd>
           </div>
