@@ -591,6 +591,8 @@ export const ja = {
       title: 'ブランドが見つかりません',
       body: 'リンクが正しいか、もう一度ご確認ください。',
     },
+    // Link on the event detail (S05) when the event has a brand.
+    fromEvent: 'ブランドページへ',
   },
   // Shared loading / empty / error block (C9: src/shared/ui/State.tsx).
   state: {
