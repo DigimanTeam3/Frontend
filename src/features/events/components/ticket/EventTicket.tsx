@@ -36,7 +36,7 @@ function useSeenOnce<T extends Element>(threshold: number) {
 }
 
 // Feedback (11/29): DATE and VENUE were too small to read. They are printed as label rows
-// (label, then value) so the venue gets the whole width and up to two lines.
+// (label, then value) so the venue gets the whole width.
 function Field({
   label,
   value,
@@ -60,7 +60,7 @@ function Field({
       </dt>
       <dd
         lang={lang}
-        className={`text-sm/[1.35] font-semibold break-words ${row ? (lines === 1 ? 'line-clamp-1' : 'line-clamp-2') : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
+        className={`text-sm/[1.2] font-semibold break-words ${row ? (lines === 1 ? 'line-clamp-1' : 'line-clamp-2') : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
       >
         {spoken ? (
           <>
@@ -124,7 +124,7 @@ export function EventTicket({ event }: EventTicketProps) {
       <PaperGrain />
       <article
         ref={impressionRef}
-        className="relative flex min-w-0 flex-1 flex-col gap-2 py-3.5 pr-3 pl-4"
+        className="relative flex min-w-0 flex-1 flex-col gap-2 py-3 pr-3 pl-4"
       >
         <div className="flex items-center gap-2">
           <p
@@ -161,9 +161,12 @@ export function EventTicket({ event }: EventTicketProps) {
           animate={onFirstScreen}
         />
 
-        <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 gap-y-1 pr-1">
-          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} row />
-          <Field label={t.venue} value={venue} row />
+        {/* One line each (DATE, VENUE, HOST), close together: with two-line venues and the host
+            row the ticket had grown taller than the 196px it had before the text was enlarged.
+            Three rows now fit in that height. The full venue name is on the event page. */}
+        <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 pr-1">
+          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} row lines={1} />
+          <Field label={t.venue} value={venue} row lines={1} />
           {/* Usability test (11/29): the organizer was hard to notice on home. One line, so
               that a long name does not change the height of the ticket. */}
           {organizer && (
