@@ -200,9 +200,19 @@ export const ja = {
     companions: '一緒に行く人を探す',
     companionCount: (count: number) => `${count}件`,
     noCompanions: 'まだ募集はありません。最初の募集を書いてみませんか？',
-    checkInHint: '会場に着いたら改札できます。',
+    // Line above the bottom buttons, by event status (src/shared/lib/eventText.ts).
+    checkInHint: {
+      upcoming: '開催日になると改札できます。',
+      ongoing: '会場に着いたら改札できます。',
+      ended: 'このイベントは終了しました。',
+    },
     writeRecruit: '募集を書く',
     checkIn: '改札する',
+    // The gate button when it cannot be pressed.
+    checkInClosed: {
+      upcoming: '開催前',
+      ended: '終了',
+    },
     notFound: 'イベントが見つかりません',
     notFoundHint: '終了したか、URLが間違っている可能性があります。',
   },
