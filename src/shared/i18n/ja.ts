@@ -995,6 +995,12 @@ export const ja = {
     },
     bookmarks: {
       title: 'ブックマーク',
+      // Button on a row: takes the event out of the list. The line that follows offers it back.
+      remove: '外す',
+      removeLabel: (title: string) => `${title} をブックマークから外す`,
+      removed: (title: string) => `「${title}」を外しました。`,
+      undo: '元に戻す',
+      changeFailed: 'ブックマークを変更できませんでした。もう一度お試しください。',
       empty: {
         title: 'ブックマークはまだありません',
         body: 'イベント詳細の右上のボタンで追加できます。',
