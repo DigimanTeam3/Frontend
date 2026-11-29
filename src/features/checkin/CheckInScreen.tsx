@@ -121,5 +121,12 @@ function CheckInFlow({ event, initialParticipation }: CheckInFlowProps) {
       />
     )
   }
-  return <CheckInIntro radiusM={venueRadiusM(event)} busy={busy} onStart={start} />
+  return (
+    <CheckInIntro
+      radiusM={venueRadiusM(event)}
+      venue={event.lat !== null && event.lng !== null ? { lat: event.lat, lng: event.lng } : null}
+      busy={busy}
+      onStart={start}
+    />
+  )
 }

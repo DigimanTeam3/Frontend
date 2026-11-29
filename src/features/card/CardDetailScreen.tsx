@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { useBlocker, useLocation, useNavigate, useParams } from 'react-router'
 import { useCardQuery } from '@/features/card/api'
 import { CardDetail } from '@/features/card/components/CardDetail'
+import { useMyCardsQuery } from '@/shared/api/cards'
 import { ja } from '@/shared/i18n/ja'
 import { apiErrorCode } from '@/shared/api/errors'
 import { parseIdParam, paths } from '@/shared/lib/paths'
@@ -49,6 +50,7 @@ export function CardDetailScreen() {
   useBackLeadsHome((location.state as { justMade?: unknown } | null)?.justMade === true)
   const cardId = parseIdParam(useParams().cardId)
   const cardQuery = useCardQuery(cardId)
+  const cardsQuery = useMyCardsQuery(cardId !== null)
   const { cardDetail: copy } = ja
 
   // The states without the card have no content of their own under the heading.
@@ -57,7 +59,19 @@ export function CardDetailScreen() {
   if (cardQuery.data) {
     // Checked before the error states: a failed background refetch must not close a card that
     // is already on screen.
-    content = <CardDetail key={cardQuery.data.id} card={cardQuery.data} />
+    // My other cards, newest first like My Page: the ones beside this card can be opened from it.
+    const mine = cardsQuery.data?.items.toSorted(
+      (a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id,
+    )
+    const index = mine?.findIndex((card) => card.id === cardQuery.data.id) ?? -1
+    content = (
+      <CardDetail
+        key={cardQuery.data.id}
+        card={cardQuery.data}
+        newerCardId={index > 0 ? mine?.[index - 1]?.id : undefined}
+        olderCardId={index >= 0 ? mine?.[index + 1]?.id : undefined}
+      />
+    )
   } else if (
     cardId === null ||
     // FORBIDDEN: the card belongs to another user. Retrying cannot help, so it reads as not found.

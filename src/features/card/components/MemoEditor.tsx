@@ -10,6 +10,8 @@ export interface MemoEditorProps {
   card: ExperienceCard
   onSaved: () => void
   onCancel: () => void
+  /** What I wrote for a text mission of this event: offered as a start while the memo is empty. */
+  suggestion?: string
 }
 
 // The counter shows text.length (UTF-16 units), which is what maxLength limits.
@@ -19,7 +21,7 @@ type ErrorKey = keyof typeof ja.cardDetail.memoErrors
 
 // The memo of the card as a form (S14, after "メモを編集"): textarea with a counter, save and
 // cancel. A failed save keeps the text for another try.
-export function MemoEditor({ card, onSaved, onCancel }: MemoEditorProps) {
+export function MemoEditor({ card, onSaved, onCancel, suggestion }: MemoEditorProps) {
   const { cardDetail: copy } = ja
   const textId = useId()
   const counterId = useId()
@@ -72,6 +74,18 @@ export function MemoEditor({ card, onSaved, onCancel }: MemoEditorProps) {
       <p id={counterId} className="text-xs leading-normal text-ink-faint">
         {copy.memoCounter(text.length, MEMO_MAX_LENGTH)}
       </p>
+      {suggestion && text.trim() === '' && (
+        <button
+          type="button"
+          onClick={() => {
+            setText(suggestion.slice(0, MEMO_MAX_LENGTH))
+            field.current?.focus()
+          }}
+          className="self-start rounded-full border border-gate px-3 py-1.5 text-xs leading-normal font-bold text-gate-ink"
+        >
+          {copy.useMissionText}
+        </button>
+      )}
       {errorKey && (
         <p
           role="alert"
