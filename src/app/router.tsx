@@ -126,6 +126,11 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <p className="p-4 text-ink-muted">{ja.common.loading}</p>,
     children: [
       // No partner login needed
+      {
+        path: 'login', // S22
+        lazy: () =>
+          import('@/pages/PartnerLoginPage').then((m) => ({ Component: m.PartnerLoginPage })),
+      },
       // S26 'apply' goes here.
 
       // Partner login needed

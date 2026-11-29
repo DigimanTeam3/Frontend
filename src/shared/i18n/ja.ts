@@ -1053,5 +1053,26 @@ export const ja = {
       body: 'アドレスが正しいか、もう一度ご確認ください。',
       back: 'イベント一覧へ',
     },
+    login: {
+      title: 'パートナーログイン',
+      lead: '主催者さま向けの管理画面です。来場レポートとイベントの状況を確認できます。',
+      email: 'メールアドレス',
+      password: 'パスワード',
+      showPassword: 'パスワードを表示',
+      hidePassword: 'パスワードを隠す',
+      submit: 'ログイン',
+      submitting: 'ログイン中…',
+      // Client-side checks, and the `field` of a 400 answer.
+      emailRequired: 'メールアドレスを入力してください。',
+      emailInvalid: 'メールアドレスの形式が正しくありません。',
+      passwordRequired: 'パスワードを入力してください。',
+      invalidCredentials: 'メールアドレスかパスワードが違います。',
+      rateLimited: (seconds: number) =>
+        `ログインの試行が多すぎます。${seconds}秒後にもう一度お試しください。`,
+      expired: 'ログインの有効期限が切れました。もう一度ログインしてください。',
+      loggedOut: 'ログアウトしました。',
+      apply: '掲載をご検討中の方は',
+      applyLink: 'プランとお問い合わせ',
+    },
   },
 } as const
