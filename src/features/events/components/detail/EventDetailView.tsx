@@ -6,6 +6,7 @@ import globeIcon from '@/features/events/assets/globe.svg'
 import { EventHero } from '@/features/events/components/detail/EventHero'
 import { EventInfoTicket } from '@/features/events/components/detail/EventInfoTicket'
 import { EventTags } from '@/features/events/components/detail/EventTags'
+import { JA_TITLE_BREAK } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventDetail } from '@/shared/types/event'
 
@@ -32,7 +33,12 @@ export function EventDetailView({ event }: { event: EventDetail }) {
         <EventTags event={event} />
 
         <header className="flex flex-col gap-1">
-          <h1 lang={titleIsOriginal ? 'ko' : undefined} className="text-[22px]/[1.4] font-bold">
+          {/* Breaks between phrases, not inside a word, and keeps the lines even (no one-letter
+              last line). Korean keeps words whole. */}
+          <h1
+            lang={titleIsOriginal ? 'ko' : undefined}
+            className={`text-[22px]/[1.4] font-bold text-balance ${titleIsOriginal ? 'break-keep' : JA_TITLE_BREAK}`}
+          >
             {title}
           </h1>
           <p className="flex flex-wrap items-center gap-1.5 text-xs/normal text-ink-muted">

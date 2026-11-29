@@ -1,8 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/shared/api/client'
+import { ApiError } from '@/shared/api/errors'
 import { getMyBadges } from '@/shared/api/badges'
 import { queryKeys } from '@/shared/api/queryKeys'
-import type { EventListItem } from '@/shared/types/event'
+import type { EventListItem, FavoriteResponse } from '@/shared/types/event'
 import type { MyCompanion, MyParticipation, MySummary, User } from '@/shared/types/me'
 import type { Page } from '@/shared/types/page'
 
@@ -15,6 +16,19 @@ export function useMeQuery() {
   return useQuery({
     queryKey: queryKeys.me.profile(),
     queryFn: () => apiClient<User>('/me'),
+  })
+}
+
+/**
+ * Changes my display name (PATCH /me takes 1 to 50 characters as `displayName`). The answer is
+ * the whole profile, so the screen shows the new name without asking again.
+ */
+export function useUpdateProfileMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (displayName: string) =>
+      apiClient<User>('/me', { method: 'PATCH', body: JSON.stringify({ displayName }) }),
+    onSuccess: (user) => queryClient.setQueryData(queryKeys.me.profile(), user),
   })
 }
 
@@ -61,6 +75,44 @@ export function useMyFavoritesQuery() {
     queryFn: () => {
       const query = new URLSearchParams({ page: '1', size: String(FAVORITE_PAGE_SIZE) })
       return apiClient<Page<EventListItem>>(`/me/favorites?${query}`)
+    },
+  })
+}
+
+/**
+ * Takes an event out of my bookmarks (`on: false`) or puts it back (`on: true`), from the list on
+ * My Page. The list changes at once and is put back when the request fails; afterwards it is
+ * read again, so it ends in the server's order. Both calls can be repeated safely on the server.
+ */
+export function useSetFavoriteMutation() {
+  const queryClient = useQueryClient()
+  const listKey = queryKeys.me.favorites()
+
+  return useMutation({
+    mutationFn: ({ event, on }: { event: EventListItem; on: boolean }) =>
+      apiClient<FavoriteResponse>(`/events/${event.id}/favorite`, {
+        method: on ? 'POST' : 'DELETE',
+      }),
+    onMutate: async ({ event, on }) => {
+      await queryClient.cancelQueries({ queryKey: listKey })
+      const list = queryClient.getQueryData<Page<EventListItem>>(listKey)
+      if (list) {
+        const others = list.items.filter((item) => item.id !== event.id)
+        const items = on ? [event, ...others] : others
+        const total = list.total + items.length - list.items.length
+        queryClient.setQueryData(listKey, { ...list, items, total })
+      }
+      return { list }
+    },
+    onError: (error, _change, context) => {
+      // A 401 has signed the user out and cleared the cache: do not put their data back.
+      if (error instanceof ApiError && error.status === 401) return
+      if (context?.list) queryClient.setQueryData(listKey, context.list)
+    },
+    onSettled: (_result, _error, { event }) => {
+      void queryClient.invalidateQueries({ queryKey: listKey })
+      // The event page (S05) shows the same bookmark on its button: it reads it again.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.events.detail(event.id, true) })
     },
   })
 }

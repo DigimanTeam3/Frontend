@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { PaperGrain } from '@/features/events/components/ticket/ticketParts'
 import { categoryLabel, preferJa } from '@/features/events/lib/eventText'
 import { ticketDate } from '@/features/events/lib/ticketText'
-import { TICKET_COLORS } from '@/features/events/lib/ticketStyle'
+import { FREE_STAMP, JA_TITLE_BREAK, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventListItem } from '@/shared/types/event'
 import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
@@ -31,7 +31,7 @@ export function SearchResultCard({ event, to }: { event: EventListItem; to: stri
         </p>
         <h2
           lang={hasJa ? undefined : 'ko'}
-          className={`line-clamp-2 text-[17px]/[1.35] ${hasJa ? 'font-mincho font-extrabold [word-break:auto-phrase]' : 'font-serif font-bold break-keep'}`}
+          className={`line-clamp-2 text-[17px]/[1.35] ${hasJa ? `font-mincho font-extrabold ${JA_TITLE_BREAK}` : 'font-serif font-bold break-keep'}`}
         >
           {hasJa ? event.titleJa : event.title}
         </h2>
@@ -50,7 +50,7 @@ export function SearchResultCard({ event, to }: { event: EventListItem; to: stri
       <div className="relative flex w-16 shrink-0 items-center justify-center pr-2">
         {event.isFree ? (
           <span
-            className={`flex size-12 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 ${color.border} ${color.text}`}
+            className={`flex size-12 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 ${FREE_STAMP}`}
           >
             <span className="font-mincho text-[13px]/[1.1] font-extrabold">
               {ja.ticket.freeStamp}

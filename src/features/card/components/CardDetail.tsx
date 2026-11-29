@@ -1,12 +1,15 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
+import { useUpdateCardMutation } from '@/features/card/api'
 import { CardInfo } from '@/features/card/components/CardInfo'
 import { ShareImagePreview } from '@/features/card/components/ShareImagePreview'
 import { CardStickers } from '@/shared/ui/CardStickers'
+import { missionStickersOf, readMissionStickers } from '@/shared/lib/missionStickerPlacements'
 import { detailStickers, fromSavedPlacements } from '@/shared/lib/stickers'
 import { useStickerStore } from '@/shared/stores/stickerStore'
 import { useShareCard } from '@/features/card/useShareCard'
+import { uploadImage } from '@/shared/api/uploadImage'
 import { ja } from '@/shared/i18n/ja'
 import { paths } from '@/shared/lib/paths'
 import { polaroidCardText } from '@/shared/lib/polaroidCardText'
@@ -23,19 +26,48 @@ export interface CardDetailProps {
 // shared 52px / 15px size classes whatever their order in the stylesheet.
 const ACTION_SIZE = 'h-[54px]! flex-1 text-base!'
 
-// The loaded screen (Figma: S14 カード詳細): the saved card with its badge stickers, the info
-// list with the memo (edited with the pencil in its row), and the actions: home and share.
+// The loaded screen (Figma: S14 カード詳細): the saved card with its stickers, the two buttons
+// under it (another photo, the sticker arrangement again), the info list with the memo (edited
+// with the pencil in its row), and the actions: home and share.
 export function CardDetail({ card }: CardDetailProps) {
   const { cardDetail: copy } = ja
   // What was arranged on the completion screen in this session, else what the card keeps, else
-  // the Figma places.
+  // the Figma places. The mission stickers: from this session, else as kept on this device.
   const arranged = useStickerStore((state) => state.placementsByCard[card.id])
-  const stickers = detailStickers(arranged ?? fromSavedPlacements(card.stickerPlacements))
+  const keptMissionStickers = useMemo(() => readMissionStickers(card.id), [card.id])
+  const stickers = detailStickers(
+    arranged ?? fromSavedPlacements(card.stickerPlacements),
+    arranged ? missionStickersOf(arranged) : keptMissionStickers,
+  )
   const [editing, setEditing] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const editButton = useRef<HTMLButtonElement>(null)
   const shareButton = useRef<HTMLButtonElement>(null)
   const { share, preparing, previewUrl, closePreview } = useShareCard(card, stickers, setToast)
+  // Another photo for the card: picked, shrunk and uploaded like a mission photo, then set on
+  // the card. Until both steps are done the card keeps its photo.
+  const photoInput = useRef<HTMLInputElement>(null)
+  const { mutateAsync: updateCard } = useUpdateCardMutation(card.id)
+  const [photoBusy, setPhotoBusy] = useState(false)
+  const [photoFailed, setPhotoFailed] = useState(false)
+
+  const changePhoto = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    // Emptied, so picking the same file again is a change too.
+    event.target.value = ''
+    if (!file || photoBusy) return
+    setPhotoBusy(true)
+    setPhotoFailed(false)
+    try {
+      const image = await uploadImage(file)
+      await updateCard({ userImage: image.url })
+      setToast(copy.photoChanged)
+    } catch {
+      setPhotoFailed(true)
+    } finally {
+      setPhotoBusy(false)
+    }
+  }
 
   const closeEditor = () => {
     // Rendered at once: the edit button is back by this, so the focus returns to it.
@@ -64,7 +96,53 @@ export function CardDetail({ card }: CardDetailProps) {
         </div>
       </div>
 
-      <div className="mt-7">
+      {/* Under the card: another photo, and the arrangement (S13) for this card again
+          (`rearrange` tells that screen to come back here after saving instead of starting the
+          "card made" ending again). While the memo is edited both stay in place but cannot be
+          used: leaving would drop the unsaved memo. */}
+      <div
+        className={`mt-4 flex flex-wrap justify-center gap-2 ${
+          editing ? 'pointer-events-none opacity-40' : ''
+        }`}
+      >
+        <input
+          ref={photoInput}
+          type="file"
+          accept="image/*"
+          onChange={(event) => void changePhoto(event)}
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          disabled={editing || photoBusy}
+          aria-busy={photoBusy}
+          onClick={() => photoInput.current?.click()}
+          className={buttonClassName({ variant: 'accentOutline', size: 'sm', shape: 'pill' })}
+        >
+          {photoBusy ? copy.photoChanging : copy.changePhoto}
+        </button>
+        <Link
+          to={paths.complete(card.eventId)}
+          state={{ rearrange: true }}
+          aria-disabled={editing}
+          tabIndex={editing ? -1 : undefined}
+          className={buttonClassName({ variant: 'accentOutline', size: 'sm', shape: 'pill' })}
+        >
+          {copy.rearrangeStickers}
+        </Link>
+      </div>
+      {photoFailed && (
+        <p
+          role="alert"
+          className="mt-3 rounded-[10px] bg-danger/10 px-3 py-2.5 text-[13px] leading-[1.6] text-danger"
+        >
+          {copy.photoFailed}
+        </p>
+      )}
+
+      <div className="mt-4">
         <CardInfo
           card={card}
           editing={editing}

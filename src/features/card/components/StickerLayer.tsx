@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { PlacedSticker } from '@/features/card/components/PlacedSticker'
 import { StickerFace } from '@/shared/ui/StickerFace'
-import { STICKER_LOOK, STICKER_TYPES, stickerBoxStyle } from '@/shared/lib/stickers'
+import { stickerBoxStyle, stickerLook } from '@/shared/lib/stickers'
 import type { StickerBoard } from '@/features/card/useStickerBoard'
 import { ja } from '@/shared/i18n/ja'
 
@@ -22,7 +22,7 @@ export function StickerLayer({ board }: StickerLayerProps) {
       </p>
       {/* Always in the same order: moving a sticker's element while it is dragged would end
           the drag. The selected one is lifted with z-index instead. */}
-      {STICKER_TYPES.map((type) => {
+      {board.types.map((type) => {
         const placement = board.placements.find((p) => p.type === type)
         return (
           placement && (
@@ -35,9 +35,9 @@ export function StickerLayer({ board }: StickerLayerProps) {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute z-20 -translate-1/2"
-          style={stickerBoxStyle({ ...ghost, size: STICKER_LOOK[ghost.type].size })}
+          style={stickerBoxStyle({ ...ghost, size: stickerLook(ghost.type).size })}
         >
-          <StickerFace type={ghost.type} tilt={STICKER_LOOK[ghost.type].tilt} />
+          <StickerFace type={ghost.type} tilt={stickerLook(ghost.type).tilt} />
         </div>
       )}
     </>

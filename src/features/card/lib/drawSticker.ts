@@ -5,6 +5,7 @@ import {
   type SoftShadow,
 } from '@/features/card/lib/cardImageKit'
 import type { DrawnSticker } from '@/shared/lib/stickers'
+import type { BadgeType } from '@/shared/types/badge'
 import { ja } from '@/shared/i18n/ja'
 import { BADGE_GLYPH } from '@/shared/ui/badgeGlyphs'
 
@@ -33,7 +34,7 @@ export const STICKER_REACH = (RADIUS + EDGE_SHADOW.offsetY + EDGE_SHADOW.blur) /
  */
 export function drawSticker(
   context: CanvasRenderingContext2D,
-  sticker: DrawnSticker,
+  sticker: DrawnSticker & { type: BadgeType },
   centerX: number,
   centerY: number,
   width: number,

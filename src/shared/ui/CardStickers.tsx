@@ -1,6 +1,6 @@
 import { StickerFace } from '@/shared/ui/StickerFace'
+import { stickerName } from '@/shared/lib/stickerName'
 import { stickerBoxStyle, type DrawnSticker } from '@/shared/lib/stickers'
-import { ja } from '@/shared/i18n/ja'
 
 export interface CardStickersProps {
   stickers: DrawnSticker[]
@@ -13,7 +13,7 @@ export function CardStickers({ stickers }: CardStickersProps) {
     <div
       key={sticker.type}
       role="img"
-      aria-label={ja.complete.badgeName[sticker.type]}
+      aria-label={stickerName(sticker.type)}
       className="pointer-events-none absolute -translate-1/2"
       style={stickerBoxStyle(sticker)}
     >

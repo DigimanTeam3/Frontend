@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { TicketTitle } from '@/features/events/components/ticket/TicketTitle'
 import { PaperGrain, Perforation, PunchHole } from '@/features/events/components/ticket/ticketParts'
 import { preferJa } from '@/features/events/lib/eventText'
 import { homeCategoryLabel, ticketCategory } from '@/features/events/lib/popup'
 import { ticketDate, ticketNumber } from '@/features/events/lib/ticketText'
-import { TICKET_COLORS } from '@/features/events/lib/ticketStyle'
+import { FREE_STAMP, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import { trackClick } from '@/shared/lib/analytics'
 import { useImpression } from '@/shared/lib/useImpression'
@@ -73,6 +73,13 @@ export function EventTicket({ event }: EventTicketProps) {
   const kind = ticketCategory(event)
   const color = TICKET_COLORS[kind]
   const [ref, seen] = useSeenOnce<HTMLAnchorElement>(0.6)
+  // The title motion plays only on the cards of the first screen. Cards reached by scrolling
+  // (and the next pages) show the Japanese title at once, so reading the list is not slowed down.
+  const [onFirstScreen, setOnFirstScreen] = useState(true)
+  useLayoutEffect(() => {
+    const top = ref.current?.getBoundingClientRect().top
+    if (top !== undefined && top >= window.innerHeight) setOnFirstScreen(false)
+  }, [ref])
   const venue = preferJa(event.venueNameJa, event.venueName)
   const impressionRef = useImpression<HTMLElement>(event, 'home')
 
@@ -112,6 +119,7 @@ export function EventTicket({ event }: EventTicketProps) {
           title={event.title}
           titleJa={event.titleJa}
           visible={seen}
+          animate={onFirstScreen}
         />
 
         <dl className="mt-auto flex items-start gap-[18px] pr-1">
@@ -158,7 +166,7 @@ export function EventTicket({ event }: EventTicketProps) {
       {event.isFree && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute right-16 bottom-6 flex size-16 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 opacity-90 ${color.border} ${color.text}`}
+          className={`pointer-events-none absolute right-16 bottom-6 flex size-16 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 ${FREE_STAMP}`}
         >
           <span className="absolute inset-[3px] rounded-full border border-current opacity-60" />
           <span className="font-mincho text-[17px]/[1.1] font-extrabold">{t.freeStamp}</span>

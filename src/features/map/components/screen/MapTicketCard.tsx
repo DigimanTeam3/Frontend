@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { eventStatus } from '@/features/events/lib/eventText'
 import { homeCategoryLabel, ticketCategory, type HomeCategory } from '@/features/events/lib/popup'
+import { FREE_STAMP } from '@/features/events/lib/ticketStyle'
 import routeIcon from '@/features/map/assets/route.svg'
 import { DirectionsLink } from '@/features/map/components/DirectionsLink'
 import { ticketNumber, ticketPeriod } from '@/features/map/lib/ticketText'
@@ -31,13 +32,6 @@ const BAR: Record<HomeCategory, string> = {
   performance: 'bg-stage',
   popup: 'bg-gate',
 }
-const STAMP: Record<HomeCategory, string> = {
-  festival: 'border-festival text-festival',
-  exhibition: 'border-exhibit text-exhibit',
-  performance: 'border-stage text-stage',
-  popup: 'border-gate-ink text-gate-ink',
-}
-
 export interface MapTicketCardProps {
   event: EventSummary & { lat: number; lng: number }
   selected: boolean
@@ -126,7 +120,7 @@ export function MapTicketCard({ event, selected }: MapTicketCardProps) {
       {event.isFree && (
         // Fare stamp (Figma kippu/FareStamp): free events are stamped 無料 like a paid fare.
         <span
-          className={`pointer-events-none absolute right-[78px] bottom-2.5 flex size-11 -rotate-12 flex-col items-center justify-center rounded-full border-[1.5px] leading-none opacity-85 ${STAMP[kind]}`}
+          className={`pointer-events-none absolute right-[78px] bottom-2.5 flex size-11 -rotate-12 flex-col items-center justify-center rounded-full border-[1.5px] leading-none ${FREE_STAMP}`}
         >
           <span className="font-mincho text-[11px] font-bold">{ja.eventDetail.free}</span>
           <span aria-hidden className="mt-0.5 font-mono text-[6px] tracking-[0.14em]">
