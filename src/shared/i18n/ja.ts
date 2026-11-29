@@ -207,6 +207,8 @@ export const ja = {
     openMissions: 'ミッションを見る',
     about: 'どんなイベント？',
     companions: '一緒に行く人を探す',
+    // Heading of the posts shown under the title when the event has some.
+    companionsOpen: '一緒に行く人を募集中',
     companionCount: (count: number) => `${count}件`,
     noCompanions: 'まだ募集はありません。最初の募集を書いてみませんか？',
     // Line above the bottom buttons, by event status (src/shared/lib/eventText.ts).
@@ -511,6 +513,10 @@ export const ja = {
     accept: '承認する',
     reject: '見送る',
     requestRejected: '見送り済み',
+    // Seats with a photo or a self-introduction open it under the seats.
+    profileHint: '名前の入った席をタップすると、自己紹介を見られます。',
+    profileOf: (name: string) => `${name}さんの自己紹介`,
+    profileEmpty: '自己紹介はまだありません。',
     errors: {
       ALREADY_REQUESTED: 'すでに申し込んでいます。',
       POST_FULL: '満席になりました。',
@@ -983,6 +989,13 @@ export const ja = {
     profile: {
       editName: '名前を編集',
       nameLabel: '名前（50文字まで）',
+      changePhoto: 'プロフィール写真を変える',
+      photoChanging: '写真を変更中…',
+      photoFailed: '写真を変えられませんでした。もう一度お試しください。',
+      bioAdd: '自己紹介を書く（趣味や好きなこと）',
+      editBio: '自己紹介を編集',
+      bioLabel: '自己紹介（200文字まで）',
+      bioPlaceholder: '例：カフェめぐりと写真が好きです。',
       save: '保存する',
       saving: '保存中…',
       cancel: 'キャンセル',

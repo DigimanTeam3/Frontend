@@ -1,5 +1,8 @@
+import { useState } from 'react'
+import { MemberProfile } from '@/features/companion/components/MemberProfile'
 import { SeatCell } from '@/features/companion/components/SeatCell'
 import { formatMeetAt } from '@/features/companion/formatMeetAt'
+import { hasProfile } from '@/features/companion/hasProfile'
 import { ja } from '@/shared/i18n/ja'
 import type { CompanionPostDetail } from '@/shared/types/companion'
 
@@ -12,6 +15,10 @@ export function KippuTicket({ post }: { post: CompanionPostDetail }) {
     const label = `1${SEAT_LETTERS[index] ?? index + 1}`
     return { label, member: post.members.find((member) => member.seat === label) ?? null }
   })
+  // The seat whose profile is open under the seats. Only seats with something to show open.
+  const [openSeat, setOpenSeat] = useState<string | null>(null)
+  const opened = seats.find(({ label }) => label === openSeat)?.member ?? null
+  const anyProfile = seats.some(({ member }) => member !== null && hasProfile(member.user))
 
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
@@ -46,12 +53,38 @@ export function KippuTicket({ post }: { post: CompanionPostDetail }) {
         {/* Usability test (11/29): "1A, 1B" was not understood. */}
         <p className="mt-1 text-[11px] leading-normal text-ink-faint">{text.seatsHint}</p>
         <ul aria-live="polite" className="mt-2 grid grid-cols-4 gap-2">
-          {seats.map(({ label, member }) => (
-            <li key={label}>
+          {seats.map(({ label, member }) => {
+            const cell = (
               <SeatCell seat={label} name={member?.user.nickname ?? null} isMe={member?.isMe} />
-            </li>
-          ))}
+            )
+            return (
+              <li key={label}>
+                {member && hasProfile(member.user) ? (
+                  <button
+                    type="button"
+                    aria-expanded={openSeat === label}
+                    aria-label={text.profileOf(member.user.nickname)}
+                    onClick={() => setOpenSeat((seat) => (seat === label ? null : label))}
+                    className={`block w-full rounded-lg text-left outline-offset-2 ${
+                      openSeat === label ? 'ring-2 ring-gate' : ''
+                    }`}
+                  >
+                    {cell}
+                  </button>
+                ) : (
+                  cell
+                )}
+              </li>
+            )
+          })}
         </ul>
+        {opened ? (
+          <MemberProfile user={opened.user} seat={opened.seat} />
+        ) : (
+          anyProfile && (
+            <p className="mt-2 text-[11px] leading-normal text-ink-faint">{text.profileHint}</p>
+          )
+        )}
       </div>
     </article>
   )
