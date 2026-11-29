@@ -699,7 +699,8 @@ export const ja = {
         declined: '同意していません',
         unanswered: 'まだ選んでいません',
       },
-      updatedAt: (date: string) => `${date}に変更`,
+      // Follows the status on the same line, so it starts with the separator.
+      updatedAt: (date: string) => ` · ${date}に変更`,
       offNote: 'オフにすると、これからの来場は数えません。到着チェックはこれまでどおりできます。',
     },
     saveError: '保存できませんでした。もう一度お試しください。',

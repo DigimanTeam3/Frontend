@@ -97,8 +97,7 @@ function VisitStatsSetting({ consent }: { consent: VisitStatsConsent }) {
       </div>
       <p className="text-xs leading-normal text-ink-faint">
         {status}
-        {consent.updatedAt &&
-          ` · ${copy.updatedAt(formatDay(consent.updatedAt, { withYear: true }))}`}
+        {consent.updatedAt && copy.updatedAt(formatDay(consent.updatedAt, { withYear: true }))}
       </p>
       <p className="text-xs leading-normal text-ink-muted">{copy.offNote}</p>
       {save.isError && (
