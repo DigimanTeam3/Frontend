@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import { StickerFace } from '@/shared/ui/StickerFace'
 import { removeStickerLabel, stickerName } from '@/shared/lib/stickerName'
 import { stickerBoxStyle, stickerLook, type StickerPlacement } from '@/shared/lib/stickers'
@@ -40,6 +40,20 @@ export function PlacedSticker({ placement, board, hintId }: PlacedStickerProps) 
   const look = stickerLook(type)
   const selected = board.selected === type
   const drag = useRef<Drag | null>(null)
+  // A sticker that lands on the card is pressed on: a little bigger, a little past, then flat.
+  const face = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const element = face.current
+    if (!element?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    element.animate(
+      [
+        { transform: 'scale(1.28)', opacity: 0.6 },
+        { transform: 'scale(0.94)', opacity: 1, offset: 0.6 },
+        { transform: 'scale(1)', opacity: 1 },
+      ],
+      { duration: 280, easing: 'ease-out' },
+    )
+  }, [])
 
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return
@@ -104,7 +118,10 @@ export function PlacedSticker({ placement, board, hintId }: PlacedStickerProps) 
       {/* touch-none: dragging a sticker never scrolls or refreshes the page. */}
       <button
         type="button"
-        ref={board.stickerButtonRef(type)}
+        ref={(element) => {
+          face.current = element
+          board.stickerButtonRef(type)(element)
+        }}
         aria-label={stickerName(type)}
         aria-pressed={selected}
         aria-describedby={hintId}

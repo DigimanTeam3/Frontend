@@ -32,6 +32,9 @@ export function CommentSection({ postId }: { postId: number }) {
   const [toast, setToast] = useState<string | null>(null)
   const [confirmingId, setConfirmingId] = useState<number | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  // Usability test (11/29): a comment could not be changed. The API has no edit, so "edit" posts
+  // the new text and then deletes the old comment (the new one gets the time of the edit).
+  const [editing, setEditing] = useState<CompanionComment | null>(null)
 
   // A comment written or deleted while pages load shifts the page edges: keep each id once.
   const items = uniqueById(comments.data?.pages.flatMap((page) => page.items) ?? [])
@@ -92,6 +95,12 @@ export function CommentSection({ postId }: { postId: number }) {
               }}
               onKeep={() => setConfirmingId(null)}
               onDelete={() => onDelete(comment.id)}
+              editingThis={editing?.id === comment.id}
+              onEdit={() => {
+                setDeleteError(null)
+                setConfirmingId(null)
+                setEditing(comment)
+              }}
             />
           ))}
         </ul>
@@ -116,9 +125,27 @@ export function CommentSection({ postId }: { postId: number }) {
       )}
 
       <CommentComposer
-        busy={create.isPending}
+        // A new key starts the form again with the text of the comment that is edited.
+        key={editing?.id ?? 'new'}
+        initial={editing?.content ?? ''}
+        editing={editing !== null}
+        onCancelEdit={() => setEditing(null)}
+        busy={create.isPending || (editing !== null && remove.isPending)}
         error={create.isError ? errorText(create.error) : null}
-        onSubmit={(content, done) => create.mutate(content, { onSuccess: done })}
+        onSubmit={(content, done) =>
+          create.mutate(content, {
+            onSuccess: () => {
+              done()
+              if (!editing) return
+              // The new text is saved: now the old comment goes.
+              remove.mutate(editing.id, {
+                onSuccess: () => setToast(text.edited),
+                onError: () => setDeleteError(text.editOldLeft),
+              })
+              setEditing(null)
+            },
+          })
+        }
         onEdit={() => create.isError && create.reset()}
       />
 
@@ -142,6 +169,9 @@ interface CommentItemProps {
   onAskDelete: () => void
   onKeep: () => void
   onDelete: () => void
+  /** This comment is in the form below, being edited. */
+  editingThis: boolean
+  onEdit: () => void
 }
 
 function CommentItem({
@@ -152,9 +182,13 @@ function CommentItem({
   onAskDelete,
   onKeep,
   onDelete,
+  editingThis,
+  onEdit,
 }: CommentItemProps) {
   return (
-    <li className="rounded-xl border border-line bg-surface p-3">
+    <li
+      className={`rounded-xl border bg-surface p-3 ${editingThis ? 'border-gate' : 'border-line'}`}
+    >
       <div className="flex items-center gap-2">
         <InitialAvatar name={comment.author.nickname} size="sm" />
         <p className="min-w-0 flex-1 truncate text-sm font-bold">{comment.author.nickname}</p>
@@ -194,7 +228,16 @@ function CommentItem({
             </button>
           </div>
         ) : (
-          <div className="mt-1 flex justify-end">
+          <div className="mt-1 flex justify-end gap-1">
+            <button
+              type="button"
+              onClick={onEdit}
+              aria-label={text.editLabel}
+              disabled={deleteLocked || editingThis}
+              className="rounded-lg px-2 py-1.5 text-xs text-ink-muted active:bg-ink/5 disabled:opacity-40"
+            >
+              {editingThis ? text.editingNow : text.edit}
+            </button>
             <button
               type="button"
               onClick={onAskDelete}
@@ -216,12 +259,25 @@ interface CommentComposerProps {
   /** `done` clears the input after the comment is saved. */
   onSubmit: (content: string, done: () => void) => void
   onEdit: () => void
+  /** The text the form starts with: the comment that is edited, or nothing. */
+  initial: string
+  /** A comment of mine is being edited: the form says so and can be left. */
+  editing: boolean
+  onCancelEdit: () => void
 }
 
-function CommentComposer({ busy, error, onSubmit, onEdit }: CommentComposerProps) {
+function CommentComposer({
+  busy,
+  error,
+  onSubmit,
+  onEdit,
+  initial,
+  editing,
+  onCancelEdit,
+}: CommentComposerProps) {
   const inputId = useId()
   const counterId = useId()
-  const [value, setValue] = useState('')
+  const [value, setValue] = useState(initial)
   const length = textLength(value)
   const tooLong = length > COMMENT_MAX_LENGTH
   const canSend = length > 0 && !tooLong && !busy
@@ -233,12 +289,30 @@ function CommentComposer({ busy, error, onSubmit, onEdit }: CommentComposerProps
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-2 rounded-xl bg-surface p-3">
+    <form
+      onSubmit={submit}
+      className={`flex flex-col gap-2 rounded-xl bg-surface p-3 ${editing ? 'ring-2 ring-gate' : ''}`}
+    >
+      {editing && (
+        <p className="flex items-center gap-2 text-xs leading-relaxed text-gate-ink">
+          <span className="min-w-0 flex-1 font-bold">{text.editingNote}</span>
+          <button
+            type="button"
+            onClick={onCancelEdit}
+            disabled={busy}
+            className="shrink-0 rounded-lg px-2 py-1.5 text-ink-muted disabled:opacity-40"
+          >
+            {text.cancelEdit}
+          </button>
+        </p>
+      )}
       <label htmlFor={inputId} className="sr-only">
         {text.inputLabel}
       </label>
       <textarea
         id={inputId}
+        // Opened to edit: the cursor is in the text at once.
+        autoFocus={editing}
         value={value}
         onChange={(event) => {
           setValue(event.target.value)
@@ -258,7 +332,7 @@ function CommentComposer({ busy, error, onSubmit, onEdit }: CommentComposerProps
           {tooLong ? text.tooLong(COMMENT_MAX_LENGTH) : text.length(length, COMMENT_MAX_LENGTH)}
         </p>
         <Button type="submit" size="sm" disabled={!canSend}>
-          {busy ? text.sending : text.send}
+          {busy ? text.sending : editing ? text.saveEdit : text.send}
         </Button>
       </div>
       {error && (

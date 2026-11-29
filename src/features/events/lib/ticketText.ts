@@ -3,8 +3,9 @@ import type { EventSummary } from '@/shared/types/event'
 
 /** Printed ticket number: start month-day + id, e.g. 「1101-0001」. Decoration only. */
 export function ticketNumber(event: Pick<EventSummary, 'id' | 'startDate'>) {
-  const monthDay = seoulMonthDay(new Date(event.startDate)).replace('.', '')
-  return `${monthDay}-${String(event.id).padStart(4, '0')}`
+  // Usability test (11/29): "1129-0001" read as a code nobody could place. The day is printed
+  // on the ticket as DATE, so the number is the event number alone.
+  return String(event.id).padStart(4, '0')
 }
 
 /**
