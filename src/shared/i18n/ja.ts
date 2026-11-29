@@ -1096,9 +1096,10 @@ export const ja = {
         ended: '終了',
       },
       plans: {
-        brandMission: 'ブランドミッション',
-        performance: '成果報酬型',
-        promotion: 'PR代行',
+        // Same names as the plans of S26.
+        brand_mission: 'ブランドミッションパッケージ',
+        verified_visit: '認証来場の成果型',
+        promotion: '日本語プロモーション代行',
         none: 'プランなし',
       },
       empty: {

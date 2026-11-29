@@ -23,7 +23,7 @@ export interface PartnerLoginResponse {
 }
 
 /** Product the event runs on (the plans of S26). */
-export type PartnerPlan = 'brandMission' | 'performance' | 'promotion'
+export type PartnerPlan = 'brand_mission' | 'verified_visit' | 'promotion'
 
 /** One row of GET /api/partner/events. */
 export interface PartnerEvent {
