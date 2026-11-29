@@ -242,7 +242,9 @@ function CommentItem({
               type="button"
               onClick={onAskDelete}
               aria-label={text.deleteLabel}
-              disabled={deleteLocked}
+              // The comment in the form below goes when the edit is saved; deleting it first would
+              // make the save report that the old comment was left.
+              disabled={deleteLocked || editingThis}
               className="rounded-lg px-2 py-1.5 text-xs text-ink-muted active:bg-ink/5 disabled:opacity-40"
             >
               {text.delete}

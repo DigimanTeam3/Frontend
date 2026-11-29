@@ -32,15 +32,32 @@ function useSeenOnce<T extends Element>(threshold: number) {
   return [ref, seen] as const
 }
 
-function Field({ label, value, spoken, lang, muted = false, grow = false }: FieldProps) {
+// Feedback (11/29): DATE and VENUE were too small to read. They are printed as label rows
+// (label, then value) so the venue gets the whole width and up to two lines.
+function Field({
+  label,
+  value,
+  spoken,
+  lang,
+  muted = false,
+  row = false,
+  lines = 2,
+  rows = 2,
+}: FieldProps) {
   return (
-    <div className={`flex flex-col gap-px leading-[1.4] ${grow ? 'min-w-0 flex-1' : 'shrink-0'}`}>
-      <dt aria-hidden="true" className="font-mono text-[8px] tracking-[0.14em] text-ink-muted">
+    <div
+      className={
+        row
+          ? 'col-start-1 col-end-3 grid grid-cols-subgrid items-baseline'
+          : `col-start-3 ${rows === 3 ? 'row-span-3' : 'row-span-2'} row-start-1 flex flex-col gap-px self-end`
+      }
+    >
+      <dt aria-hidden="true" className="font-mono text-[9px] tracking-[0.14em] text-ink-muted">
         {label}
       </dt>
       <dd
         lang={lang}
-        className={`truncate text-xs font-medium ${muted ? 'text-ink-faint' : 'text-ink'}`}
+        className={`text-sm/[1.35] font-semibold break-words ${row ? (lines === 1 ? 'line-clamp-1' : 'line-clamp-2') : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
       >
         {spoken ? (
           <>
@@ -63,7 +80,12 @@ interface FieldProps {
   /** "ko" when `value` is the original text. */
   lang?: string
   muted?: boolean
-  grow?: boolean
+  /** A label row on the left (DATE, VENUE, HOST). Otherwise the FARE column on the right. */
+  row?: boolean
+  /** Lines a label row may take before it is cut with an ellipsis. */
+  lines?: 1 | 2
+  /** Label rows next to the FARE column, which stays at the bottom beside the last of them. */
+  rows?: 2 | 3
 }
 
 export interface EventTicketProps {
@@ -130,32 +152,29 @@ export function EventTicket({ event }: EventTicketProps) {
           animate={onFirstScreen}
         />
 
-        <div className="mt-auto flex flex-col gap-1.5 pr-1">
-          {/* Usability test (11/29): the organizer was hard to notice. It gets a row of its own,
-              because the row below has no room for it on a narrow phone. On a free ticket the
-              name ends before the FREE stamp, which is printed over the right end of this row. */}
+        <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 gap-y-1 pr-1">
+          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} row />
+          <Field label={t.venue} value={venue} row />
+          {/* Usability test (11/29): the organizer was hard to notice on home. One line, so
+              that a long name does not change the height of the ticket. */}
           {organizer && (
-            <dl className={`flex ${event.isFree ? 'pr-8' : ''}`}>
-              <Field
-                label={t.organizer}
-                value={organizer}
-                spoken={t.organizerLabel(organizer)}
-                lang={event.organizerJa ? undefined : 'ko'}
-                grow
-              />
-            </dl>
-          )}
-          <dl className="flex items-start gap-[18px]">
-            <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} />
-            <Field label={t.venue} value={venue} grow />
             <Field
-              label={t.fare}
-              value={event.isFree ? t.fareFree : t.farePaid}
-              spoken={event.isFree ? t.freeStamp : undefined}
-              muted={event.isFree}
+              label={t.organizer}
+              value={organizer}
+              spoken={t.organizerLabel(organizer)}
+              lang={event.organizerJa ? undefined : 'ko'}
+              row
+              lines={1}
             />
-          </dl>
-        </div>
+          )}
+          <Field
+            label={t.fare}
+            value={event.isFree ? t.fareFree : t.farePaid}
+            spoken={event.isFree ? t.freeStamp : undefined}
+            muted={event.isFree}
+            rows={organizer ? 3 : 2}
+          />
+        </dl>
       </article>
 
       <Perforation />

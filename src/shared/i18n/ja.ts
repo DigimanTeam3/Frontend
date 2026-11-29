@@ -88,7 +88,6 @@ export const ja = {
     place: 'SEOUL',
     greeting: 'ソウルで、どこ行こう？',
     title: '今日、行ける切符',
-    mapEntry: { title: '地図で探す', body: '3Dのソウルで、近くの切符を見つける' },
     search: 'イベント名・場所で探す',
     askAi: 'AIに聞く',
     categories: 'カテゴリ',
@@ -118,7 +117,7 @@ export const ja = {
     farePaid: '有料',
     freeStamp: '無料',
     freeStampCode: 'FREE',
-    organizer: 'ORGANIZER',
+    organizer: 'HOST',
     // Read out in place of the printed code.
     organizerLabel: (name: string) => `主催：${name}`,
     admit: 'ADMIT',
@@ -963,6 +962,7 @@ export const ja = {
     share: '共有する',
     sharePreparing: '準備中…',
     shareFailed: '共有できませんでした。もう一度お試しください。',
+    saveFailed: '画像を保存できませんでした。もう一度お試しください。',
     // The browser refused the share sheet because the image was not ready at the tap. It is now.
     shareTapAgain: '画像の準備ができました。もう一度タップしてください。',
     // Overlay with the image where the share sheet cannot take a file (S14, in-app browsers).
@@ -1092,7 +1092,7 @@ export const ja = {
       empty: '参加したイベントはまだありません。',
       // Link under an event: the next step of that visit.
       next: {
-        checkIn: '到着チェックへ',
+        checkIn: '改札へ',
         missions: 'ミッションへ',
         card: 'カードを見る',
       },
