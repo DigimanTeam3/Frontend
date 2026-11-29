@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useSendPartnerInquiryMutation } from '@/features/partner-apply/api'
 import { serverFieldErrors } from '@/features/partner-apply/serverErrors'
 import { useRetryCountdown } from '@/features/partner-apply/useRetryCountdown'
@@ -64,6 +64,8 @@ export function InquiryForm({ plan, onPlanChange, onSent }: InquiryFormProps) {
   }
   const waiting = countdown.secondsLeft > 0
   const locked = mutation.isPending || waiting
+  // Set before mutate: a fast double click lands before isPending is on screen.
+  const sending = useRef(false)
 
   const clearServerError = (field: InquiryField) => {
     setServerErrors((current) => ({ ...current, [field]: undefined }))
@@ -96,7 +98,7 @@ export function InquiryForm({ plan, onPlanChange, onSent }: InquiryFormProps) {
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (locked) return
+    if (locked || sending.current) return
     setSubmitted(true)
     setFormError(null)
     const found = validateInquiryForm(values)
@@ -106,6 +108,7 @@ export function InquiryForm({ plan, onPlanChange, onSent }: InquiryFormProps) {
       onSent(null)
       return
     }
+    sending.current = true
     mutation.mutate(
       {
         organization: fields.organization.trim(),
@@ -114,7 +117,13 @@ export function InquiryForm({ plan, onPlanChange, onSent }: InquiryFormProps) {
         plan: plan as PartnerPlan,
         message: fields.message.trim(),
       },
-      { onSuccess: (data) => onSent(data.inquiryId), onError: showServerError },
+      {
+        onSuccess: (data) => onSent(data.inquiryId),
+        onError: showServerError,
+        onSettled: () => {
+          sending.current = false
+        },
+      },
     )
   }
 
