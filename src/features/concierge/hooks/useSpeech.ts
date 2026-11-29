@@ -77,7 +77,9 @@ export function useSpeech() {
     if (audio) {
       audio.onended = null
       audio.onerror = null
-      audio.pause()
+      // The silent clip of prime() is left to end by itself: pausing it right after the tap that
+      // started it can cancel the unlock on iPhone Safari.
+      if (audio.src !== SILENT_CLIP) audio.pause()
     }
     urlsRef.current.forEach((url) => URL.revokeObjectURL(url))
     urlsRef.current = []
