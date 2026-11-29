@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { splitJamo } from '@/features/events/lib/hangul'
+import { JA_TITLE_BREAK } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 
 // Cards whose title already turned into Japanese in this visit. Coming back to home does not replay.
@@ -89,7 +90,7 @@ export function TicketTitle({ eventId, title, titleJa, visible }: TicketTitlePro
   return (
     <div ref={stageRef} className="relative flex min-h-[58px] flex-col gap-1">
       <h2
-        className={`line-clamp-2 font-mincho text-2xl/[1.3] font-extrabold tracking-[0.02em] [word-break:auto-phrase] transition-opacity duration-200 ${
+        className={`line-clamp-2 font-mincho text-2xl/[1.3] font-extrabold tracking-[0.02em] ${JA_TITLE_BREAK} transition-opacity duration-200 ${
           phase === 'korean' ? 'opacity-0' : 'opacity-100'
         }`}
       >

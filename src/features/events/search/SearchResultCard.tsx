@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { PaperGrain } from '@/features/events/components/ticket/ticketParts'
 import { categoryLabel, preferJa } from '@/features/events/lib/eventText'
 import { ticketDate } from '@/features/events/lib/ticketText'
-import { TICKET_COLORS } from '@/features/events/lib/ticketStyle'
+import { JA_TITLE_BREAK, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventListItem } from '@/shared/types/event'
 
@@ -29,7 +29,7 @@ export function SearchResultCard({ event, to }: { event: EventListItem; to: stri
         </p>
         <h2
           lang={hasJa ? undefined : 'ko'}
-          className={`line-clamp-2 text-[17px]/[1.35] ${hasJa ? 'font-mincho font-extrabold [word-break:auto-phrase]' : 'font-serif font-bold break-keep'}`}
+          className={`line-clamp-2 text-[17px]/[1.35] ${hasJa ? `font-mincho font-extrabold ${JA_TITLE_BREAK}` : 'font-serif font-bold break-keep'}`}
         >
           {hasJa ? event.titleJa : event.title}
         </h2>
