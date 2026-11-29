@@ -784,6 +784,28 @@ export const ja = {
     complete: '完走',
     photo: '写真',
   },
+  // Mission stickers (src/shared/ui/MissionSticker.tsx, kinds in shared/lib/missionSticker.ts).
+  missionSticker: {
+    // Drawn on the sticker: the word, and the small line under it.
+    face: {
+      photoToday: { label: '今日の一枚', caption: 'SNAP SHOT' },
+      oneLine: { label: 'ひとこと感想', caption: 'MEMO' },
+      favoriteWork: { label: 'お気に入り', caption: 'FAVORITE' },
+      highlight: { label: 'ハイライト', caption: 'BEST' },
+      photoSpot: { label: 'フォトスポット', caption: 'MY SPOT' },
+      recommend: { label: 'おすすめ', caption: 'RECOMMEND' },
+      newFind: { label: '新しい発見', caption: 'DISCOVERY' },
+      together: { label: 'いっしょに残そう', caption: 'TOGETHER' },
+      oneWord: { label: 'ひとこと', caption: 'IN A WORD' },
+      newExperience: { label: '新体験', caption: 'NEW IN KOREA' },
+    },
+    // Under the sticker on the mission screen (S12): before and after the submission.
+    toEarn: '提出でもらえる',
+    earned: '手に入れた',
+    // For screen readers, with the word of the sticker.
+    toEarnLabel: (label: string) => `提出するとステッカー「${label}」がもらえます。`,
+    earnedLabel: (label: string) => `ステッカー「${label}」を手に入れました。`,
+  },
   // Completion badge and card creation (S13: src/features/card/CompleteScreen.tsx).
   complete: {
     // Screen name for screen readers in the states without the visible heading.
