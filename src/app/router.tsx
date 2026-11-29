@@ -110,6 +110,10 @@ export const router = createBrowserRouter([
             lazy: () => import('@/pages/TicketsPage').then((m) => ({ Component: m.TicketsPage })),
           },
           {
+            path: 'me/privacy', // S20
+            lazy: () => import('@/pages/PrivacyPage').then((m) => ({ Component: m.PrivacyPage })),
+          },
+          {
             path: 'notifications/:notificationId', // S18 (link in the LINE message)
             lazy: () =>
               import('@/pages/NotificationEventPage').then((m) => ({

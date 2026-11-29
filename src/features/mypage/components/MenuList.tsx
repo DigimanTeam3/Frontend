@@ -8,6 +8,7 @@ import { paths } from '@/shared/lib/paths'
 import { useAuthStore } from '@/shared/stores/authStore'
 import type { MySummary } from '@/shared/types/me'
 import { ChevronRightIcon } from '@/shared/ui/icons/ChevronRightIcon'
+import { LockIcon } from '@/shared/ui/icons/LockIcon'
 import { LogoutIcon } from '@/shared/ui/icons/LogoutIcon'
 import { PenIcon } from '@/shared/ui/icons/PenIcon'
 import { PeopleIcon } from '@/shared/ui/icons/PeopleIcon'
@@ -131,6 +132,15 @@ export function MenuList({ summary }: MenuListProps) {
           <RowBody
             icon={<TicketIcon />}
             label={copy.tickets}
+            chevron={<ChevronRightIcon className={CHEVRON} />}
+          />
+        </Link>
+      </li>
+      <li>
+        <Link to={paths.privacy()} className={ROW_CLASS}>
+          <RowBody
+            icon={<LockIcon className="size-[22px]" />}
+            label={ja.privacy.title}
             chevron={<ChevronRightIcon className={CHEVRON} />}
           />
         </Link>
