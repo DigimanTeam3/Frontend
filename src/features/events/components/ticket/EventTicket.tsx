@@ -10,6 +10,7 @@ import { ja } from '@/shared/i18n/ja'
 import { trackClick } from '@/shared/lib/analytics'
 import { useImpression } from '@/shared/lib/useImpression'
 import type { EventSummary } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 // The title animation starts when 60% of the card is on screen (Figma motion memo k1).
 function useSeenOnce<T extends Element>(threshold: number) {
@@ -97,6 +98,7 @@ export function EventTicket({ event }: EventTicketProps) {
               {t.categoryCode[kind]}
             </span>
           </p>
+          {event.sponsored && <SponsoredLabel />}
           <span
             aria-hidden="true"
             className="ml-auto truncate font-mono text-[9px]/[1.4] tracking-[0.1em] text-ink-muted"
