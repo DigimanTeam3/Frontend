@@ -1074,5 +1074,42 @@ export const ja = {
       apply: '掲載をご検討中の方は',
       applyLink: 'プランとお問い合わせ',
     },
+    events: {
+      title: 'イベント一覧',
+      lead: (name: string) => `${name}さまのイベントです。行を選ぶと来場レポートを開きます。`,
+      summary: {
+        label: 'イベントのまとめ',
+        events: 'イベント数',
+        ongoing: '開催中',
+        visits: '認証された来場',
+      },
+      columns: {
+        event: 'イベント',
+        period: '期間',
+        status: '状態',
+        plan: 'プラン',
+        visits: '認証来場',
+      },
+      status: {
+        upcoming: '開催前',
+        ongoing: '開催中',
+        ended: '終了',
+      },
+      plans: {
+        brandMission: 'ブランドミッション',
+        performance: '成果報酬型',
+        promotion: 'PR代行',
+        none: 'プランなし',
+      },
+      empty: {
+        title: 'まだイベントがありません',
+        body: '掲載のご相談は、プランとお問い合わせのページからどうぞ。',
+        action: 'プランとお問い合わせ',
+      },
+      error: {
+        title: '読み込めませんでした',
+        body: '通信状態を確認して、もう一度お試しください。',
+      },
+    },
   },
 } as const

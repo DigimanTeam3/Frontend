@@ -138,6 +138,11 @@ export const router = createBrowserRouter([
         lazy: () =>
           import('@/app/RequirePartnerAuth').then((m) => ({ Component: m.RequirePartnerAuth })),
         children: [
+          {
+            index: true, // S23
+            lazy: () =>
+              import('@/pages/PartnerEventsPage').then((m) => ({ Component: m.PartnerEventsPage })),
+          },
           // S24 'events/:eventId' and S25 'org' go here.
         ],
       },
