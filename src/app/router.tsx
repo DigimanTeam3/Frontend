@@ -39,6 +39,12 @@ export const router = createBrowserRouter([
         lazy: () =>
           import('@/pages/CompanionListPage').then((m) => ({ Component: m.CompanionListPage })),
       },
+      // Partner web. Partner login and layout (S22, S23) wrap these later.
+      {
+        path: 'partner/events/:eventId', // S24
+        lazy: () =>
+          import('@/pages/partner/EventReportPage').then((m) => ({ Component: m.EventReportPage })),
+      },
       {
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
