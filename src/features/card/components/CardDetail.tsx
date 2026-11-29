@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { CardInfo } from '@/features/card/components/CardInfo'
 import { ShareImagePreview } from '@/features/card/components/ShareImagePreview'
 import { CardStickers } from '@/shared/ui/CardStickers'
+import { missionStickersOf, readMissionStickers } from '@/shared/lib/missionStickerPlacements'
 import { detailStickers, fromSavedPlacements } from '@/shared/lib/stickers'
 import { useStickerStore } from '@/shared/stores/stickerStore'
 import { useShareCard } from '@/features/card/useShareCard'
@@ -23,14 +24,19 @@ export interface CardDetailProps {
 // shared 52px / 15px size classes whatever their order in the stylesheet.
 const ACTION_SIZE = 'h-[54px]! flex-1 text-base!'
 
-// The loaded screen (Figma: S14 カード詳細): the saved card with its badge stickers, the info
-// list with the memo (edited with the pencil in its row), and the actions: home and share.
+// The loaded screen (Figma: S14 カード詳細): the saved card with its stickers and the link that
+// opens their arrangement again, the info list with the memo (edited with the pencil in its
+// row), and the actions: home and share.
 export function CardDetail({ card }: CardDetailProps) {
   const { cardDetail: copy } = ja
   // What was arranged on the completion screen in this session, else what the card keeps, else
-  // the Figma places.
+  // the Figma places. The mission stickers: from this session, else as kept on this device.
   const arranged = useStickerStore((state) => state.placementsByCard[card.id])
-  const stickers = detailStickers(arranged ?? fromSavedPlacements(card.stickerPlacements))
+  const keptMissionStickers = useMemo(() => readMissionStickers(card.id), [card.id])
+  const stickers = detailStickers(
+    arranged ?? fromSavedPlacements(card.stickerPlacements),
+    arranged ? missionStickersOf(arranged) : keptMissionStickers,
+  )
   const [editing, setEditing] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const editButton = useRef<HTMLButtonElement>(null)
@@ -64,7 +70,22 @@ export function CardDetail({ card }: CardDetailProps) {
         </div>
       </div>
 
-      <div className="mt-7">
+      {/* Opens the arrangement (S13) for this card. `rearrange` tells that screen to come back
+          here after saving instead of starting the "card made" ending again. While the memo is
+          edited it stays in place but cannot be used: leaving would drop the unsaved memo. */}
+      <Link
+        to={paths.complete(card.eventId)}
+        state={{ rearrange: true }}
+        aria-disabled={editing}
+        tabIndex={editing ? -1 : undefined}
+        className={`${buttonClassName({ variant: 'accentOutline', size: 'sm', shape: 'pill' })} mt-4 self-center ${
+          editing ? 'pointer-events-none opacity-40' : ''
+        }`}
+      >
+        {copy.rearrangeStickers}
+      </Link>
+
+      <div className="mt-4">
         <CardInfo
           card={card}
           editing={editing}

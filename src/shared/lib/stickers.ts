@@ -1,9 +1,16 @@
 import type { CSSProperties } from 'react'
+import { MISSION_STICKER_KINDS, type MissionStickerKind } from '@/shared/lib/missionSticker'
 import type { BadgeType } from '@/shared/types/badge'
 
-/** A badge sticker on the card: its centre as fractions (0..1) of the card box. */
+/**
+ * What can be stuck on a card: the two badges every card has, and the stickers of the missions
+ * I did at the event.
+ */
+export type StickerType = BadgeType | MissionStickerKind
+
+/** A sticker on the card: its centre as fractions (0..1) of the card box. */
 export interface StickerPlacement {
-  type: BadgeType
+  type: StickerType
   x: number
   y: number
 }
@@ -20,6 +27,14 @@ export interface DrawnSticker extends StickerPlacement, StickerLook {}
 /** The badges every card has, in the order of the tray. */
 export const STICKER_TYPES: BadgeType[] = ['complete', 'participation']
 
+export function isBadgeType(type: StickerType): type is BadgeType {
+  return type === 'complete' || type === 'participation'
+}
+
+export function isMissionStickerKind(type: unknown): type is MissionStickerKind {
+  return MISSION_STICKER_KINDS.some((kind) => kind === type)
+}
+
 // Figma S13: where each badge sits on a new card. The complete badge sticks out over the
 // top-right corner.
 export const DEFAULT_STICKER_POSITION: Record<BadgeType, { x: number; y: number }> = {
@@ -31,6 +46,39 @@ export const DEFAULT_STICKER_POSITION: Record<BadgeType, { x: number; y: number 
 export const STICKER_LOOK: Record<BadgeType, StickerLook> = {
   complete: { size: 0.2935, tilt: 10 },
   participation: { size: 0.271, tilt: 0 },
+}
+
+// A mission sticker is drawn in a square with its own white edge, so it takes a little more
+// width than a round badge to look as big. Its tilt alternates, so two of them do not line up.
+const MISSION_STICKER_SIZE = 0.32
+const MISSION_STICKER_TILTS = [-7, 6, -4, 8]
+
+// Where a mission sticker lands when it is tapped in the tray, by its place among the mission
+// stickers of the card: spots the two badges and the caption leave free.
+const MISSION_STICKER_SPOTS = [
+  { x: 0.14, y: 0.1 },
+  { x: 0.8, y: 0.42 },
+  { x: 0.2, y: 0.34 },
+  { x: 0.74, y: 0.66 },
+]
+
+/** Size and tilt of a sticker (fixed per sticker: no resize, no rotation by the user). */
+export function stickerLook(type: StickerType): StickerLook {
+  if (isBadgeType(type)) return STICKER_LOOK[type]
+  const index = MISSION_STICKER_KINDS.indexOf(type)
+  return {
+    size: MISSION_STICKER_SIZE,
+    tilt: MISSION_STICKER_TILTS[index % MISSION_STICKER_TILTS.length],
+  }
+}
+
+/**
+ * Where a sticker lands when it is put on the card without a place. `missionIndex` is the place
+ * of a mission sticker among the mission stickers of the card.
+ */
+export function defaultStickerPosition(type: StickerType, missionIndex = 0) {
+  if (isBadgeType(type)) return DEFAULT_STICKER_POSITION[type]
+  return MISSION_STICKER_SPOTS[Math.max(0, missionIndex) % MISSION_STICKER_SPOTS.length]
 }
 
 // Figma S14: a saved card whose arrangement was never saved (`stickerPlacements` null on the
@@ -85,14 +133,24 @@ export function fromSavedPlacements(value: unknown): StickerPlacement[] | undefi
  * The stickers of a saved card: as arranged on the completion screen (same look as there) when
  * that is known, else at the Figma places of the card detail. `saved` is what this session
  * arranged, else what the server keeps: `local ?? fromSavedPlacements(card.stickerPlacements)`.
+ * `missionStickers` are the mission stickers of the card (see missionStickerPlacements), drawn
+ * over the badges.
  */
-export function detailStickers(saved: StickerPlacement[] | undefined): DrawnSticker[] {
-  if (!saved) return DETAIL_STICKERS
-  // In the order of the completion screen, so the same sticker is on top where two overlap.
-  return STICKER_TYPES.flatMap((type) => {
-    const placement = saved.find((item) => item.type === type)
-    return placement ? [{ ...placement, ...STICKER_LOOK[type] }] : []
-  })
+export function detailStickers(
+  saved: StickerPlacement[] | undefined,
+  missionStickers: StickerPlacement[] = [],
+): DrawnSticker[] {
+  const badges = saved
+    ? // In the order of the completion screen, so the same sticker is on top where two overlap.
+      STICKER_TYPES.flatMap((type) => {
+        const placement = saved.find((item) => item.type === type)
+        return placement ? [{ ...placement, ...STICKER_LOOK[type] }] : []
+      })
+    : DETAIL_STICKERS
+  return [
+    ...badges,
+    ...missionStickers.map((placement) => ({ ...placement, ...stickerLook(placement.type) })),
+  ]
 }
 
 /**

@@ -1,8 +1,8 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react'
 import { StickerFace } from '@/shared/ui/StickerFace'
-import { STICKER_LOOK, stickerBoxStyle, type StickerPlacement } from '@/shared/lib/stickers'
+import { removeStickerLabel, stickerName } from '@/shared/lib/stickerName'
+import { stickerBoxStyle, stickerLook, type StickerPlacement } from '@/shared/lib/stickers'
 import { DRAG_THRESHOLD_PX, type StickerBoard } from '@/features/card/useStickerBoard'
-import { ja } from '@/shared/i18n/ja'
 import { CloseIcon } from '@/shared/ui/icons/CloseIcon'
 
 export interface PlacedStickerProps {
@@ -37,8 +37,7 @@ interface Drag {
 // One badge sticker on the card: tap selects it, dragging moves it, the × takes it off.
 export function PlacedSticker({ placement, board, hintId }: PlacedStickerProps) {
   const { type, x, y } = placement
-  const look = STICKER_LOOK[type]
-  const { complete: copy } = ja
+  const look = stickerLook(type)
   const selected = board.selected === type
   const drag = useRef<Drag | null>(null)
 
@@ -106,7 +105,7 @@ export function PlacedSticker({ placement, board, hintId }: PlacedStickerProps) 
       <button
         type="button"
         ref={board.stickerButtonRef(type)}
-        aria-label={copy.badgeName[type]}
+        aria-label={stickerName(type)}
         aria-pressed={selected}
         aria-describedby={hintId}
         onClick={() => board.select(type)}
@@ -130,7 +129,7 @@ export function PlacedSticker({ placement, board, hintId }: PlacedStickerProps) 
           />
           <button
             type="button"
-            aria-label={copy.removeBadge[type]}
+            aria-label={removeStickerLabel(type)}
             onClick={() => board.remove(type)}
             className={`absolute -top-[2.12cqw] flex size-[max(24px,8.47cqw)] -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-gate text-ink before:absolute before:-inset-2.5 before:rounded-full before:content-[''] ${
               x > REMOVE_BUTTON_FLIP_X

@@ -787,12 +787,37 @@ export const ja = {
     complete: '完走',
     photo: '写真',
   },
+  // Mission stickers (src/shared/ui/MissionSticker.tsx, kinds in shared/lib/missionSticker.ts).
+  missionSticker: {
+    // Drawn on the sticker: the word, and the small line under it.
+    face: {
+      photoToday: { label: '今日の一枚', caption: 'SNAP SHOT' },
+      oneLine: { label: 'ひとこと感想', caption: 'MEMO' },
+      favoriteWork: { label: 'お気に入り', caption: 'FAVORITE' },
+      highlight: { label: 'ハイライト', caption: 'BEST' },
+      photoSpot: { label: 'フォトスポット', caption: 'MY SPOT' },
+      recommend: { label: 'おすすめ', caption: 'RECOMMEND' },
+      newFind: { label: '新しい発見', caption: 'DISCOVERY' },
+      together: { label: 'いっしょに残そう', caption: 'TOGETHER' },
+      oneWord: { label: 'ひとこと', caption: 'IN A WORD' },
+      newExperience: { label: '新体験', caption: 'NEW IN KOREA' },
+    },
+    // Under the sticker on the mission screen (S12): before and after the submission.
+    toEarn: '提出でもらえる',
+    earned: '手に入れた',
+    // For screen readers, with the word of the sticker.
+    toEarnLabel: (label: string) => `提出するとステッカー「${label}」がもらえます。`,
+    earnedLabel: (label: string) => `ステッカー「${label}」を手に入れました。`,
+  },
   // Completion badge and card creation (S13: src/features/card/CompleteScreen.tsx).
   complete: {
     // Screen name for screen readers in the states without the visible heading.
     screenName: 'カード生成',
     title: '完走！',
     subtitle: 'カードができました',
+    // The same screen opened from the card detail, to arrange the stickers again.
+    rearrangeTitle: 'はり直す',
+    rearrangeSubtitle: '好きな場所にはってください',
     trayTitle: 'バッジをはる',
     trayHint: 'ドラッグして好きな場所に',
     save: 'カードを保存する',
@@ -803,7 +828,13 @@ export const ja = {
       participation: '参加バッジ',
       complete: '完走バッジ',
     },
-    lockedBadge: '写真バッジ（まだ持っていません）',
+    // The same labels for a mission sticker, with the word drawn on it.
+    missionSticker: {
+      name: (label: string) => `ステッカー「${label}」`,
+      place: (label: string) => `ステッカー「${label}」をカードにはる`,
+      used: (label: string) => `ステッカー「${label}」（カードにはってあります）`,
+      remove: (label: string) => `ステッカー「${label}」をはがす`,
+    },
     // Screen reader labels of the sticker controls: a tray badge I can put on the card, a tray
     // badge that is on the card already, and the remove button of a sticker.
     placeBadge: {
@@ -842,6 +873,8 @@ export const ja = {
     memoSaved: 'メモを保存しました。',
     // Button beside the share button: leaves the card for the home screen.
     toHome: 'ホームへ',
+    // Under the card: opens the sticker arrangement (S13) for this card again.
+    rearrangeStickers: 'バッジをはり直す',
     // Keys are API error codes of PATCH /experience-cards/{cardId}, plus UNKNOWN (network,
     // server and every other error).
     memoErrors: {

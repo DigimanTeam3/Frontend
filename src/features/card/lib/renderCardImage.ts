@@ -6,7 +6,12 @@ import {
   type SoftShadow,
 } from '@/features/card/lib/cardImageKit'
 import { drawSticker, STICKER_REACH } from '@/features/card/lib/drawSticker'
-import type { DrawnSticker } from '@/shared/lib/stickers'
+import {
+  drawMissionSticker,
+  missionStickerPictures,
+} from '@/features/card/lib/missionStickerPicture'
+import type { MissionStickerKind } from '@/shared/lib/missionSticker'
+import { isBadgeType, type DrawnSticker } from '@/shared/lib/stickers'
 import { ja } from '@/shared/i18n/ja'
 import lanternPhoto from '@/shared/ui/assets/ticket-lantern.svg'
 
@@ -187,7 +192,12 @@ function drawCaption(
   )
 }
 
-function paintCard(input: CardImageInput, style: CardImageStyle, photo: HTMLImageElement | null) {
+function paintCard(
+  input: CardImageInput,
+  style: CardImageStyle,
+  photo: HTMLImageElement | null,
+  missionPictures: Map<MissionStickerKind, HTMLCanvasElement>,
+) {
   const margin = marginFor(input.stickers)
   const canvas = document.createElement('canvas')
   canvas.width = (CARD_WIDTH + margin * 2) * SCALE
@@ -207,14 +217,19 @@ function paintCard(input: CardImageInput, style: CardImageStyle, photo: HTMLImag
   drawPhoto(context, photo, style)
   drawCaption(context, input, style)
   for (const sticker of input.stickers) {
-    drawSticker(
-      context,
-      sticker,
-      sticker.x * CARD_WIDTH,
-      sticker.y * CARD_HEIGHT,
-      sticker.size * CARD_WIDTH,
-      style,
-    )
+    const centerX = sticker.x * CARD_WIDTH
+    const centerY = sticker.y * CARD_HEIGHT
+    const width = sticker.size * CARD_WIDTH
+    const { type } = sticker
+    if (isBadgeType(type)) {
+      drawSticker(context, { ...sticker, type }, centerX, centerY, width, style)
+      continue
+    }
+    // A mission sticker whose picture could not be made is left out.
+    const picture = missionPictures.get(type)
+    if (picture) {
+      drawMissionSticker(context, picture, centerX, centerY, width, sticker.tilt, style.ink)
+    }
   }
   return canvas
 }
@@ -244,14 +259,17 @@ export async function renderCardImage(input: CardImageInput, signal?: AbortSigna
   const photo = input.photoUrl
     ? await loadPhoto(input.photoUrl, signal)
     : await decodeImage(lanternPhoto)
+  const missionPictures = await missionStickerPictures(
+    input.stickers.flatMap(({ type }) => (isBadgeType(type) ? [] : [type])),
+  )
   // Nobody waits for a cancelled image: skip the painting and the encoding.
   if (signal?.aborted) throw new DOMException('the card image is no longer wanted', 'AbortError')
   try {
-    return await toPngBlob(paintCard(input, style, photo))
+    return await toPngBlob(paintCard(input, style, photo, missionPictures))
   } catch (error) {
     if (!photo) throw error
     // The photo could be drawn but not read back: the card goes out without it. A new canvas,
     // because a tainted one stays tainted.
-    return toPngBlob(paintCard(input, style, null))
+    return toPngBlob(paintCard(input, style, null, missionPictures))
   }
 }
