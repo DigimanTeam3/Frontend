@@ -561,9 +561,90 @@ export const ja = {
     },
     notFound: '募集が見つかりません。',
   },
+  // S26 plans and inquiry form for partners (pop-ups, brands, organizations). src/features/partner-apply
+  partnerApply: {
+    eyebrow: 'FOR PARTNERS',
+    title: '日本からの来場者に、\nイベントを届けよう。',
+    lead: 'DigiManは、ソウルを訪れる日本の人が無料で使うイベントアプリです。ポップアップ・ブランド・機関のみなさまに、3つのプランをご用意しています。',
+    toForm: 'お問い合わせへ',
+    plansTitle: 'プラン',
+    planNumber: (number: string) => `PLAN ${number}`,
+    choosePlan: 'このプランで相談する',
+    plans: {
+      brand_mission: {
+        name: 'ブランドミッションパッケージ',
+        summary: 'イベントの中に、ブランドのミッションとスタンプを置けます。',
+        points: [
+          'イベント詳細とミッション一覧にブランドのミッションを掲載',
+          '達成した人のカードにブランドのステッカー',
+          'ミッション参加の集計レポート',
+        ],
+      },
+      verified_visit: {
+        name: '認証来場の成果型',
+        summary: '位置情報で確かめた来場を、成果として数えます。',
+        points: [
+          '会場での到着チェックで確かめた来場だけを集計',
+          'ホームや検索で「PR」表記つきのおすすめ表示',
+          '来場レポート（同意した人の集計のみ）',
+        ],
+      },
+      promotion: {
+        name: '日本語プロモーション代行',
+        summary: '韓国語の告知を、日本の人に伝わる形にします。',
+        points: [
+          'イベント情報を自然な日本語に',
+          'アプリのイベント詳細とAI窓口で日本語の案内',
+          '日本の人に響く見せ方のご提案',
+        ],
+      },
+    },
+    formTitle: 'お問い合わせ',
+    formLead: '内容を確認して、担当者からメールでご連絡します。',
+    organization: '会社・団体名',
+    organizationPlaceholder: '例：株式会社サンプル',
+    contactName: 'ご担当者名',
+    contactNamePlaceholder: '例：山田 花子',
+    email: 'メールアドレス',
+    emailPlaceholder: '例：hanako@example.com',
+    plan: 'ご興味のあるプラン',
+    message: 'お問い合わせ内容',
+    messagePlaceholder: '開催時期、会場、ご相談したいことなど',
+    optional: '任意',
+    required: '必須',
+    count: (count: string, max: string) => `${count}/${max}`,
+    privacy: 'ご入力いただいた情報は、このお問い合わせへの返信にだけ使います。',
+    // Hidden field for bots. People never see it; screen readers skip it.
+    honeypot: 'ウェブサイト',
+    submit: '送信する',
+    submitting: '送信中…',
+    retryIn: (seconds: string) => `${seconds}秒後に送信できます`,
+    errors: {
+      required: '入力してください。',
+      tooLong: (max: string) => `${max}文字以内で入力してください。`,
+      email: 'メールアドレスの形式で入力してください。',
+      plan: 'プランを1つ選んでください。',
+      invalid: '入力内容をご確認ください。',
+      server: '送信できませんでした。時間をおいて、もう一度お試しください。',
+      RATE_LIMITED: '送信が続いたため、少し時間をおいてからお試しください。',
+    },
+    sent: {
+      title: 'お問い合わせを受け付けました',
+      body: '担当者から、ご入力のメールアドレスにご連絡します。',
+      inquiryId: '受付番号',
+      another: 'もう一件問い合わせる',
+      toPlans: 'プランを見る',
+    },
+  },
   notFound: {
     message: 'ページが見つかりません。',
     backHome: 'ホームに戻る',
+  },
+  // PR label on events a brand or organization runs (C11: src/shared/ui/SponsoredLabel.tsx).
+  sponsored: {
+    mark: 'PR',
+    spoken: '広告',
+    by: (name: string) => `提供：${name}`,
   },
   // Shared loading / empty / error block (C9: src/shared/ui/State.tsx).
   state: {
@@ -671,6 +752,58 @@ export const ja = {
       otherEvents: 'ほかのイベント',
       missions: 'ミッションへ',
     },
+  },
+  // Visit stats consent, asked once before the first check-in (S19: src/features/consent).
+  consent: {
+    headline: ['あなたの来場を、', '主催者に届けませんか'],
+    body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。',
+    points: [
+      '数えるのは、どのイベントにいつ来たかの件数だけです',
+      '位置の座標は保存しません',
+      '同意しなくても、到着チェックはこれまでどおりできます',
+    ],
+    laterNote: 'あとから切符入れの「プライバシーと同意」で変えられます。',
+    agree: '同意する',
+    decline: '同意しない',
+    saving: '保存中…',
+    saveError: '保存できませんでした。もう一度お試しください。',
+  },
+  // Privacy and consent settings, opened from the ticket wallet (S20: src/features/consent).
+  privacy: {
+    title: 'プライバシーと同意',
+    consentHeading: '同意の設定',
+    visitStats: {
+      label: '来場数の集計に協力する',
+      body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。位置の座標は保存しません。',
+      status: {
+        agreed: '同意しています',
+        declined: '同意していません',
+        unanswered: 'まだ選んでいません',
+      },
+      // Follows the status on the same line, so it starts with the separator.
+      updatedAt: (date: string) => ` · ${date}に変更`,
+      offNote: 'オフにすると、これからの来場は数えません。到着チェックはこれまでどおりできます。',
+    },
+    saveError: '保存できませんでした。もう一度お試しください。',
+    handlingHeading: '個人情報の取り扱い',
+    handling: [
+      {
+        title: 'LINEのプロフィール',
+        body: '表示名とプロフィール画像を、ログインと切符入れ・同行募集の表示に使います。',
+      },
+      {
+        title: '位置情報',
+        body: '到着チェック、近い順の検索、地図の現在地に使います。到着チェックで送った座標は判定だけに使い、保存しません。',
+      },
+      {
+        title: '来場数の集計',
+        body: '上の設定で同意したときだけ、到着チェックした来場をイベントの来場数として数えます。',
+      },
+      {
+        title: '投稿した内容',
+        body: '同行募集の投稿とコメントは、ほかの利用者にも表示されます。',
+      },
+    ],
   },
   // Participation badge after the ticket is torn (S10: src/features/badge).
   participationBadge: {
@@ -1125,6 +1258,78 @@ export const ja = {
         title: '期間を読み込めませんでした',
         body: '全期間に戻して、もう一度お試しください。',
         action: '全期間に戻す',
+      },
+    },
+  },
+  // Partner web for event organizers (S22 login, S23 event list, and the shared layout).
+  // Other partner screens (S24–S26) keep their own sections.
+  partner: {
+    brand: 'DigiMan',
+    brandSub: 'パートナー',
+    nav: {
+      label: 'パートナーメニュー',
+      events: 'イベント一覧',
+      org: '機関の統計',
+    },
+    logout: 'ログアウト',
+    notFound: {
+      title: 'ページが見つかりません',
+      body: 'アドレスが正しいか、もう一度ご確認ください。',
+      back: 'イベント一覧へ',
+    },
+    login: {
+      title: 'パートナーログイン',
+      lead: '主催者さま向けの管理画面です。来場レポートとイベントの状況を確認できます。',
+      email: 'メールアドレス',
+      password: 'パスワード',
+      showPassword: 'パスワードを表示',
+      hidePassword: 'パスワードを隠す',
+      submit: 'ログイン',
+      submitting: 'ログイン中…',
+      // Client-side checks, and the `field` of a 400 answer.
+      emailRequired: 'メールアドレスを入力してください。',
+      emailInvalid: 'メールアドレスの形式が正しくありません。',
+      passwordRequired: 'パスワードを入力してください。',
+      invalidCredentials: 'メールアドレスかパスワードが違います。',
+      rateLimited: (seconds: number) =>
+        `ログインの試行が多すぎます。${seconds}秒後にもう一度お試しください。`,
+      expired: 'ログインの有効期限が切れました。もう一度ログインしてください。',
+      loggedOut: 'ログアウトしました。',
+      apply: '掲載をご検討中の方は',
+      applyLink: 'プランとお問い合わせ',
+    },
+    events: {
+      title: 'イベント一覧',
+      lead: (name: string) => `${name}さまのイベントです。行を選ぶと来場レポートを開きます。`,
+      summary: {
+        label: 'イベントのまとめ',
+        events: 'イベント数',
+        ongoing: '開催中',
+        visits: '認証された来場',
+      },
+      columns: {
+        event: 'イベント',
+        period: '期間',
+        status: '状態',
+        plan: 'プラン',
+        visits: '認証来場',
+      },
+      status: {
+        upcoming: '開催前',
+        ongoing: '開催中',
+        ended: '終了',
+      },
+      plans: {
+        none: 'プランなし',
+      },
+      empty: {
+        title: 'まだイベントがありません',
+        body: '掲載のご相談は、プランとお問い合わせのページからどうぞ。',
+        action: 'プランとお問い合わせ',
+      },
+      error: {
+        title: '読み込めませんでした',
+        body: '通信状態を確認して、もう一度お試しください。',
       },
     },
   },

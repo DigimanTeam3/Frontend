@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw/http'
 import { companionHandlers } from '@/mocks/companionHandlers'
 import { companionTalkHandlers } from '@/mocks/companionTalkHandlers'
 import { conciergeHandlers } from '@/mocks/conciergeHandlers'
+import { consentHandlers } from '@/mocks/consentHandlers'
 import { badgeHandlers } from '@/mocks/badgeHandlers'
 import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
@@ -12,6 +13,8 @@ import { mypageHandlers } from '@/mocks/mypageHandlers'
 import { ticketHandlers } from '@/mocks/ticketHandlers'
 import { notificationHandlers } from '@/mocks/notificationHandlers'
 import { partnerReportHandlers } from '@/mocks/partnerReportHandlers'
+import { partnerHandlers } from '@/mocks/partnerHandlers'
+import { partnerInquiryHandlers } from '@/mocks/partnerInquiryHandlers'
 import { uploadHandlers } from '@/mocks/uploadHandlers'
 import {
   MOCK_ACCESS_TOKEN,
@@ -221,9 +224,12 @@ export const handlers = [
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
+  ...consentHandlers,
   ...favoriteHandlers,
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
   ...partnerReportHandlers,
+  ...partnerHandlers,
+  ...partnerInquiryHandlers,
 ]

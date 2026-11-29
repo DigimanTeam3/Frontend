@@ -7,6 +7,7 @@ import { ticketNumber, ticketPeriod } from '@/features/map/lib/ticketText'
 import { ja } from '@/shared/i18n/ja'
 import { preferJa } from '@/shared/lib/eventText'
 import type { EventSummary } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 // Ticket paper and print color per category (Figma Concept 切符 / kippu), and the gate pink for
 // pop-up stores.
@@ -82,6 +83,7 @@ export function MapTicketCard({ event, selected }: MapTicketCardProps) {
               {ja.eventDetail.status[status]}
             </span>
           )}
+          {event.sponsored && <SponsoredLabel />}
           <span
             aria-hidden
             className="ml-auto truncate font-mono text-[9px] tracking-[0.08em] text-ink-muted"

@@ -83,6 +83,10 @@ export const router = createBrowserRouter([
             lazy: () => import('@/pages/CheckInPage').then((m) => ({ Component: m.CheckInPage })),
           },
           {
+            path: 'consent', // S19 (asked once before the first check-in)
+            lazy: () => import('@/pages/ConsentPage').then((m) => ({ Component: m.ConsentPage })),
+          },
+          {
             path: 'events/:eventId/badge', // S10
             lazy: () =>
               import('@/pages/ParticipationBadgePage').then((m) => ({
@@ -117,6 +121,10 @@ export const router = createBrowserRouter([
             lazy: () => import('@/pages/TicketsPage').then((m) => ({ Component: m.TicketsPage })),
           },
           {
+            path: 'me/privacy', // S20
+            lazy: () => import('@/pages/PrivacyPage').then((m) => ({ Component: m.PrivacyPage })),
+          },
+          {
             path: 'notifications/:notificationId', // S18 (link in the LINE message)
             lazy: () =>
               import('@/pages/NotificationEventPage').then((m) => ({
@@ -126,6 +134,50 @@ export const router = createBrowserRouter([
         ],
       },
       { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+
+  // Partner web for event organizers (S22–S26). Outside RootLayout: no tab bar, wide-screen layout,
+  // and its own login (partnerAuthStore), separate from the app user's.
+  {
+    path: 'partner',
+    lazy: () => import('@/app/PartnerLayout').then((m) => ({ Component: m.PartnerLayout })),
+    hydrateFallbackElement: <p className="p-4 text-ink-muted">{ja.common.loading}</p>,
+    children: [
+      // No partner login needed
+      {
+        path: 'login', // S22
+        lazy: () =>
+          import('@/pages/PartnerLoginPage').then((m) => ({ Component: m.PartnerLoginPage })),
+      },
+      {
+        path: 'apply', // S26 plans and inquiry for partners
+        lazy: () =>
+          import('@/pages/partner/PartnerApplyPage').then((m) => ({
+            Component: m.PartnerApplyPage,
+          })),
+      },
+
+      // Partner login needed
+      {
+        lazy: () =>
+          import('@/app/RequirePartnerAuth').then((m) => ({ Component: m.RequirePartnerAuth })),
+        children: [
+          {
+            index: true, // S23
+            lazy: () =>
+              import('@/pages/PartnerEventsPage').then((m) => ({ Component: m.PartnerEventsPage })),
+          },
+          // S24 'events/:eventId' and S25 'org' go here.
+        ],
+      },
+      {
+        path: '*',
+        lazy: () =>
+          import('@/features/partner/components/PartnerNotFound').then((m) => ({
+            Component: m.PartnerNotFound,
+          })),
+      },
     ],
   },
 ])

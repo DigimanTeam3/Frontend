@@ -85,4 +85,16 @@ export const queryKeys = {
       [...queryKeys.partnerReport.all, 'event', eventId, range] as const,
     org: (range: object) => [...queryKeys.partnerReport.all, 'org', range] as const,
   },
+  // Partner web (S22–S26). Every partner screen keeps its keys here: logging out of the partner
+  // web removes everything under `partner.all` (logoutPartner in src/shared/api/partnerClient.ts).
+  partner: {
+    all: ['partner'] as const,
+    // My events (S23).
+    events: () => [...queryKeys.partner.all, 'events'] as const,
+  },
+  // My consents (S19 before the first check-in, S20 settings).
+  consents: {
+    all: ['consents'] as const,
+    mine: () => [...queryKeys.consents.all, 'mine'] as const,
+  },
 }
