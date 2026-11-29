@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useCompanionsQuery } from '@/features/companion/api'
-import { InitialAvatar } from '@/features/companion/components/InitialAvatar'
+import { MemberAvatar } from '@/features/companion/components/MemberAvatar'
 import { formatMeetAt } from '@/features/companion/formatMeetAt'
 import chevronIcon from '@/features/events/assets/chevron.svg'
 import { ja } from '@/shared/i18n/ja'
@@ -31,7 +31,7 @@ export function CompanionPreview({ eventId, count }: { eventId: number; count: n
                 to={`/companions/${post.id}`}
                 className="flex items-center gap-2.5 rounded-xl bg-app px-3 py-2.5 transition-opacity duration-150 ease-out active:opacity-80"
               >
-                <InitialAvatar name={post.author.nickname} size="sm" />
+                <MemberAvatar user={post.author} size="sm" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-sm/[1.5] font-bold">{post.intro}</span>
                   <span className="truncate text-xs/[1.5] text-ink-muted">

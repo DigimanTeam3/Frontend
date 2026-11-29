@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { InitialAvatar } from '@/features/companion/components/InitialAvatar'
+import { MemberAvatar } from '@/features/companion/components/MemberAvatar'
 import { StatusTag } from '@/features/companion/components/StatusTag'
 import { formatMeetAt } from '@/features/companion/formatMeetAt'
 import { ja } from '@/shared/i18n/ja'
@@ -17,7 +17,7 @@ export function CompanionCard({ post }: CompanionCardProps) {
       className="block rounded-[14px] border border-line bg-surface p-4 transition-opacity duration-150 ease-out active:opacity-80"
     >
       <div className="flex items-center gap-2">
-        <InitialAvatar name={post.author.nickname} size="sm" />
+        <MemberAvatar user={post.author} size="sm" />
         <p className="min-w-0 flex-1 truncate text-xs/[1.5] font-bold">{post.author.nickname}</p>
         <StatusTag status={post.status} />
       </div>

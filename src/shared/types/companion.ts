@@ -21,13 +21,16 @@ export interface EventSummary {
 }
 
 /**
- * What users see of each other. The server sends the id and the display name today; the photo
- * and the self-introduction are proposed to the backend and shown where they arrive.
+ * What users see of each other. The photo and the emoji come wherever a user is named; the
+ * self-introduction only in the companion detail (author, members, requests), else null.
+ * Optional: an older server sends the id and the display name only.
  */
 export interface UserSummary {
   id: number
   nickname: string
   pictureUrl?: string | null
+  /** One emoji picked on My Page. Shown instead of the photo when there is one. */
+  avatarEmoji?: string | null
   /** Self-introduction written on My Page. */
   bio?: string | null
 }
