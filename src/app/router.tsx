@@ -47,13 +47,6 @@ export const router = createBrowserRouter([
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
       },
-      {
-        path: 'partner/apply', // S26 plans and inquiry for partners
-        lazy: () =>
-          import('@/pages/partner/PartnerApplyPage').then((m) => ({
-            Component: m.PartnerApplyPage,
-          })),
-      },
 
       // Login needed
       {
@@ -134,6 +127,50 @@ export const router = createBrowserRouter([
         ],
       },
       { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+
+  // Partner web for event organizers (S22–S26). Outside RootLayout: no tab bar, wide-screen layout,
+  // and its own login (partnerAuthStore), separate from the app user's.
+  {
+    path: 'partner',
+    lazy: () => import('@/app/PartnerLayout').then((m) => ({ Component: m.PartnerLayout })),
+    hydrateFallbackElement: <p className="p-4 text-ink-muted">{ja.common.loading}</p>,
+    children: [
+      // No partner login needed
+      {
+        path: 'login', // S22
+        lazy: () =>
+          import('@/pages/PartnerLoginPage').then((m) => ({ Component: m.PartnerLoginPage })),
+      },
+      {
+        path: 'apply', // S26 plans and inquiry for partners
+        lazy: () =>
+          import('@/pages/partner/PartnerApplyPage').then((m) => ({
+            Component: m.PartnerApplyPage,
+          })),
+      },
+
+      // Partner login needed
+      {
+        lazy: () =>
+          import('@/app/RequirePartnerAuth').then((m) => ({ Component: m.RequirePartnerAuth })),
+        children: [
+          {
+            index: true, // S23
+            lazy: () =>
+              import('@/pages/PartnerEventsPage').then((m) => ({ Component: m.PartnerEventsPage })),
+          },
+          // S24 'events/:eventId' and S25 'org' go here.
+        ],
+      },
+      {
+        path: '*',
+        lazy: () =>
+          import('@/features/partner/components/PartnerNotFound').then((m) => ({
+            Component: m.PartnerNotFound,
+          })),
+      },
     ],
   },
 ])

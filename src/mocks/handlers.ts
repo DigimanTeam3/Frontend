@@ -13,6 +13,7 @@ import { missionHandlers } from '@/mocks/missionHandlers'
 import { mypageHandlers } from '@/mocks/mypageHandlers'
 import { ticketHandlers } from '@/mocks/ticketHandlers'
 import { notificationHandlers } from '@/mocks/notificationHandlers'
+import { partnerHandlers } from '@/mocks/partnerHandlers'
 import { partnerInquiryHandlers } from '@/mocks/partnerInquiryHandlers'
 import { uploadHandlers } from '@/mocks/uploadHandlers'
 import { analyticsHandlers } from '@/mocks/analyticsHandlers'
@@ -218,6 +219,7 @@ export const handlers = [
         })
   }),
   ...companionHandlers,
+  ...partnerHandlers,
   ...companionTalkHandlers,
   ...conciergeHandlers,
   ...badgeHandlers,

@@ -1199,4 +1199,76 @@ export const ja = {
       },
     },
   },
+  // Partner web for event organizers (S22 login, S23 event list, and the shared layout).
+  // Other partner screens (S24–S26) keep their own sections.
+  partner: {
+    brand: 'DigiMan',
+    brandSub: 'パートナー',
+    nav: {
+      label: 'パートナーメニュー',
+      events: 'イベント一覧',
+      org: '機関の統計',
+    },
+    logout: 'ログアウト',
+    notFound: {
+      title: 'ページが見つかりません',
+      body: 'アドレスが正しいか、もう一度ご確認ください。',
+      back: 'イベント一覧へ',
+    },
+    login: {
+      title: 'パートナーログイン',
+      lead: '主催者さま向けの管理画面です。来場レポートとイベントの状況を確認できます。',
+      email: 'メールアドレス',
+      password: 'パスワード',
+      showPassword: 'パスワードを表示',
+      hidePassword: 'パスワードを隠す',
+      submit: 'ログイン',
+      submitting: 'ログイン中…',
+      // Client-side checks, and the `field` of a 400 answer.
+      emailRequired: 'メールアドレスを入力してください。',
+      emailInvalid: 'メールアドレスの形式が正しくありません。',
+      passwordRequired: 'パスワードを入力してください。',
+      invalidCredentials: 'メールアドレスかパスワードが違います。',
+      rateLimited: (seconds: number) =>
+        `ログインの試行が多すぎます。${seconds}秒後にもう一度お試しください。`,
+      expired: 'ログインの有効期限が切れました。もう一度ログインしてください。',
+      loggedOut: 'ログアウトしました。',
+      apply: '掲載をご検討中の方は',
+      applyLink: 'プランとお問い合わせ',
+    },
+    events: {
+      title: 'イベント一覧',
+      lead: (name: string) => `${name}さまのイベントです。行を選ぶと来場レポートを開きます。`,
+      summary: {
+        label: 'イベントのまとめ',
+        events: 'イベント数',
+        ongoing: '開催中',
+        visits: '認証された来場',
+      },
+      columns: {
+        event: 'イベント',
+        period: '期間',
+        status: '状態',
+        plan: 'プラン',
+        visits: '認証来場',
+      },
+      status: {
+        upcoming: '開催前',
+        ongoing: '開催中',
+        ended: '終了',
+      },
+      plans: {
+        none: 'プランなし',
+      },
+      empty: {
+        title: 'まだイベントがありません',
+        body: '掲載のご相談は、プランとお問い合わせのページからどうぞ。',
+        action: 'プランとお問い合わせ',
+      },
+      error: {
+        title: '読み込めませんでした',
+        body: '通信状態を確認して、もう一度お試しください。',
+      },
+    },
+  },
 } as const
