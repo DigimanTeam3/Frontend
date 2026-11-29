@@ -65,6 +65,8 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
   const [tried, setTried] = useState(false)
   const { secondsLeft, lockFor } = useLockCountdown()
   const { mutate, isPending } = usePartnerLoginMutation()
+  // Set before mutate: a fast double click lands before isPending is on screen.
+  const sending = useRef(false)
   const locked = secondsLeft > 0
 
   const focusField = (field: Field) => (field === 'email' ? emailRef : passwordRef).current?.focus()
@@ -94,7 +96,7 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (isPending || locked) return
+    if (isPending || locked || sending.current) return
     setTried(true)
     setFormError(null)
     const trimmedEmail = email.trim()
@@ -105,7 +107,17 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
       focusField(firstInvalid)
       return
     }
-    mutate({ email: trimmedEmail, password }, { onSuccess: onLoggedIn, onError: handleError })
+    sending.current = true
+    mutate(
+      { email: trimmedEmail, password },
+      {
+        onSuccess: onLoggedIn,
+        onError: handleError,
+        onSettled: () => {
+          sending.current = false
+        },
+      },
+    )
   }
 
   const message = locked
