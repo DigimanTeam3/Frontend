@@ -6,6 +6,7 @@ export const paths = {
   map: () => '/map',
   concierge: () => '/concierge',
   eventDetail: (eventId: number) => `/events/${eventId}`,
+  brand: (brandId: number) => `/brands/${brandId}`,
   checkIn: (eventId: number) => `/events/${eventId}/check-in`,
   badge: (eventId: number) => `/events/${eventId}/badge`,
   missions: (eventId: number) => `/events/${eventId}/missions`,
@@ -20,7 +21,6 @@ export const paths = {
   consent: (redirect?: string) =>
     redirect ? `/consent?redirect=${encodeURIComponent(redirect)}` : '/consent',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
-  brand: (brandId: number) => `/brands/${brandId}`,
 }
 
 /** Number in a route param ("12" → 12), or null when it is not a positive whole number. */
