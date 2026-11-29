@@ -78,4 +78,11 @@ export const queryKeys = {
     detail: (notificationId: number) =>
       [...queryKeys.notifications.all, 'detail', notificationId] as const,
   },
+  // Partner reports (S24 event report, S25 organization stats). Range is `{ from, to }` or `{}`.
+  partnerReport: {
+    all: ['partnerReport'] as const,
+    event: (eventId: number, range: object) =>
+      [...queryKeys.partnerReport.all, 'event', eventId, range] as const,
+    org: (range: object) => [...queryKeys.partnerReport.all, 'org', range] as const,
+  },
 }
