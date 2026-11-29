@@ -19,7 +19,7 @@ export interface GateTicketProps {
   /** attached: with the tear-off stub, perforation and notches. none: the stub is torn off. */
   stub: 'attached' | 'none'
   look?: GateTicketLook
-  /** With stub 'none': the dark punch hole where the stub was torn off (S10). */
+  /** With stub 'none': the punch hole of the gate, beside the date (S10). */
   punched?: boolean
   /**
    * Wraps the stub paper, so the screen that tears it can move it and listen to the drag:
@@ -255,10 +255,15 @@ export function GateTicket({
               </div>
             </dl>
             {punched && stub === 'none' && (
-              <span
-                aria-hidden="true"
-                className="size-[30px] shrink-0 rounded-full border border-dashed border-ink-faint bg-ink shadow-[inset_0_2px_3px] shadow-black/35"
-              />
+              // A hole cut through the paper: the page colour shows through it, the top edge is
+              // in shadow, and the dashed ring is the mark the home ticket shows as "GATE" before
+              // the visit. (A solid dark dot read as a rendering error.)
+              <span aria-hidden="true" className="flex shrink-0 flex-col items-center gap-1">
+                <span className="size-[30px] rounded-full border-[1.2px] border-dashed border-gate bg-app shadow-[inset_0_3px_5px] shadow-ink/45" />
+                <span className="text-[9px] leading-[1.4] font-bold whitespace-nowrap text-gate-ink">
+                  {ja.gateTicket.punched}
+                </span>
+              </span>
             )}
           </div>
         </div>
