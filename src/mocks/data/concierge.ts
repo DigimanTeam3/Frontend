@@ -22,6 +22,9 @@ const lantern: ConciergeEventSummary = {
   imageUrl: null,
   isFree: true,
   companionCount: 3,
+  sponsored: true,
+  sponsorName: '서울관광재단',
+  sponsorNameJa: 'ソウル観光財団',
 }
 
 const busking: ConciergeEventSummary = {
