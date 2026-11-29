@@ -5,7 +5,7 @@ import { PaperGrain, Perforation, PunchHole } from '@/features/events/components
 import { preferJa } from '@/features/events/lib/eventText'
 import { homeCategoryLabel, ticketCategory } from '@/features/events/lib/popup'
 import { ticketDate, ticketNumber } from '@/features/events/lib/ticketText'
-import { TICKET_COLORS } from '@/features/events/lib/ticketStyle'
+import { FREE_STAMP, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventSummary } from '@/shared/types/event'
 
@@ -149,7 +149,7 @@ export function EventTicket({ event }: EventTicketProps) {
       {event.isFree && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute right-16 bottom-6 flex size-16 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 opacity-90 ${color.border} ${color.text}`}
+          className={`pointer-events-none absolute right-16 bottom-6 flex size-16 -rotate-[8deg] flex-col items-center justify-center rounded-full border-2 ${FREE_STAMP}`}
         >
           <span className="absolute inset-[3px] rounded-full border border-current opacity-60" />
           <span className="font-mincho text-[17px]/[1.1] font-extrabold">{t.freeStamp}</span>
