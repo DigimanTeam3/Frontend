@@ -14,6 +14,7 @@ import { ticketHandlers } from '@/mocks/ticketHandlers'
 import { notificationHandlers } from '@/mocks/notificationHandlers'
 import { partnerInquiryHandlers } from '@/mocks/partnerInquiryHandlers'
 import { uploadHandlers } from '@/mocks/uploadHandlers'
+import { analyticsHandlers } from '@/mocks/analyticsHandlers'
 import {
   MOCK_ACCESS_TOKEN,
   MOCK_AUTH_CODE,
@@ -227,5 +228,6 @@ export const handlers = [
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
+  ...analyticsHandlers,
   ...partnerInquiryHandlers,
 ]

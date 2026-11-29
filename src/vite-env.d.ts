@@ -6,6 +6,8 @@ interface ImportMetaEnv {
   readonly VITE_LINE_CHANNEL_ID?: string
   /** "off": read replies with the browser voice only (no POST /concierge/speech). */
   readonly VITE_SERVER_VOICE?: string
+  /** "off": record no impressions or clicks (no POST /analytics/events). */
+  readonly VITE_ANALYTICS?: string
 }
 
 interface ImportMeta {

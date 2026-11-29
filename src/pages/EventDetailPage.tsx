@@ -28,7 +28,7 @@ export function EventDetailPage() {
     // Full-screen layout (BARE_PATHS in layoutChrome.ts): the hero image reaches the screen edges.
     <div className="min-h-dvh bg-app">
       {content}
-      {event && !isError && <EventDetailCta eventId={event.id} />}
+      {event && !isError && <EventDetailCta event={event} />}
     </div>
   )
 }
