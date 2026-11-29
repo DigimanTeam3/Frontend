@@ -220,6 +220,7 @@ export const handlers = [
   ...companionTalkHandlers,
   ...conciergeHandlers,
   ...badgeHandlers,
+  ...brandHandlers,
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
@@ -228,6 +229,5 @@ export const handlers = [
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
-  ...brandHandlers,
   ...partnerInquiryHandlers,
 ]
