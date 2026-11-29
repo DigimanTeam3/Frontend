@@ -9,7 +9,9 @@ export const queryKeys = {
     pages: (params: object) => [...queryKeys.events.all, 'pages', params] as const,
     // Result count only (S03 filter sheet).
     count: (params: object) => [...queryKeys.events.all, 'count', params] as const,
-    detail: (eventId: number) => [...queryKeys.events.all, 'detail', eventId] as const,
+    // signedIn is part of the key: `isFavorite` is only true with a token, so it differs after login.
+    detail: (eventId: number, signedIn: boolean) =>
+      [...queryKeys.events.all, 'detail', eventId, signedIn] as const,
     // S04: every event at once for the map
     map: () => [...queryKeys.events.all, 'map'] as const,
     // S02: every page of some conditions at once (pop-ups are split from exhibitions here)
@@ -61,6 +63,8 @@ export const queryKeys = {
     badges: () => [...queryKeys.me.all, 'badges'] as const,
     companions: () => [...queryKeys.me.all, 'companions'] as const,
     participations: () => [...queryKeys.me.all, 'participations'] as const,
+    // My bookmarked events (S15). S05 changes it at once when its button is tapped.
+    favorites: () => [...queryKeys.me.all, 'favorites'] as const,
   },
   // Saved conditions (予約券, S17).
   tickets: {

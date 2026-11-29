@@ -1,13 +1,22 @@
-import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { ApiError, apiClient } from '@/shared/api/client'
 import { queryKeys } from '@/shared/api/queryKeys'
+import { useAuthStore } from '@/shared/stores/authStore'
 import type {
   EventArea,
   EventCategory,
   EventDetail,
   EventListItem,
   EventListResponse,
+  FavoriteResponse,
 } from '@/shared/types/event'
+import type { Page } from '@/shared/types/page'
 
 /** Query values of GET /api/events (issues #12 and #13). */
 export interface EventListParams {
@@ -126,11 +135,58 @@ export function isNotFoundError(error: unknown) {
 
 /** Event detail (S05). Pass null for an id that is not a number; nothing is fetched. */
 export function useEventDetailQuery(eventId: number | null) {
+  const signedIn = useAuthStore((state) => state.accessToken !== null)
   return useQuery({
-    queryKey: queryKeys.events.detail(eventId ?? -1),
+    queryKey: queryKeys.events.detail(eventId ?? -1, signedIn),
     queryFn: () => getEventDetail(eventId as number),
     enabled: eventId !== null,
     // A missing event stays missing; only retry network and server errors.
     retry: (failureCount, error) => !isNotFoundError(error) && failureCount < 1,
+  })
+}
+
+/** Puts the event into my bookmarks (on) or takes it out. Needs login; safe to repeat. */
+export function setFavorite(eventId: number, on: boolean) {
+  return apiClient<FavoriteResponse>(`/events/${eventId}/favorite`, {
+    method: on ? 'POST' : 'DELETE',
+  })
+}
+
+/**
+ * The S05 bookmark button. The button and my bookmark list (S15) change at once; on a failure both
+ * are put back. The list is refetched afterwards, so it ends in the server's order.
+ */
+export function useFavoriteMutation(eventId: number) {
+  const queryClient = useQueryClient()
+  const detailKey = queryKeys.events.detail(eventId, true)
+  const listKey = queryKeys.me.favorites()
+
+  return useMutation({
+    mutationFn: (on: boolean) => setFavorite(eventId, on),
+    onMutate: async (on) => {
+      await queryClient.cancelQueries({ queryKey: detailKey })
+      await queryClient.cancelQueries({ queryKey: listKey })
+      const detail = queryClient.getQueryData<EventDetail>(detailKey)
+      const list = queryClient.getQueryData<Page<EventListItem>>(listKey)
+      if (detail) queryClient.setQueryData(detailKey, { ...detail, isFavorite: on })
+      if (list) {
+        const others = list.items.filter((item) => item.id !== eventId)
+        const items = on && detail ? [{ ...detail, isFavorite: true }, ...others] : others
+        const total = list.total + items.length - list.items.length
+        queryClient.setQueryData(listKey, { ...list, items, total })
+      }
+      return { detail, list }
+    },
+    onError: (error, _on, context) => {
+      // A 401 has signed the user out and cleared the cache: do not put their data back.
+      if (error instanceof ApiError && error.status === 401) return
+      if (context?.detail) queryClient.setQueryData(detailKey, context.detail)
+      if (context?.list) queryClient.setQueryData(listKey, context.list)
+    },
+    onSuccess: (result) => {
+      const detail = queryClient.getQueryData<EventDetail>(detailKey)
+      if (detail) queryClient.setQueryData(detailKey, { ...detail, isFavorite: result.isFavorite })
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: listKey }),
   })
 }

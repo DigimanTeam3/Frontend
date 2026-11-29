@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw/http'
 import { eventDetails } from '@/mocks/data/events'
+import { isFavorite } from '@/mocks/data/favorites'
 import {
   countMissions,
   findJourneyEvent,
@@ -67,7 +68,7 @@ export const checkinHandlers = [
   // the events both mocks have; this adds what the real server also sends (missionCount,
   // verificationRadius) and the journey test events (25, 9003–9006) that exist only here.
   // It is listed before the event handlers in handlers.ts, so it answers for every event id.
-  http.get('/api/events/:eventId', async ({ params }) => {
+  http.get('/api/events/:eventId', async ({ params, request }) => {
     await mockDelay()
     const eventId = Number(params.eventId)
     const hooked = testHookResponse(eventId)
@@ -76,7 +77,12 @@ export const checkinHandlers = [
     const event = findJourneyEvent(eventId)
     const detail = eventDetails.find((item) => item.id === eventId)
     if (!event && !detail) return eventNotFound()
-    return HttpResponse.json({ ...detail, ...event, missionCount: countMissions(eventId) })
+    return HttpResponse.json({
+      ...detail,
+      ...event,
+      isFavorite: isFavorite(request, eventId),
+      missionCount: countMissions(eventId),
+    })
   }),
 
   // Create-or-get: 201 for a new participation, 200 for the one I already have.

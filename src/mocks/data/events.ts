@@ -1,8 +1,11 @@
 import type { EventArea, EventDetail, EventSummary } from '@/shared/types/event'
 
+/** A mock event without `isFavorite`: the handlers add it per request (mocks/data/favorites.ts). */
+export type MockEventDetail = Omit<EventDetail, 'isFavorite'>
+
 // Mock events in the API proposal shape. Dates are spread around the hackathon (2026-11-29)
 // so the 開催前 / 開催中 / 終了 tags all show up.
-export const eventDetails: EventDetail[] = [
+export const eventDetails: MockEventDetail[] = [
   {
     id: 1,
     title: '서울빛초롱축제',
@@ -350,7 +353,7 @@ export const eventDetails: EventDetail[] = [
   },
 ]
 
-export function toEventSummary(event: EventDetail): EventSummary {
+export function toEventSummary(event: MockEventDetail): EventSummary {
   return {
     id: event.id,
     title: event.title,

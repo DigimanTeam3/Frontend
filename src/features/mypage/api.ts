@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 import { apiClient } from '@/shared/api/client'
 import { getMyBadges } from '@/shared/api/badges'
 import { queryKeys } from '@/shared/api/queryKeys'
+import type { EventListItem } from '@/shared/types/event'
 import type { MyCompanion, MyParticipation, MySummary, User } from '@/shared/types/me'
 import type { Page } from '@/shared/types/page'
 
 // Page size that holds every participation (and every companion post) for now.
 const PARTICIPATION_PAGE_SIZE = 100
 const COMPANION_PAGE_SIZE = 100
+const FAVORITE_PAGE_SIZE = 100
 
 export function useMeQuery() {
   return useQuery({
@@ -48,6 +50,17 @@ export function useMyCompanionsQuery() {
     queryFn: () => {
       const query = new URLSearchParams({ page: '1', size: String(COMPANION_PAGE_SIZE) })
       return apiClient<Page<MyCompanion>>(`/me/companions?${query}`)
+    },
+  })
+}
+
+/** My bookmarked events, newest bookmark first (the server's order). S05 updates this cache. */
+export function useMyFavoritesQuery() {
+  return useQuery({
+    queryKey: queryKeys.me.favorites(),
+    queryFn: () => {
+      const query = new URLSearchParams({ page: '1', size: String(FAVORITE_PAGE_SIZE) })
+      return apiClient<Page<EventListItem>>(`/me/favorites?${query}`)
     },
   })
 }
