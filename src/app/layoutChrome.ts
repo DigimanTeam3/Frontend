@@ -21,8 +21,6 @@ const FULL_BLEED_TAB_PATHS = [
 const BARE_PATHS: string[] = [
   '/events/:eventId', // S05: hero image edge to edge, back button drawn in the hero
   '/concierge', // S16: counter pinned at the top, input bar at the bottom
-  '/partner/events/:eventId', // S24: partner report draws its own header
-  '/partner/org', // S25: partner stats draws its own header
 ]
 
 // The gate flow is a scene you leave rather than go back from, so it gets a close button.

@@ -39,17 +39,6 @@ export const router = createBrowserRouter([
         lazy: () =>
           import('@/pages/CompanionListPage').then((m) => ({ Component: m.CompanionListPage })),
       },
-      // Partner web. Partner login and layout (S22, S23) wrap these later.
-      {
-        path: 'partner/events/:eventId', // S24
-        lazy: () =>
-          import('@/pages/partner/EventReportPage').then((m) => ({ Component: m.EventReportPage })),
-      },
-      {
-        path: 'partner/org', // S25
-        lazy: () =>
-          import('@/pages/partner/OrgStatsPage').then((m) => ({ Component: m.OrgStatsPage })),
-      },
       {
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
@@ -168,7 +157,18 @@ export const router = createBrowserRouter([
             lazy: () =>
               import('@/pages/PartnerEventsPage').then((m) => ({ Component: m.PartnerEventsPage })),
           },
-          // S24 'events/:eventId' and S25 'org' go here.
+          {
+            path: 'events/:eventId', // S24
+            lazy: () =>
+              import('@/pages/partner/EventReportPage').then((m) => ({
+                Component: m.EventReportPage,
+              })),
+          },
+          {
+            path: 'org', // S25
+            lazy: () =>
+              import('@/pages/partner/OrgStatsPage').then((m) => ({ Component: m.OrgStatsPage })),
+          },
         ],
       },
       {

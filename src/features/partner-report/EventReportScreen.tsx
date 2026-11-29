@@ -83,7 +83,7 @@ export function EventReportScreen() {
   }
 
   return (
-    <div className="flex flex-col gap-5 px-gutter pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+32px)]">
+    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5">
       {header}
       {body}
     </div>
