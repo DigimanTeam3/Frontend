@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { BrandLink } from '@/features/brand/components/BrandLink'
 import chevronIcon from '@/features/events/assets/chevron.svg'
 import globeIcon from '@/features/events/assets/globe.svg'
+import { CompanionPreview } from '@/features/events/components/detail/CompanionPreview'
 import { EventHero } from '@/features/events/components/detail/EventHero'
 import { EventInfoTicket } from '@/features/events/components/detail/EventInfoTicket'
 import { EventTags } from '@/features/events/components/detail/EventTags'
@@ -65,6 +66,10 @@ export function EventDetailView({ event }: { event: EventDetail }) {
             )}
           </p>
         </header>
+        {/* With posts, the companions come first (see CompanionPreview); without, they stay last. */}
+        {event.companionCount > 0 && (
+          <CompanionPreview eventId={event.id} count={event.companionCount} />
+        )}
 
         {event.brandId != null && <BrandLink brandId={event.brandId} />}
 
@@ -79,20 +84,20 @@ export function EventDetailView({ event }: { event: EventDetail }) {
           </p>
         </section>
 
-        <section className="flex flex-col gap-3">
-          <Link to={`/events/${event.id}/companions`} className="flex items-center gap-1">
-            <h2 className="flex-1 text-lg/[1.45] font-bold">{t.companions}</h2>
-            <span className="text-[13px]/[1.6] text-ink-muted">
-              {t.companionCount(event.companionCount)}
-            </span>
-            <img src={chevronIcon} alt="" width={16} height={16} />
-          </Link>
-          {event.companionCount === 0 && (
+        {event.companionCount === 0 && (
+          <section className="flex flex-col gap-3">
+            <Link to={`/events/${event.id}/companions`} className="flex items-center gap-1">
+              <h2 className="flex-1 text-lg/[1.45] font-bold">{t.companions}</h2>
+              <span className="text-[13px]/[1.6] text-ink-muted">
+                {t.companionCount(event.companionCount)}
+              </span>
+              <img src={chevronIcon} alt="" width={16} height={16} />
+            </Link>
             <p className="rounded-[14px] border border-dashed border-line px-4 py-3 text-[13px]/[1.6] text-ink-muted">
               {t.noCompanions}
             </p>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </article>
   )

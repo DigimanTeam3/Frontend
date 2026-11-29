@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { ja } from '@/shared/i18n/ja'
+import { historyIndex, parentScreen, previousScreen } from '@/shared/lib/screenTrail'
 import chevronLeftIcon from '@/shared/ui/icons/chevron-left.svg'
 import closeIcon from '@/shared/ui/icons/close.svg'
 
@@ -46,12 +47,20 @@ export function TopBar({ title, leading = 'back', fallback = '/', trailing }: To
 // also after a redirect with replace, e.g. /me -> /login).
 // A flow that must not return to an earlier step on close (e.g. S09 -> S10) moves between its
 // steps with replace.
+// A screen that names a parent (useParentScreen, S08) leads to that parent instead: by a step back
+// when the parent is the screen right behind it, otherwise the parent takes the place of the
+// screen, so that the parent's own back does not return to it.
 function useGoBack(fallback: string) {
   const navigate = useNavigate()
 
   return () => {
-    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
-    if (idx > 0) navigate(-1)
+    const idx = historyIndex()
+    const parent = parentScreen()
+    const behind = previousScreen()
+    // After a reload the screen behind is not known: then a step back, as on any other screen.
+    const stepBack = behind === parent || (idx > 0 && behind === undefined)
+    if (parent && !stepBack) navigate(parent, { replace: true })
+    else if (idx > 0) navigate(-1)
     else navigate(fallback, { replace: true })
   }
 }

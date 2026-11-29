@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useParams } from 'react-router'
 import { getLayoutChrome } from '@/app/layoutChrome'
+import { rememberScreen } from '@/shared/lib/screenTrail'
 import { TabBar } from '@/shared/ui/TabBar'
 import { TopBar } from '@/shared/ui/TopBar'
 
@@ -15,7 +17,13 @@ const MAIN_PADDING = {
 // Mobile frame for every screen: 390px design, up to 430px wide, centered on larger screens.
 // Bars per screen are decided in layoutChrome.ts. Safe areas need viewport-fit=cover (index.html).
 export function RootLayout() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
+  // Back from a screen with a parent (S08) asks which screen is one step back (screenTrail).
+  // `location` is new on every move, also on a move to the same address.
+  useEffect(() => {
+    rememberScreen(pathname)
+  }, [location, pathname])
   // Only the catch-all (404) route has a "*" param.
   const isNotFound = useParams()['*'] !== undefined
   const chrome = getLayoutChrome(pathname, isNotFound)

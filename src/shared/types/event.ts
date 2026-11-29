@@ -29,6 +29,9 @@ export interface EventSummary {
   /** Name of that brand or organization (original text); null when not sponsored. */
   sponsorName?: string | null
   sponsorNameJa?: string | null
+  /** Who holds the event; null when it is not known. Items of the map list do not carry the two. */
+  organizer?: string | null
+  organizerJa?: string | null
 }
 
 /** GET /api/events/{eventId} */

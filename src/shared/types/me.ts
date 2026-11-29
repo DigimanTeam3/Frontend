@@ -8,6 +8,8 @@ export interface User {
   provider: 'line' | 'demo'
   nickname: string
   profileImage: string | null
+  /** Self-introduction ('' when there is none). */
+  bio?: string
 }
 
 /** GET /me/summary: counts for My Page. */
