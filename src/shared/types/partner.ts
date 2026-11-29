@@ -1,4 +1,5 @@
 // Partner web (S22–S26): pages for event organizers. Shapes follow issue #127.
+import type { PartnerPlan } from '@/shared/types/partnerInquiry'
 
 /** business: pop-ups and brands. organization: ward offices and tourism bodies (they also get S25). */
 export type PartnerKind = 'business' | 'organization'
@@ -22,8 +23,8 @@ export interface PartnerLoginResponse {
   partner: Partner
 }
 
-/** Product the event runs on (the plans of S26). */
-export type PartnerPlan = 'brand_mission' | 'verified_visit' | 'promotion'
+/** Product the event runs on: one of the plans of S26. */
+export type { PartnerPlan }
 
 /** One row of GET /api/partner/events. */
 export interface PartnerEvent {

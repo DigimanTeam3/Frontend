@@ -1229,10 +1229,6 @@ export const ja = {
         ended: '終了',
       },
       plans: {
-        // Same names as the plans of S26.
-        brand_mission: 'ブランドミッションパッケージ',
-        verified_visit: '認証来場の成果型',
-        promotion: '日本語プロモーション代行',
         none: 'プランなし',
       },
       empty: {

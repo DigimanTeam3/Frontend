@@ -20,7 +20,8 @@ const STATUS_STYLE: Record<PartnerEventStatus, string> = {
 }
 
 function planLabel(plan: PartnerPlan | null) {
-  return (plan && t.plans[plan]) ?? t.plans.none
+  // Same names as the plans page (S26).
+  return plan ? ja.partnerApply.plans[plan].name : t.plans.none
 }
 
 // S23 rows. A row opens the visit report of that event (S24).
