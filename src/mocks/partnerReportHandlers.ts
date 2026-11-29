@@ -1,9 +1,9 @@
 import { http, HttpResponse } from 'msw/http'
 import { buildEventReport, buildOrgStats } from '@/mocks/data/partnerReport'
+import { currentPartnerAccount } from '@/mocks/partnerHandlers'
 import { errorResponse, mockDelay, mockErrorFor } from '@/mocks/utils'
 
-// S24 / S25 partner reports (spec: issue #129).
-// The partner token check joins here once partner login (S22 #127) is in.
+// S24 / S25 partner reports (spec: issue #129). Both need the partner token of S22 (#127).
 
 /** Event id that answers 403 (another partner's event). */
 const MOCK_FORBIDDEN_EVENT_ID = 9003
@@ -28,9 +28,14 @@ function readRange(request: Request) {
   return { range: { from, to } }
 }
 
+function partnerUnauthorized() {
+  return errorResponse(401, 'UNAUTHORIZED', 'partner login required')
+}
+
 export const partnerReportHandlers = [
   http.get('/api/partner/events/:eventId/report', async ({ params, request }) => {
     await mockDelay()
+    if (!currentPartnerAccount(request)) return partnerUnauthorized()
     const eventId = Number(params.eventId)
     const mockError = mockErrorFor(eventId)
     if (mockError) return mockError
@@ -46,6 +51,11 @@ export const partnerReportHandlers = [
   }),
   http.get('/api/partner/org/stats', async ({ request }) => {
     await mockDelay()
+    const account = currentPartnerAccount(request)
+    if (!account) return partnerUnauthorized()
+    if (account.partner.kind !== 'organization') {
+      return errorResponse(403, 'FORBIDDEN', 'not an organization account')
+    }
     const { range, error } = readRange(request)
     if (error) return error
     return HttpResponse.json(buildOrgStats(range))
