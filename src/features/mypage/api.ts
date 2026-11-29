@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/shared/api/client'
 import { getMyBadges } from '@/shared/api/badges'
 import { queryKeys } from '@/shared/api/queryKeys'
@@ -15,6 +15,19 @@ export function useMeQuery() {
   return useQuery({
     queryKey: queryKeys.me.profile(),
     queryFn: () => apiClient<User>('/me'),
+  })
+}
+
+/**
+ * Changes my display name (PATCH /me takes 1 to 50 characters as `displayName`). The answer is
+ * the whole profile, so the screen shows the new name without asking again.
+ */
+export function useUpdateProfileMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (displayName: string) =>
+      apiClient<User>('/me', { method: 'PATCH', body: JSON.stringify({ displayName }) }),
+    onSuccess: (user) => queryClient.setQueryData(queryKeys.me.profile(), user),
   })
 }
 
