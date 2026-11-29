@@ -9,10 +9,10 @@ import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
 import { favoriteHandlers } from '@/mocks/favoriteHandlers'
 import { missionHandlers } from '@/mocks/missionHandlers'
+import { partnerReportHandlers } from '@/mocks/partnerReportHandlers'
 import { mypageHandlers } from '@/mocks/mypageHandlers'
 import { ticketHandlers } from '@/mocks/ticketHandlers'
 import { notificationHandlers } from '@/mocks/notificationHandlers'
-import { partnerReportHandlers } from '@/mocks/partnerReportHandlers'
 import { partnerHandlers } from '@/mocks/partnerHandlers'
 import { partnerInquiryHandlers } from '@/mocks/partnerInquiryHandlers'
 import { uploadHandlers } from '@/mocks/uploadHandlers'
@@ -225,11 +225,11 @@ export const handlers = [
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
+  ...partnerReportHandlers,
   ...consentHandlers,
   ...favoriteHandlers,
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
   ...partnerInquiryHandlers,
-  ...partnerReportHandlers,
 ]
