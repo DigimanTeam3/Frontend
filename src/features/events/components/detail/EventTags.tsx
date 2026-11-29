@@ -1,6 +1,7 @@
 import { categoryLabel, eventStatus } from '@/features/events/lib/eventText'
 import { ja } from '@/shared/i18n/ja'
 import type { EventCategory, EventDetail } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 const TAG_BASE = 'inline-flex items-center gap-1 rounded-md px-2 py-[3px] text-xs/normal font-bold'
 
@@ -18,6 +19,7 @@ const STATUS_STYLE = {
 
 export function EventTags({ event }: { event: EventDetail }) {
   const status = eventStatus(event.startDate, event.endDate)
+  const sponsor = event.sponsorNameJa ?? event.sponsorName ?? null
 
   return (
     <ul className="flex flex-wrap gap-1.5">
@@ -31,6 +33,12 @@ export function EventTags({ event }: { event: EventDetail }) {
         </li>
       )}
       <li className={`${TAG_BASE} ${STATUS_STYLE[status]}`}>{ja.eventDetail.status[status]}</li>
+      {event.sponsored && (
+        <li className="flex items-center gap-1.5 text-xs/normal text-ink-muted">
+          <SponsoredLabel />
+          {sponsor && <span>{ja.sponsored.by(sponsor)}</span>}
+        </li>
+      )}
     </ul>
   )
 }
