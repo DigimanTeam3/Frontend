@@ -1014,6 +1014,10 @@ export const ja = {
     delete: '削除',
     // Accessible name of the delete button: says which ticket it removes.
     deleteLabel: (condition: string) => `${condition} の予約券を削除`,
+    // Asked after the delete button, with the two answers.
+    confirmDelete: 'この予約券を削除しますか？',
+    confirm: '削除する',
+    keep: 'やめる',
     deleted: '予約券を削除しました。',
     deleteError: '削除できませんでした。もう一度お試しください。',
     // Link on a ticket an event has arrived for: opens the alert page of that event (S18).
