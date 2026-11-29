@@ -640,6 +640,35 @@ export const ja = {
     message: 'ページが見つかりません。',
     backHome: 'ホームに戻る',
   },
+  // Brand page (S21: src/pages/BrandPage.tsx, src/features/brand).
+  brand: {
+    // Printed number on the brand plate, e.g. "BRAND No.001".
+    code: (id: string) => `BRAND No.${id}`,
+    logoAlt: (name: string) => `${name}のロゴ`,
+    events: {
+      title: '開催中・開催予定のイベント',
+      emptyTitle: '今はイベントがありません',
+      emptyBody: '次のイベントが決まると、ここに表示されます。',
+    },
+    missions: {
+      title: 'ブランドミッション',
+      hint: '会場で到着チェックをすると挑戦できます。',
+      empty: 'ブランドミッションはまだありません。',
+      method: { photo: '写真', text: 'ひとこと' },
+      reward: (sticker: string) => `達成で「${sticker}」`,
+    },
+    stickers: {
+      title: 'もらえるステッカー',
+      hint: 'ブランドミッションを達成するともらえます。',
+      empty: 'ステッカーはまだありません。',
+    },
+    notFound: {
+      title: 'ブランドが見つかりません',
+      body: 'リンクが正しいか、もう一度ご確認ください。',
+    },
+    // Link on the event detail (S05) when the event has a brand.
+    fromEvent: 'ブランドページへ',
+  },
   // PR label on events a brand or organization runs (C11: src/shared/ui/SponsoredLabel.tsx).
   sponsored: {
     mark: 'PR',

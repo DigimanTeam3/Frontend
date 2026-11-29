@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { BrandLink } from '@/features/brand/components/BrandLink'
 import chevronIcon from '@/features/events/assets/chevron.svg'
 import globeIcon from '@/features/events/assets/globe.svg'
 import { EventHero } from '@/features/events/components/detail/EventHero'
@@ -57,6 +58,8 @@ export function EventDetailView({ event }: { event: EventDetail }) {
             )}
           </p>
         </header>
+
+        {event.brandId != null && <BrandLink brandId={event.brandId} />}
 
         <EventInfoTicket event={event} pick={pick} />
 
