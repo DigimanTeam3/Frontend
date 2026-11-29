@@ -6,6 +6,7 @@ export const paths = {
   map: () => '/map',
   concierge: () => '/concierge',
   eventDetail: (eventId: number) => `/events/${eventId}`,
+  brand: (brandId: number) => `/brands/${brandId}`,
   checkIn: (eventId: number) => `/events/${eventId}/check-in`,
   badge: (eventId: number) => `/events/${eventId}/badge`,
   missions: (eventId: number) => `/events/${eventId}/missions`,
@@ -15,7 +16,17 @@ export const paths = {
   companionPost: (postId: number) => `/companions/${postId}`,
   me: () => '/me',
   tickets: () => '/me/tickets',
+  privacy: () => '/me/privacy',
+  /** S19, then back to `redirect` (a path inside this app) once answered. */
+  consent: (redirect?: string) =>
+    redirect ? `/consent?redirect=${encodeURIComponent(redirect)}` : '/consent',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
+  // Partner web (S22–S26)
+  partnerHome: () => '/admin',
+  partnerLogin: () => '/admin/login',
+  partnerEvent: (eventId: number) => `/admin/events/${eventId}`,
+  partnerOrg: () => '/admin/org',
+  partnerApply: () => '/admin/apply',
 }
 
 /** Number in a route param ("12" → 12), or null when it is not a positive whole number. */

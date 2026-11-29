@@ -5,6 +5,7 @@ import { ticketDate } from '@/features/events/lib/ticketText'
 import { FREE_STAMP, JA_TITLE_BREAK, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventListItem } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 // Search result as a small ticket (S03). Same paper colors as the home ticket, no title animation.
 export function SearchResultCard({ event, to }: { event: EventListItem; to: string }) {
@@ -26,6 +27,7 @@ export function SearchResultCard({ event, to }: { event: EventListItem; to: stri
         <p className={`flex items-center gap-1.5 text-xs/[1.4] font-bold ${color.text}`}>
           <span aria-hidden="true" className={`h-3.5 w-1 ${color.bar}`} />
           {categoryLabel(event.category)}
+          {event.sponsored && <SponsoredLabel className="ml-0.5" />}
         </p>
         <h2
           lang={hasJa ? undefined : 'ko'}

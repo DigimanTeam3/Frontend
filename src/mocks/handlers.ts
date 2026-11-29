@@ -3,15 +3,21 @@ import { http, HttpResponse } from 'msw/http'
 import { companionHandlers } from '@/mocks/companionHandlers'
 import { companionTalkHandlers } from '@/mocks/companionTalkHandlers'
 import { conciergeHandlers } from '@/mocks/conciergeHandlers'
+import { consentHandlers } from '@/mocks/consentHandlers'
 import { badgeHandlers } from '@/mocks/badgeHandlers'
+import { brandHandlers } from '@/mocks/brandHandlers'
 import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
 import { favoriteHandlers } from '@/mocks/favoriteHandlers'
 import { missionHandlers } from '@/mocks/missionHandlers'
+import { partnerReportHandlers } from '@/mocks/partnerReportHandlers'
 import { mypageHandlers } from '@/mocks/mypageHandlers'
 import { ticketHandlers } from '@/mocks/ticketHandlers'
 import { notificationHandlers } from '@/mocks/notificationHandlers'
+import { partnerHandlers } from '@/mocks/partnerHandlers'
+import { partnerInquiryHandlers } from '@/mocks/partnerInquiryHandlers'
 import { uploadHandlers } from '@/mocks/uploadHandlers'
+import { analyticsHandlers } from '@/mocks/analyticsHandlers'
 import {
   MOCK_ACCESS_TOKEN,
   MOCK_AUTH_CODE,
@@ -214,14 +220,20 @@ export const handlers = [
         })
   }),
   ...companionHandlers,
+  ...partnerHandlers,
   ...companionTalkHandlers,
   ...conciergeHandlers,
   ...badgeHandlers,
+  ...brandHandlers,
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
+  ...partnerReportHandlers,
+  ...consentHandlers,
   ...favoriteHandlers,
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
+  ...analyticsHandlers,
+  ...partnerInquiryHandlers,
 ]

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { BrandLink } from '@/features/brand/components/BrandLink'
 import chevronIcon from '@/features/events/assets/chevron.svg'
 import globeIcon from '@/features/events/assets/globe.svg'
 import { CompanionPreview } from '@/features/events/components/detail/CompanionPreview'
@@ -69,6 +70,8 @@ export function EventDetailView({ event }: { event: EventDetail }) {
         {event.companionCount > 0 && (
           <CompanionPreview eventId={event.id} count={event.companionCount} />
         )}
+
+        {event.brandId != null && <BrandLink brandId={event.brandId} />}
 
         <EventInfoTicket event={event} pick={pick} />
 

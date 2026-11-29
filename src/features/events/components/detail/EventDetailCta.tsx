@@ -1,21 +1,21 @@
 import { Link } from 'react-router'
 import { eventStatus } from '@/features/events/lib/eventText'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick, type TrackableEvent } from '@/shared/lib/analytics'
 
 const BUTTON = 'flex h-[52px] items-center justify-center rounded-[14px] px-5 text-[15px] font-bold'
 
 export interface EventDetailCtaProps {
-  eventId: number
-  startDate: string
-  endDate: string
+  event: TrackableEvent & { startDate: string; endDate: string }
 }
 
 // Fixed bottom bar: entrances to S07 (write a companion post) and S09 (gate).
 // It sits over the tab bar on this screen, as in the Figma S05 frame.
 // The gate opens only while the event is on; before and after, the button says why it is closed.
-export function EventDetailCta({ eventId, startDate, endDate }: EventDetailCtaProps) {
+export function EventDetailCta({ event }: EventDetailCtaProps) {
+  const eventId = event.id
   const t = ja.eventDetail
-  const status = eventStatus(startDate, endDate)
+  const status = eventStatus(event.startDate, event.endDate)
   const open = status === 'ongoing'
 
   return (
@@ -34,6 +34,7 @@ export function EventDetailCta({ eventId, startDate, endDate }: EventDetailCtaPr
         {open ? (
           <Link
             to={`/events/${eventId}/check-in`}
+            onClick={() => trackClick(event, 'detail')}
             className={`${BUTTON} flex-1 bg-gate-ink text-white shadow-[0_6px_16px_-6px_var(--color-gate-ink)] active:opacity-85`}
           >
             {t.checkIn}

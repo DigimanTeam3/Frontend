@@ -22,6 +22,9 @@ export const eventDetails: MockEventDetail[] = [
     imageUrl: null,
     isFree: true,
     companionCount: 3,
+    sponsored: true,
+    sponsorName: '서울관광재단',
+    sponsorNameJa: 'ソウル観光財団',
     address: '서울 종로구 세종대로 175',
     addressJa: '鍾路区 世宗大路 175',
     hours: '매일 17:00 – 23:00',
@@ -348,6 +351,9 @@ export const eventDetails: MockEventDetail[] = [
     imageUrl: null,
     isFree: true,
     companionCount: 0,
+    sponsored: true,
+    sponsorName: '말랑마켓',
+    sponsorNameJa: 'マルランマーケット',
     address: '서울 마포구 양화로 188',
     addressJa: '麻浦区 楊花路 188',
     hours: '11:00 – 21:00',
@@ -360,6 +366,7 @@ export const eventDetails: MockEventDetail[] = [
     description: '인기 캐릭터 굿즈와 포토존을 만날 수 있는 기간 한정 팝업스토어입니다.',
     descriptionJa:
       '人気キャラクターのグッズとフォトスポットがある期間限定のポップアップストアです。',
+    brandId: 1, // S21 brand page (mocks/data/brands.ts)
   },
 ]
 
@@ -379,6 +386,9 @@ export function toEventSummary(event: MockEventDetail): EventSummary {
     isFree: event.isFree,
     companionCount: event.companionCount,
     source: event.source ?? null,
+    sponsored: event.sponsored ?? false,
+    sponsorName: event.sponsorName ?? null,
+    sponsorNameJa: event.sponsorNameJa ?? null,
     organizer: event.organizer ?? null,
     organizerJa: event.organizerJa ?? null,
   }

@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { SparkleIcon } from '@/features/concierge/components/icons'
 import { serial, ticketPeriod } from '@/features/concierge/lib/format'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick } from '@/shared/lib/analytics'
+import { useImpression } from '@/shared/lib/useImpression'
 import type { ConciergeEventCategory, ConciergeRecommendation } from '@/shared/types/concierge'
 
 const t = ja.concierge.ticket
@@ -36,9 +38,13 @@ export function VoiceTicket({
   const style = known ? CATEGORY_STYLE[event.category] : OTHER_STYLE
   const category = known ? t.category[event.category].ja : t.otherCategory.ja
   const venue = event.venueNameJa ?? event.venueName
+  // The ticket still coming out of the slot is shown again with its buttons: counted there.
+  const impressionRef = useImpression<HTMLElement>(event, 'concierge', actions)
+  const onDetail = () => trackClick(event, 'concierge')
 
   return (
     <article
+      ref={impressionRef}
       aria-label={event.titleJa ?? event.title}
       aria-current={reading ? 'true' : undefined}
       className={`flex overflow-hidden rounded-[14px] border-2 bg-[var(--digu-paper)] text-[var(--digu-ink)] shadow-[0_6px_16px_-10px_rgba(26,28,38,0.45)] transition-colors duration-200 ${reading ? 'border-[var(--digu-pink)]' : 'border-transparent'}`}
@@ -59,7 +65,7 @@ export function VoiceTicket({
 
         <div>
           <h3 className="font-mincho text-[19px] leading-[1.3] font-extrabold tracking-[0.01em]">
-            <Link to={`/events/${event.id}`} className="grid">
+            <Link to={`/events/${event.id}`} onClick={onDetail} className="grid">
               {event.titleJa && revealDelay !== null ? (
                 <>
                   <span
@@ -111,6 +117,7 @@ export function VoiceTicket({
           <div className="flex gap-2">
             <Link
               to={`/events/${event.id}`}
+              onClick={onDetail}
               className="flex min-h-10 flex-1 items-center justify-center rounded-[10px] border border-[var(--digu-line)] bg-white px-3 text-sm font-bold transition-transform duration-150 ease-out active:scale-[0.97]"
             >
               {t.detail}

@@ -24,6 +24,11 @@ export interface EventSummary {
   companionCount: number
   /** Where the data comes from. Pop-up stores come as exhibitions with "popup_map_kr". */
   source?: string | null
+  /** A brand or organization runs this event: show the PR label (C11, issue #132). Left out = false. */
+  sponsored?: boolean
+  /** Name of that brand or organization (original text); null when not sponsored. */
+  sponsorName?: string | null
+  sponsorNameJa?: string | null
   /** Who holds the event; null when it is not known. Items of the map list do not carry the two. */
   organizer?: string | null
   organizerJa?: string | null
@@ -44,6 +49,8 @@ export interface EventDetail extends EventSummary {
   howToJoinJa: string | null
   description: string
   descriptionJa: string | null
+  /** S21: brand that runs this event (link to /brands/:brandId). Null or left out otherwise. */
+  brandId?: number | null
 }
 
 /** One item of GET /api/events: the summary plus the distance from the position sent (issue #13). */

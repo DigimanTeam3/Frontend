@@ -71,11 +71,33 @@ export const queryKeys = {
     all: ['tickets'] as const,
     list: () => [...queryKeys.tickets.all, 'list'] as const,
   },
+  // Brand page (S21). signedIn is part of the key: `events[].isFavorite` differs after login.
+  brands: {
+    all: ['brands'] as const,
+    detail: (brandId: number, signedIn: boolean) =>
+      [...queryKeys.brands.all, 'detail', brandId, signedIn] as const,
+  },
   // The page a LINE alert opens (S18).
   notifications: {
     all: ['notifications'] as const,
     list: () => [...queryKeys.notifications.all, 'list'] as const,
     detail: (notificationId: number) =>
       [...queryKeys.notifications.all, 'detail', notificationId] as const,
+  },
+  // Partner web (S22–S26). Every partner screen keeps its keys here: logging out of the partner
+  // web removes everything under `partner.all` (logoutPartner in src/shared/api/partnerClient.ts).
+  partner: {
+    all: ['partner'] as const,
+    // My events (S23).
+    events: () => [...queryKeys.partner.all, 'events'] as const,
+    // S24 event report and S25 organization stats. Range is `{ from, to }` or `{}`.
+    report: (eventId: number, range: object) =>
+      [...queryKeys.partner.all, 'report', eventId, range] as const,
+    org: (range: object) => [...queryKeys.partner.all, 'org', range] as const,
+  },
+  // My consents (S19 before the first check-in, S20 settings).
+  consents: {
+    all: ['consents'] as const,
+    mine: () => [...queryKeys.consents.all, 'mine'] as const,
   },
 }

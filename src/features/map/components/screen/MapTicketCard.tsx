@@ -6,8 +6,11 @@ import routeIcon from '@/features/map/assets/route.svg'
 import { DirectionsLink } from '@/features/map/components/DirectionsLink'
 import { ticketNumber, ticketPeriod } from '@/features/map/lib/ticketText'
 import { ja } from '@/shared/i18n/ja'
+import { trackClick } from '@/shared/lib/analytics'
 import { preferJa } from '@/shared/lib/eventText'
+import { useImpression } from '@/shared/lib/useImpression'
 import type { EventSummary } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 // Ticket paper and print color per category (Figma Concept 切符 / kippu), and the gate pink for
 // pop-up stores.
@@ -43,15 +46,18 @@ export function MapTicketCard({ event, selected }: MapTicketCardProps) {
   const title = preferJa(event.titleJa, event.title)
   const status = eventStatus(event.startDate, event.endDate)
   const kind = ticketCategory(event)
+  const impressionRef = useImpression<HTMLElement>(event, 'map')
 
   return (
     <article
+      ref={impressionRef}
       className={`relative flex h-[128px] overflow-hidden rounded-[10px] ${PAPER[kind]} shadow-[0_8px_24px_rgb(30_34_48/0.18)] transition-transform duration-300 ease-out ${
         selected ? 'scale-100' : 'scale-[0.94]'
       }`}
     >
       <Link
         to={`/events/${event.id}`}
+        onClick={() => trackClick(event, 'map')}
         className="flex min-w-0 flex-1 flex-col justify-between py-3 pr-2 pl-3.5"
       >
         <div className="flex items-center gap-1.5">
@@ -76,6 +82,7 @@ export function MapTicketCard({ event, selected }: MapTicketCardProps) {
               {ja.eventDetail.status[status]}
             </span>
           )}
+          {event.sponsored && <SponsoredLabel />}
           <span
             aria-hidden
             className="ml-auto truncate font-mono text-[9px] tracking-[0.08em] text-ink-muted"
