@@ -16,6 +16,12 @@ export const paths = {
   me: () => '/me',
   tickets: () => '/me/tickets',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
+  // Partner web (S22–S26)
+  partnerHome: () => '/partner',
+  partnerLogin: () => '/partner/login',
+  partnerEvent: (eventId: number) => `/partner/events/${eventId}`,
+  partnerOrg: () => '/partner/org',
+  partnerApply: () => '/partner/apply',
 }
 
 /** Number in a route param ("12" → 12), or null when it is not a positive whole number. */

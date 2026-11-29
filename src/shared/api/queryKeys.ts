@@ -78,4 +78,11 @@ export const queryKeys = {
     detail: (notificationId: number) =>
       [...queryKeys.notifications.all, 'detail', notificationId] as const,
   },
+  // Partner web (S22–S26). Every partner screen keeps its keys here: logging out of the partner
+  // web removes everything under `partner.all` (logoutPartner in src/shared/api/partnerClient.ts).
+  partner: {
+    all: ['partner'] as const,
+    // My events (S23).
+    events: () => [...queryKeys.partner.all, 'events'] as const,
+  },
 }
