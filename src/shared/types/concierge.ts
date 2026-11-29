@@ -21,6 +21,10 @@ export interface ConciergeEventSummary {
   imageUrl: string | null
   isFree: boolean
   companionCount: number
+  /** PR label fields, same as `EventSummary` (C11, issue #132). */
+  sponsored?: boolean
+  sponsorName?: string | null
+  sponsorNameJa?: string | null
 }
 
 /** Search conditions the concierge used for a reply. Sent back with the next question. */

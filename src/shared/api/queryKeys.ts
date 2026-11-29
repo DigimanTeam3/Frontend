@@ -85,4 +85,9 @@ export const queryKeys = {
     // My events (S23).
     events: () => [...queryKeys.partner.all, 'events'] as const,
   },
+  // My consents (S19 before the first check-in, S20 settings).
+  consents: {
+    all: ['consents'] as const,
+    mine: () => [...queryKeys.consents.all, 'mine'] as const,
+  },
 }

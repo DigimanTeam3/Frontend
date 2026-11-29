@@ -24,6 +24,11 @@ export interface EventSummary {
   companionCount: number
   /** Where the data comes from. Pop-up stores come as exhibitions with "popup_map_kr". */
   source?: string | null
+  /** A brand or organization runs this event: show the PR label (C11, issue #132). Left out = false. */
+  sponsored?: boolean
+  /** Name of that brand or organization (original text); null when not sponsored. */
+  sponsorName?: string | null
+  sponsorNameJa?: string | null
 }
 
 /** GET /api/events/{eventId} */
