@@ -43,13 +43,6 @@ export const router = createBrowserRouter([
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
       },
-      {
-        path: 'partner/apply', // S26 plans and inquiry for partners
-        lazy: () =>
-          import('@/pages/partner/PartnerApplyPage').then((m) => ({
-            Component: m.PartnerApplyPage,
-          })),
-      },
 
       // Login needed
       {
@@ -146,7 +139,13 @@ export const router = createBrowserRouter([
         lazy: () =>
           import('@/pages/PartnerLoginPage').then((m) => ({ Component: m.PartnerLoginPage })),
       },
-      // S26 'apply' goes here.
+      {
+        path: 'apply', // S26 plans and inquiry for partners
+        lazy: () =>
+          import('@/pages/partner/PartnerApplyPage').then((m) => ({
+            Component: m.PartnerApplyPage,
+          })),
+      },
 
       // Partner login needed
       {
