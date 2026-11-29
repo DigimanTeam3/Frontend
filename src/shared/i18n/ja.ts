@@ -1326,7 +1326,12 @@ export const ja = {
       loggedOut: 'ログアウトしました。',
       apply: '掲載をご検討中の方は',
       applyLink: 'プランとお問い合わせ',
+      or: 'または',
+      demo: 'ゲストで見る',
+      demoOpening: '開いています…',
+      demoHint: 'サンプルの機関アカウントで、レポートと統計の画面を試せます。',
     },
+    demoBadge: 'ゲスト表示・サンプルデータ',
     events: {
       title: 'イベント一覧',
       lead: (name: string) => `${name}さまのイベントです。行を選ぶと来場レポートを開きます。`,

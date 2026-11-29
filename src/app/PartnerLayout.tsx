@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { logoutPartner } from '@/shared/api/partnerClient'
+import { isPartnerDemo } from '@/shared/api/partnerDemo'
 import { ja } from '@/shared/i18n/ja'
 import { paths } from '@/shared/lib/paths'
 import { usePartnerAuthStore } from '@/shared/stores/partnerAuthStore'
@@ -16,6 +17,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 // it has no tab bar and is laid out for wide screens first, but still fits a phone.
 export function PartnerLayout() {
   const partner = usePartnerAuthStore((state) => state.partner)
+  const demo = usePartnerAuthStore((state) => isPartnerDemo(state.accessToken))
 
   return (
     <div className="flex min-h-dvh flex-col bg-app text-ink">
@@ -60,6 +62,11 @@ export function PartnerLayout() {
           )}
         </div>
       </header>
+      {demo && (
+        <p className="bg-gate-soft px-4 py-2 text-center text-[12px] font-bold text-gate-ink">
+          {t.demoBadge}
+        </p>
+      )}
       <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-4 py-6 pb-[calc(env(safe-area-inset-bottom)+32px)] sm:px-8 sm:py-10">
         <Outlet />
       </main>
