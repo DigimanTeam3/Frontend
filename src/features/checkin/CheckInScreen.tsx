@@ -28,7 +28,7 @@ export function CheckInScreen() {
   const event = eventQuery.data
   const participation = participationQuery.data
 
-  if (consentGate.kind === 'ask' && eventId !== null) {
+  if (consentGate.kind === 'ask' && eventId !== null && !isEventNotFound(eventQuery.error)) {
     return <Navigate to={consentGate.to} replace />
   }
 
