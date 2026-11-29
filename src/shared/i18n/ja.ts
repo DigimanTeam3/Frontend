@@ -117,6 +117,9 @@ export const ja = {
     farePaid: '有料',
     freeStamp: '無料',
     freeStampCode: 'FREE',
+    organizer: 'HOST',
+    // Read out in place of the printed code.
+    organizerLabel: (name: string) => `主催：${name}`,
     admit: 'ADMIT',
     one: 'ONE',
     gate: 'GATE',
@@ -200,6 +203,7 @@ export const ja = {
     fee: '料金',
     noReservation: '予約不要・どなたでも',
     reservationRequired: '事前予約が必要です',
+    organizer: '主催',
     howToJoin: '参加方法',
     howToJoinDefault: 'そのまま会場へ',
     missionHint: '改札するとミッションが開きます。',

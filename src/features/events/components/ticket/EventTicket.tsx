@@ -34,20 +34,30 @@ function useSeenOnce<T extends Element>(threshold: number) {
 
 // Feedback (11/29): DATE and VENUE were too small to read. They are printed as label rows
 // (label, then value) so the venue gets the whole width and up to two lines.
-function Field({ label, value, spoken, muted = false, row = false }: FieldProps) {
+function Field({
+  label,
+  value,
+  spoken,
+  lang,
+  muted = false,
+  row = false,
+  lines = 2,
+  rows = 2,
+}: FieldProps) {
   return (
     <div
       className={
         row
           ? 'col-start-1 col-end-3 grid grid-cols-subgrid items-baseline'
-          : 'col-start-3 row-span-2 row-start-1 flex flex-col gap-px self-end'
+          : `col-start-3 ${rows === 3 ? 'row-span-3' : 'row-span-2'} row-start-1 flex flex-col gap-px self-end`
       }
     >
       <dt aria-hidden="true" className="font-mono text-[9px] tracking-[0.14em] text-ink-muted">
         {label}
       </dt>
       <dd
-        className={`text-sm/[1.35] font-semibold break-words ${row ? 'line-clamp-2' : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
+        lang={lang}
+        className={`text-sm/[1.35] font-semibold break-words ${row ? (lines === 1 ? 'line-clamp-1' : 'line-clamp-2') : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
       >
         {spoken ? (
           <>
@@ -67,9 +77,15 @@ interface FieldProps {
   value: string
   /** Read out instead of `value` (the printed 「¥0」 is read as 「無料」). */
   spoken?: string
+  /** "ko" when `value` is the original text. */
+  lang?: string
   muted?: boolean
-  /** A label row on the left (DATE, VENUE). Otherwise the FARE column on the right. */
+  /** A label row on the left (DATE, VENUE, HOST). Otherwise the FARE column on the right. */
   row?: boolean
+  /** Lines a label row may take before it is cut with an ellipsis. */
+  lines?: 1 | 2
+  /** Label rows next to the FARE column, which stays at the bottom beside the last of them. */
+  rows?: 2 | 3
 }
 
 export interface EventTicketProps {
@@ -92,6 +108,7 @@ export function EventTicket({ event }: EventTicketProps) {
     if (top !== undefined && top >= window.innerHeight) setOnFirstScreen(false)
   }, [ref])
   const venue = preferJa(event.venueNameJa, event.venueName)
+  const organizer = preferJa(event.organizerJa ?? null, event.organizer ?? null)
 
   return (
     <Link
@@ -138,11 +155,24 @@ export function EventTicket({ event }: EventTicketProps) {
         <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 gap-y-1 pr-1">
           <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} row />
           <Field label={t.venue} value={venue} row />
+          {/* Usability test (11/29): the organizer was hard to notice on home. One line, so
+              that a long name does not change the height of the ticket. */}
+          {organizer && (
+            <Field
+              label={t.organizer}
+              value={organizer}
+              spoken={t.organizerLabel(organizer)}
+              lang={event.organizerJa ? undefined : 'ko'}
+              row
+              lines={1}
+            />
+          )}
           <Field
             label={t.fare}
             value={event.isFree ? t.fareFree : t.farePaid}
             spoken={event.isFree ? t.freeStamp : undefined}
             muted={event.isFree}
+            rows={organizer ? 3 : 2}
           />
         </dl>
       </article>

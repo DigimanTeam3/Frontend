@@ -24,6 +24,9 @@ export interface EventSummary {
   companionCount: number
   /** Where the data comes from. Pop-up stores come as exhibitions with "popup_map_kr". */
   source?: string | null
+  /** Who holds the event; null when it is not known. Items of the map list do not carry the two. */
+  organizer?: string | null
+  organizerJa?: string | null
 }
 
 /** GET /api/events/{eventId} */

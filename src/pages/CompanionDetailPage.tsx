@@ -10,6 +10,7 @@ import { RequestList } from '@/features/companion/components/RequestList'
 import { StatusTag } from '@/features/companion/components/StatusTag'
 import { apiErrorCode } from '@/shared/api/errors'
 import { ja } from '@/shared/i18n/ja'
+import { useParentScreen } from '@/shared/lib/screenTrail'
 
 const text = ja.companionDetail
 
@@ -26,6 +27,9 @@ export function CompanionDetailPage() {
     refetch,
     isRefetching,
   } = useCompanionQuery(postId, { paused: action.isPending })
+  // Usability test (11/29): right after writing a post from the event detail, back went to the
+  // event detail, where EventStrip already leads. Back now leads to the event's companion list.
+  useParentScreen(post && `/events/${post.eventId}/companions`)
 
   // A 401 needs nothing here: apiClient logs out and clears the cache, and RequireAuth sends
   // the user to login with this page as the redirect.
