@@ -217,6 +217,7 @@ export const handlers = [
         })
   }),
   ...companionHandlers,
+  ...partnerHandlers,
   ...companionTalkHandlers,
   ...conciergeHandlers,
   ...badgeHandlers,
@@ -228,6 +229,5 @@ export const handlers = [
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,
-  ...partnerHandlers,
   ...partnerInquiryHandlers,
 ]
