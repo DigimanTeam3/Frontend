@@ -20,7 +20,12 @@ export function EventDetailView({ event }: { event: EventDetail }) {
 
   return (
     <article>
-      <EventHero imageUrl={event.imageUrl} shareTitle={title ?? event.title} />
+      <EventHero
+        eventId={event.id}
+        isFavorite={event.isFavorite}
+        imageUrl={event.imageUrl}
+        shareTitle={title ?? event.title}
+      />
 
       <div className="relative -mt-[30px] flex flex-col gap-5 rounded-t-3xl bg-app px-6 pt-6 pb-44">
         <EventTags event={event} />

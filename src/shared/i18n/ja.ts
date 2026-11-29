@@ -173,6 +173,9 @@ export const ja = {
     back: '戻る',
     share: '共有',
     linkCopied: 'リンクをコピーしました。',
+    bookmark: 'ブックマーク',
+    bookmarkFailed: 'ブックマークできませんでした',
+    unbookmarkFailed: 'ブックマークを外せませんでした',
     status: {
       upcoming: '開催前',
       ongoing: '開催中',
@@ -949,6 +952,13 @@ export const ja = {
       verified: '認証済み',
       unverified: '未認証',
       empty: '参加したイベントはまだありません。',
+    },
+    bookmarks: {
+      title: 'ブックマーク',
+      empty: {
+        title: 'ブックマークはまだありません',
+        body: 'イベント詳細の右上のボタンで追加できます。',
+      },
     },
   },
   // Saved conditions, reservation tickets (S17: src/features/ticket).

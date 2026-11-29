@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router'
 import backIcon from '@/features/events/assets/back.svg'
 import lanternImage from '@/features/events/assets/lantern.svg'
 import shareIcon from '@/features/events/assets/share.svg'
+import { FavoriteButton } from '@/features/events/components/detail/FavoriteButton'
 import { ja } from '@/shared/i18n/ja'
 
 // Only show images served over https; anything else falls back to the placeholder.
@@ -19,11 +20,13 @@ const ROUND_BUTTON =
   'flex size-10 items-center justify-center rounded-full bg-surface shadow-sm active:opacity-80'
 
 export interface EventHeroProps {
+  eventId: number
+  isFavorite: boolean
   imageUrl: string | null
   shareTitle: string
 }
 
-export function EventHero({ imageUrl, shareTitle }: EventHeroProps) {
+export function EventHero({ eventId, isFavorite, imageUrl, shareTitle }: EventHeroProps) {
   const navigate = useNavigate()
   const location = useLocation()
   const [copied, setCopied] = useState(false)
@@ -65,14 +68,17 @@ export function EventHero({ imageUrl, shareTitle }: EventHeroProps) {
         >
           <img src={backIcon} alt="" width={20} height={20} />
         </button>
-        <button
-          type="button"
-          onClick={share}
-          aria-label={ja.eventDetail.share}
-          className={ROUND_BUTTON}
-        >
-          <img src={shareIcon} alt="" width={20} height={20} />
-        </button>
+        <div className="flex gap-2">
+          <FavoriteButton eventId={eventId} isFavorite={isFavorite} className={ROUND_BUTTON} />
+          <button
+            type="button"
+            onClick={share}
+            aria-label={ja.eventDetail.share}
+            className={ROUND_BUTTON}
+          >
+            <img src={shareIcon} alt="" width={20} height={20} />
+          </button>
+        </div>
       </div>
       {copied && (
         <p

@@ -22,6 +22,8 @@ export interface EventSummary {
   imageUrl: string | null
   isFree: boolean
   companionCount: number
+  /** In my bookmarks (S05, S15). Always false when the request carries no valid token. */
+  isFavorite: boolean
   /** Where the data comes from. Pop-up stores come as exhibitions with "popup_map_kr". */
   source?: string | null
 }
@@ -53,6 +55,12 @@ export interface EventListResponse {
   page: number
   size: number
   total: number
+}
+
+/** POST and DELETE /api/events/{eventId}/favorite */
+export interface FavoriteResponse {
+  eventId: number
+  isFavorite: boolean
 }
 
 /** Error body for every API. */
