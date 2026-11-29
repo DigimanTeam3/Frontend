@@ -10,20 +10,32 @@ const SHOWN = 2
 
 // Usability test (11/29, second round): the companion posts were at the bottom of the page, under
 // the description, and were missed. An event that has posts shows them here, right under the
-// title. The rows are left out while the list loads and when it cannot be read: the heading with
-// the count still leads to the list.
+// title.
+// `count` is every post of the event, closed ones included, so it is not the number of open
+// posts. 「募集中 N件」 is said only with the open posts in hand, and N is their number. While
+// the list loads, when it cannot be read and when no post is open, the heading is the plain link
+// to the list with `count`; with no open post a line says so.
 export function CompanionPreview({ eventId, count }: { eventId: number; count: number }) {
   const t = ja.eventDetail
-  const posts = useCompanionsQuery(eventId, 'OPEN').data?.items.slice(0, SHOWN) ?? []
+  const open = useCompanionsQuery(eventId, 'OPEN').data
+  const posts = open?.items.slice(0, SHOWN) ?? []
+  const recruiting = posts.length > 0
 
   return (
     <section className="flex flex-col gap-2.5 rounded-[14px] border border-line bg-surface p-4">
       <Link to={`/events/${eventId}/companions`} className="flex items-center gap-1">
-        <h2 className="flex-1 text-[15px]/[1.5] font-bold">{t.companionsOpen}</h2>
-        <span className="text-[13px]/[1.6] text-ink-muted">{t.companionCount(count)}</span>
+        <h2 className="flex-1 text-[15px]/[1.5] font-bold">
+          {recruiting ? t.companionsOpen : t.companions}
+        </h2>
+        <span className="text-[13px]/[1.6] text-ink-muted">
+          {t.companionCount(recruiting ? Math.max(open?.total ?? 0, posts.length) : count)}
+        </span>
         <img src={chevronIcon} alt="" width={16} height={16} />
       </Link>
-      {posts.length > 0 && (
+      {open && !recruiting && (
+        <p className="text-[13px]/[1.6] text-ink-muted">{ja.companion.emptyOpen}</p>
+      )}
+      {recruiting && (
         <ul className="flex flex-col gap-2">
           {posts.map((post) => (
             <li key={post.id}>
