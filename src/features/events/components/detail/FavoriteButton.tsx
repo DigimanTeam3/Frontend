@@ -59,7 +59,7 @@ export function FavoriteButton({ eventId, isFavorite, className }: FavoriteButto
           <path d="M5.833 3.333h8.334c.46 0 .833.373.833.834v12.5L10 13.333l-5 3.334v-12.5c0-.461.373-.834.833-.834z" />
         </svg>
       </button>
-      <Toast message={toast} onDismiss={() => setToast(null)} offset={TOAST_OFFSET} />
+      <Toast message={toast} onDismiss={() => setToast(null)} offset={TOAST_OFFSET} icon={false} />
     </>
   )
 }

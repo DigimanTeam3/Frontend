@@ -177,7 +177,9 @@ export function useFavoriteMutation(eventId: number) {
       }
       return { detail, list }
     },
-    onError: (_error, _on, context) => {
+    onError: (error, _on, context) => {
+      // A 401 has signed the user out and cleared the cache: do not put their data back.
+      if (error instanceof ApiError && error.status === 401) return
       if (context?.detail) queryClient.setQueryData(detailKey, context.detail)
       if (context?.list) queryClient.setQueryData(listKey, context.list)
     },

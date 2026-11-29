@@ -22,14 +22,14 @@ export interface EventSummary {
   imageUrl: string | null
   isFree: boolean
   companionCount: number
-  /** In my bookmarks (S05, S15). Always false when the request carries no valid token. */
-  isFavorite: boolean
   /** Where the data comes from. Pop-up stores come as exhibitions with "popup_map_kr". */
   source?: string | null
 }
 
 /** GET /api/events/{eventId} */
 export interface EventDetail extends EventSummary {
+  /** In my bookmarks (S05 button). Always false when the request carries no valid token. */
+  isFavorite: boolean
   address: string
   addressJa: string | null
   hours: string | null
@@ -45,6 +45,8 @@ export interface EventDetail extends EventSummary {
 
 /** One item of GET /api/events: the summary plus the distance from the position sent (issue #13). */
 export interface EventListItem extends EventSummary {
+  /** In my bookmarks. Always false when the request carries no valid token. */
+  isFavorite: boolean
   /** Meters from `lat`/`lng` of the request; null or left out when no position was sent. */
   distance?: number | null
 }

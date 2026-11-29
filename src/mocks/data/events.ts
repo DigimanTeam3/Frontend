@@ -353,7 +353,7 @@ export const eventDetails: MockEventDetail[] = [
   },
 ]
 
-export function toEventSummary(event: MockEventDetail): Omit<EventSummary, 'isFavorite'> {
+export function toEventSummary(event: MockEventDetail): EventSummary {
   return {
     id: event.id,
     title: event.title,
