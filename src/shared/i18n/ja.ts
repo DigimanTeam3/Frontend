@@ -619,6 +619,8 @@ export const ja = {
     // "入場 No.0042": the entry number of this visit. The day is on the ticket as DATE, so it is
     // no longer part of the number (testers read "1129-0042" as a code they could not place).
     number: (_monthDay: string, serial: string) => `入場 No.${serial}`,
+    // Under the punch hole of a ticket that went through the gate.
+    punched: '改札済',
     venueLabel: 'VENUE',
     dateLabel: 'DATE',
     date: (month: string, day: string, weekday: string) => `${month}.${day} ${weekday}`,
