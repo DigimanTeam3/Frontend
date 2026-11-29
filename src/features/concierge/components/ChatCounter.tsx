@@ -64,10 +64,15 @@ export function ChatCounter({ session }: { session: ConciergeSession }) {
             reservationStatus={session.reservationStatus(entry.id)}
             onToggleSpeech={
               canSpeak
-                ? () =>
-                    speech.speakingId === entry.id
-                      ? speech.cancel()
-                      : speech.speak(entry.id, entry.reply.reply)
+                ? () => {
+                    if (speech.speakingId === entry.id) {
+                      speech.cancel()
+                      return
+                    }
+                    // This tap lets iPhone Safari and LINE play the server voice that arrives later.
+                    speech.prime()
+                    speech.speak(entry.id, entry.reply.reply)
+                  }
                 : null
             }
           />

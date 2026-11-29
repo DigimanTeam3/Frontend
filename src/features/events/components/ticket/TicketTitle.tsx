@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { splitJamo } from '@/features/events/lib/hangul'
+import { JA_TITLE_BREAK } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 
 // Cards whose title already turned into Japanese in this visit. Coming back to home does not replay.
@@ -40,11 +41,19 @@ export interface TicketTitleProps {
   titleJa: string | null
   /** True once the card is on screen; starts the animation. */
   visible: boolean
+  /** False: show the Japanese title right away, without the motion. */
+  animate?: boolean
 }
 
 // Ticket title: the Korean title falls apart into letters and is printed again in Japanese
 // (Figma: Concept 切符 / S02-k1〜k4). Plays once per card, the first time it comes into view.
-export function TicketTitle({ eventId, title, titleJa, visible }: TicketTitleProps) {
+export function TicketTitle({
+  eventId,
+  title,
+  titleJa,
+  visible,
+  animate = true,
+}: TicketTitleProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>(() =>
     titleJa === null || playedEventIds.has(eventId) ? 'done' : 'korean',
@@ -52,7 +61,9 @@ export function TicketTitle({ eventId, title, titleJa, visible }: TicketTitlePro
 
   // Start once the card comes into view. Reduced motion: no letters flying around,
   // the Japanese title just fades in (CSS transition).
-  if (visible && phase === 'korean') {
+  if (!animate && phase === 'korean') {
+    setPhase('done')
+  } else if (visible && phase === 'korean') {
     setPhase(prefersReducedMotion() || !('animate' in Element.prototype) ? 'done' : 'playing')
   }
 
@@ -89,7 +100,7 @@ export function TicketTitle({ eventId, title, titleJa, visible }: TicketTitlePro
   return (
     <div ref={stageRef} className="relative flex min-h-[58px] flex-col gap-1">
       <h2
-        className={`line-clamp-2 font-mincho text-2xl/[1.3] font-extrabold tracking-[0.02em] [word-break:auto-phrase] transition-opacity duration-200 ${
+        className={`line-clamp-2 font-mincho text-2xl/[1.3] font-extrabold tracking-[0.02em] ${JA_TITLE_BREAK} transition-opacity duration-200 ${
           phase === 'korean' ? 'opacity-0' : 'opacity-100'
         }`}
       >

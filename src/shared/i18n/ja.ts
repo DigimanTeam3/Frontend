@@ -55,7 +55,7 @@ export const ja = {
     samplePrice: '¥0',
     sampleFree: 'FREE',
     headline: 'ソウルの無料イベントを、\n友だちと切符にしよう。',
-    lead: 'ハングルの情報も日本語で。行って、到着チェックして、思い出をカードに残せます。',
+    lead: 'ハングルの情報も日本語で。行って、改札して、思い出をカードに残せます。',
     lineButton: 'LINEでログイン',
     guestButton: 'ゲストで試す',
     browse: 'ログインせずに見てみる',
@@ -194,15 +194,25 @@ export const ja = {
     reservationRequired: '事前予約が必要です',
     howToJoin: '参加方法',
     howToJoinDefault: 'そのまま会場へ',
-    missionHint: '到着チェックでミッションが開きます。',
+    missionHint: '改札するとミッションが開きます。',
     openMissions: 'ミッションを見る',
     about: 'どんなイベント？',
     companions: '一緒に行く人を探す',
     companionCount: (count: number) => `${count}件`,
     noCompanions: 'まだ募集はありません。最初の募集を書いてみませんか？',
-    checkInHint: '会場に着いたら到着チェックできます。',
+    // Line above the bottom buttons, by event status (src/shared/lib/eventText.ts).
+    checkInHint: {
+      upcoming: '開催日になると改札できます。',
+      ongoing: '会場に着いたら改札できます。',
+      ended: 'このイベントは終了しました。',
+    },
     writeRecruit: '募集を書く',
-    checkIn: '到着チェック',
+    checkIn: '改札する',
+    // The gate button when it cannot be pressed.
+    checkInClosed: {
+      upcoming: '開催前',
+      ended: '終了',
+    },
     notFound: 'イベントが見つかりません',
     notFoundHint: '終了したか、URLが間違っている可能性があります。',
   },
@@ -584,7 +594,7 @@ export const ja = {
         name: '認証来場の成果型',
         summary: '位置情報で確かめた来場を、成果として数えます。',
         points: [
-          '会場での到着チェックで確かめた来場だけを集計',
+          '会場での到着認証で確かめた来場だけを集計',
           'ホームや検索で「PR」表記つきのおすすめ表示',
           '来場レポート（同意した人の集計のみ）',
         ],
@@ -652,7 +662,7 @@ export const ja = {
     },
     missions: {
       title: 'ブランドミッション',
-      hint: '会場で到着チェックをすると挑戦できます。',
+      hint: '会場で改札すると挑戦できます。',
       empty: 'ブランドミッションはまだありません。',
       method: { photo: '写真', text: 'ひとこと' },
       reward: (sticker: string) => `達成で「${sticker}」`,
@@ -721,13 +731,10 @@ export const ja = {
   },
   // Location check-in (S09: src/features/checkin).
   checkIn: {
-    title: '到着チェック',
+    title: '改札',
     intro: {
       headline: ['会場に着いたら、', '切符を改札しよう'],
-      body: [
-        '今いる場所が会場の近くか確認します。',
-        '位置情報は到着チェックの時だけ使い、保存しません。',
-      ],
+      body: ['今いる場所が会場の近くか確認します。', '位置情報は改札の時だけ使い、保存しません。'],
       stepPermission: '位置情報の利用を許可する',
       stepRadius: (radiusM: number) => `会場から ${radiusM}m 以内で確認`,
       stepTear: '切符を切り取って参加バッジ獲得',
@@ -751,8 +758,8 @@ export const ja = {
       OUT_OF_RANGE: '会場の範囲外です',
       EVENT_ENDED: 'イベントは終了しました',
       EVENT_NOT_STARTED: 'イベントはまだ始まっていません',
-      ALREADY_VERIFIED: 'もうチェック済みです',
-      EVENT_LOCATION_UNAVAILABLE: '到着チェックができません',
+      ALREADY_VERIFIED: 'もう改札済みです',
+      EVENT_LOCATION_UNAVAILABLE: 'このイベントは改札できません',
       NETWORK: '通信できませんでした',
     },
     failureBody: {
@@ -785,11 +792,11 @@ export const ja = {
   // Visit stats consent, asked once before the first check-in (S19: src/features/consent).
   consent: {
     headline: ['あなたの来場を、', '主催者に届けませんか'],
-    body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。',
+    body: '改札した来場を、イベントの来場数として主催者の集計に使います。',
     points: [
       '数えるのは、どのイベントにいつ来たかの件数だけです',
       '位置の座標は保存しません',
-      '同意しなくても、到着チェックはこれまでどおりできます',
+      '同意しなくても、改札はこれまでどおりできます',
     ],
     laterNote: 'あとから切符入れの「プライバシーと同意」で変えられます。',
     agree: '同意する',
@@ -803,7 +810,7 @@ export const ja = {
     consentHeading: '同意の設定',
     visitStats: {
       label: '来場数の集計に協力する',
-      body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。位置の座標は保存しません。',
+      body: '改札した来場を、イベントの来場数として主催者の集計に使います。位置の座標は保存しません。',
       status: {
         agreed: '同意しています',
         declined: '同意していません',
@@ -811,7 +818,7 @@ export const ja = {
       },
       // Follows the status on the same line, so it starts with the separator.
       updatedAt: (date: string) => ` · ${date}に変更`,
-      offNote: 'オフにすると、これからの来場は数えません。到着チェックはこれまでどおりできます。',
+      offNote: 'オフにすると、これからの来場は数えません。改札はこれまでどおりできます。',
     },
     saveError: '保存できませんでした。もう一度お試しください。',
     handlingHeading: '個人情報の取り扱い',
@@ -822,11 +829,11 @@ export const ja = {
       },
       {
         title: '位置情報',
-        body: '到着チェック、近い順の検索、地図の現在地に使います。到着チェックで送った座標は判定だけに使い、保存しません。',
+        body: '改札、近い順の検索、地図の現在地に使います。改札で送った座標は判定だけに使い、保存しません。',
       },
       {
         title: '来場数の集計',
-        body: '上の設定で同意したときだけ、到着チェックした来場をイベントの来場数として数えます。',
+        body: '上の設定で同意したときだけ、改札した来場をイベントの来場数として数えます。',
       },
       {
         title: '投稿した内容',
@@ -855,9 +862,9 @@ export const ja = {
     stampCaption: 'ADMITTED',
     stampTitle: '参加',
     notVerified: {
-      title: 'まだ到着チェックが済んでいません',
-      body: '会場で到着チェックをすると、参加バッジがもらえます。',
-      action: '到着チェックへ',
+      title: 'まだ改札していません',
+      body: '会場で改札すると、参加バッジがもらえます。',
+      action: '改札へ',
     },
     actions: {
       missions: 'ミッションを見る',
@@ -877,15 +884,15 @@ export const ja = {
     count: (done: number, total: number) => `${done}/${total}`,
     progressLabel: (done: number, total: number) => `必須ミッション ${total}件中 ${done}件完了`,
     status: {
-      locked: '到着チェック後に開きます',
+      locked: '改札後に開きます',
       todo: '未完了',
       todoOptional: '未完了 · 任意',
       done: '完了',
       doneOptional: '完了 · 任意',
     },
     notVerified: {
-      body: '到着チェックを済ませると、ミッションに挑戦できます。',
-      action: '到着チェックへ',
+      body: '改札すると、ミッションに挑戦できます。',
+      action: '改札へ',
     },
     empty: {
       title: 'ミッションはまだありません',
@@ -909,18 +916,18 @@ export const ja = {
     // Keys are API error codes of POST /missions/{missionId}/submissions, plus UNKNOWN
     // (network, server and every other error).
     errors: {
-      NOT_VERIFIED: '到着チェックが必要です。',
+      NOT_VERIFIED: '改札が必要です。',
       ALREADY_SUBMITTED: 'このミッションは提出済みです。',
       IMAGE_REQUIRED: '写真を追加してください。',
       // A text that is empty or longer than 200 characters.
       VALIDATION_ERROR: 'ひとことは1〜200文字で入力してください。',
       UNKNOWN: '通信できませんでした。電波の良い場所でもう一度お試しください。',
     },
-    toCheckIn: '到着チェックへ',
+    toCheckIn: '改札へ',
     notVerified: {
-      title: 'まだ到着チェックが済んでいません',
-      body: '会場で到着チェックを済ませると、ミッションを提出できます。',
-      action: '到着チェックへ',
+      title: 'まだ改札していません',
+      body: '会場で改札すると、ミッションを提出できます。',
+      action: '改札へ',
     },
     notFound: {
       title: 'ミッションが見つかりません',
@@ -949,12 +956,37 @@ export const ja = {
     complete: '完走',
     photo: '写真',
   },
+  // Mission stickers (src/shared/ui/MissionSticker.tsx, kinds in shared/lib/missionSticker.ts).
+  missionSticker: {
+    // Drawn on the sticker: the word, and the small line under it.
+    face: {
+      photoToday: { label: '今日の一枚', caption: 'SNAP SHOT' },
+      oneLine: { label: 'ひとこと感想', caption: 'MEMO' },
+      favoriteWork: { label: 'お気に入り', caption: 'FAVORITE' },
+      highlight: { label: 'ハイライト', caption: 'BEST' },
+      photoSpot: { label: 'フォトスポット', caption: 'MY SPOT' },
+      recommend: { label: 'おすすめ', caption: 'RECOMMEND' },
+      newFind: { label: '新しい発見', caption: 'DISCOVERY' },
+      together: { label: 'いっしょに残そう', caption: 'TOGETHER' },
+      oneWord: { label: 'ひとこと', caption: 'IN A WORD' },
+      newExperience: { label: '新体験', caption: 'NEW IN KOREA' },
+    },
+    // Under the sticker on the mission screen (S12): before and after the submission.
+    toEarn: '提出でもらえる',
+    earned: '手に入れた',
+    // For screen readers, with the word of the sticker.
+    toEarnLabel: (label: string) => `提出するとステッカー「${label}」がもらえます。`,
+    earnedLabel: (label: string) => `ステッカー「${label}」を手に入れました。`,
+  },
   // Completion badge and card creation (S13: src/features/card/CompleteScreen.tsx).
   complete: {
     // Screen name for screen readers in the states without the visible heading.
     screenName: 'カード生成',
     title: '完走！',
     subtitle: 'カードができました',
+    // The same screen opened from the card detail, to arrange the stickers again.
+    rearrangeTitle: 'はり直す',
+    rearrangeSubtitle: '好きな場所にはってください',
     trayTitle: 'バッジをはる',
     trayHint: 'ドラッグして好きな場所に',
     save: 'カードを保存する',
@@ -965,7 +997,13 @@ export const ja = {
       participation: '参加バッジ',
       complete: '完走バッジ',
     },
-    lockedBadge: '写真バッジ（まだ持っていません）',
+    // The same labels for a mission sticker, with the word drawn on it.
+    missionSticker: {
+      name: (label: string) => `ステッカー「${label}」`,
+      place: (label: string) => `ステッカー「${label}」をカードにはる`,
+      used: (label: string) => `ステッカー「${label}」（カードにはってあります）`,
+      remove: (label: string) => `ステッカー「${label}」をはがす`,
+    },
     // Screen reader labels of the sticker controls: a tray badge I can put on the card, a tray
     // badge that is on the card already, and the remove button of a sticker.
     placeBadge: {
@@ -1004,6 +1042,13 @@ export const ja = {
     memoSaved: 'メモを保存しました。',
     // Button beside the share button: leaves the card for the home screen.
     toHome: 'ホームへ',
+    // Under the card: opens the sticker arrangement (S13) for this card again.
+    rearrangeStickers: 'バッジをはり直す',
+    // Under the card: puts another photo on the card.
+    changePhoto: '写真を変える',
+    photoChanging: '変更中…',
+    photoChanged: '写真を変えました。',
+    photoFailed: '写真を変えられませんでした。もう一度お試しください。',
     // Keys are API error codes of PATCH /experience-cards/{cardId}, plus UNKNOWN (network,
     // server and every other error).
     memoErrors: {
@@ -1037,6 +1082,19 @@ export const ja = {
     loginStatus: {
       line: 'LINEでログイン中',
       demo: 'ゲストでログイン中',
+    },
+    // Changing my display name: the pencil beside the name and the small form it opens.
+    profile: {
+      editName: '名前を編集',
+      nameLabel: '名前（50文字まで）',
+      save: '保存する',
+      saving: '保存中…',
+      cancel: 'キャンセル',
+      // Keys are API error codes of PATCH /me, plus UNKNOWN (network, server and every other error).
+      errors: {
+        VALIDATION_ERROR: '名前は1〜50文字で入力してください。',
+        UNKNOWN: '保存できませんでした。もう一度お試しください。',
+      },
     },
     stats: {
       verified: '参加',
@@ -1117,6 +1175,12 @@ export const ja = {
     },
     bookmarks: {
       title: 'ブックマーク',
+      // Button on a row: takes the event out of the list. The line that follows offers it back.
+      remove: '外す',
+      removeLabel: (title: string) => `${title} をブックマークから外す`,
+      removed: (title: string) => `「${title}」を外しました。`,
+      undo: '元に戻す',
+      changeFailed: 'ブックマークを変更できませんでした。もう一度お試しください。',
       empty: {
         title: 'ブックマークはまだありません',
         body: 'イベント詳細の右上のボタンで追加できます。',
@@ -1136,6 +1200,10 @@ export const ja = {
     delete: '削除',
     // Accessible name of the delete button: says which ticket it removes.
     deleteLabel: (condition: string) => `${condition} の予約券を削除`,
+    // Asked after the delete button, with the two answers.
+    confirmDelete: 'この予約券を削除しますか？',
+    confirm: '削除する',
+    keep: 'やめる',
     deleted: '予約券を削除しました。',
     deleteError: '削除できませんでした。もう一度お試しください。',
     // Link on a ticket an event has arrived for: opens the alert page of that event (S18).
