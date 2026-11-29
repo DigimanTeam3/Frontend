@@ -5,6 +5,7 @@ import globeIcon from '@/features/events/assets/globe.svg'
 import { EventHero } from '@/features/events/components/detail/EventHero'
 import { EventInfoTicket } from '@/features/events/components/detail/EventInfoTicket'
 import { EventTags } from '@/features/events/components/detail/EventTags'
+import { MissionPreview } from '@/features/events/components/detail/MissionPreview'
 import { JA_TITLE_BREAK } from '@/features/events/lib/ticketStyle'
 import { ja } from '@/shared/i18n/ja'
 import type { EventDetail } from '@/shared/types/event'
@@ -65,6 +66,8 @@ export function EventDetailView({ event }: { event: EventDetail }) {
         </header>
 
         <EventInfoTicket event={event} pick={pick} />
+
+        <MissionPreview eventId={event.id} />
 
         <section className="flex flex-col gap-2">
           <h2 className="text-lg/[1.45] font-bold">{t.about}</h2>

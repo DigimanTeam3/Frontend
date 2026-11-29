@@ -43,6 +43,8 @@ export function KippuTicket({ post }: { post: CompanionPostDetail }) {
           <span>{text.seats}</span>
           <span>{text.members(post.memberCount, post.capacity)}</span>
         </p>
+        {/* Usability test (11/29): "1A, 1B" was not understood. */}
+        <p className="mt-1 text-[11px] leading-normal text-ink-faint">{text.seatsHint}</p>
         <ul aria-live="polite" className="mt-2 grid grid-cols-4 gap-2">
           {seats.map(({ label, member }) => (
             <li key={label}>
