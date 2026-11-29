@@ -19,6 +19,19 @@ export function useMeQuery() {
   })
 }
 
+/**
+ * Changes my display name (PATCH /me takes 1 to 50 characters as `displayName`). The answer is
+ * the whole profile, so the screen shows the new name without asking again.
+ */
+export function useUpdateProfileMutation() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (displayName: string) =>
+      apiClient<User>('/me', { method: 'PATCH', body: JSON.stringify({ displayName }) }),
+    onSuccess: (user) => queryClient.setQueryData(queryKeys.me.profile(), user),
+  })
+}
+
 export function useMySummaryQuery() {
   return useQuery({
     queryKey: queryKeys.me.summary(),

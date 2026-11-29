@@ -916,6 +916,19 @@ export const ja = {
       line: 'LINEでログイン中',
       demo: 'ゲストでログイン中',
     },
+    // Changing my display name: the pencil beside the name and the small form it opens.
+    profile: {
+      editName: '名前を編集',
+      nameLabel: '名前（50文字まで）',
+      save: '保存する',
+      saving: '保存中…',
+      cancel: 'キャンセル',
+      // Keys are API error codes of PATCH /me, plus UNKNOWN (network, server and every other error).
+      errors: {
+        VALIDATION_ERROR: '名前は1〜50文字で入力してください。',
+        UNKNOWN: '保存できませんでした。もう一度お試しください。',
+      },
+    },
     stats: {
       verified: '参加',
       complete: '完走',
