@@ -40,11 +40,11 @@ let queue: AnalyticsEvent[] = []
 let timer: ReturnType<typeof setTimeout> | undefined
 let listening = false
 
-const JST_OFFSET_MS = 9 * 60 * 60 * 1000
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000
 
 /** Now as ISO 8601 in Seoul time, e.g. "2026-11-29T10:00:03+09:00" (the API rule for times). */
 function nowSeoulIso() {
-  return `${new Date(Date.now() + JST_OFFSET_MS).toISOString().slice(0, 19)}+09:00`
+  return `${new Date(Date.now() + KST_OFFSET_MS).toISOString().slice(0, 19)}+09:00`
 }
 
 function takeBatches() {
