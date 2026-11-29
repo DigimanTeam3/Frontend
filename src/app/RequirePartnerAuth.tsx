@@ -3,7 +3,7 @@ import { paths } from '@/shared/lib/paths'
 import { usePartnerAuthStore } from '@/shared/stores/partnerAuthStore'
 
 // Wraps partner pages that need the partner login (S23–S25). Logged-out partners go to
-// /partner/login and come back here afterwards. Uses the partner login, not the app user's.
+// /admin/login and come back here afterwards. Uses the partner login, not the app user's.
 export function RequirePartnerAuth() {
   const isLoggedIn = usePartnerAuthStore((state) => state.accessToken !== null)
   const endedBy = usePartnerAuthStore((state) => state.endedBy)

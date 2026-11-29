@@ -8,7 +8,7 @@ import { ReportHeader } from '@/features/partner-report/components/ReportHeader'
 import { SummaryCards } from '@/features/partner-report/components/SummaryCards'
 import { rangeQuery, useRangeOption } from '@/features/partner-report/lib/period'
 
-// S25: totals of every event of an organization and a per-event comparison (/partner/org).
+// S25: totals of every event of an organization and a per-event comparison (/admin/org).
 export function OrgStatsScreen() {
   const copy = ja.partnerReport
   const [option, setOption] = useRangeOption()

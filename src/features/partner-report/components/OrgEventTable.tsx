@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { ja } from '@/shared/i18n/ja'
+import { paths } from '@/shared/lib/paths'
 import { formatNumber, formatRate, rate } from '@/features/partner-report/lib/numbers'
 import type { RangeOption } from '@/features/partner-report/lib/period'
 import type { OrgEventRow } from '@/features/partner-report/types'
@@ -59,7 +60,7 @@ export function OrgEventTable({ rows, option }: OrgEventTableProps) {
                       className="sticky left-0 z-[1] w-[132px] max-w-[132px] bg-surface py-3 pr-3 pl-4 align-top font-normal"
                     >
                       <Link
-                        to={`/partner/events/${row.event.id}${search}`}
+                        to={`${paths.partnerEvent(row.event.id)}${search}`}
                         className="line-clamp-2 text-[13px] leading-snug font-bold text-ink underline decoration-line underline-offset-4"
                       >
                         {row.event.titleJa ?? row.event.title}

@@ -22,11 +22,11 @@ export const paths = {
     redirect ? `/consent?redirect=${encodeURIComponent(redirect)}` : '/consent',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
   // Partner web (S22–S26)
-  partnerHome: () => '/partner',
-  partnerLogin: () => '/partner/login',
-  partnerEvent: (eventId: number) => `/partner/events/${eventId}`,
-  partnerOrg: () => '/partner/org',
-  partnerApply: () => '/partner/apply',
+  partnerHome: () => '/admin',
+  partnerLogin: () => '/admin/login',
+  partnerEvent: (eventId: number) => `/admin/events/${eventId}`,
+  partnerOrg: () => '/admin/org',
+  partnerApply: () => '/admin/apply',
 }
 
 /** Number in a route param ("12" → 12), or null when it is not a positive whole number. */

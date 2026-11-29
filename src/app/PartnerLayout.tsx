@@ -12,7 +12,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink'
   }`
 
-// Frame of the partner web (/partner/*, S22–S26) for event organizers. Unlike the app's RootLayout
+// Frame of the partner web (/admin/*, S22–S26) for event organizers. Unlike the app's RootLayout
 // it has no tab bar and is laid out for wide screens first, but still fits a phone.
 export function PartnerLayout() {
   const partner = usePartnerAuthStore((state) => state.partner)

@@ -12,7 +12,7 @@ import { ReportHeader } from '@/features/partner-report/components/ReportHeader'
 import { SummaryCards } from '@/features/partner-report/components/SummaryCards'
 import { rangeQuery, seoulToday, useRangeOption } from '@/features/partner-report/lib/period'
 
-// S24: verified visit report of one event (/partner/events/:eventId).
+// S24: verified visit report of one event (/admin/events/:eventId).
 export function EventReportScreen() {
   const copy = ja.partnerReport
   const eventId = Number(useParams().eventId)

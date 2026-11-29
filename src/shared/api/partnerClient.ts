@@ -34,7 +34,7 @@ export async function partnerApiClient<T>(path: string, init: RequestInit = {}):
 
   const response = await fetch(`${BASE_URL}${path}`, { ...init, headers })
   if (!response.ok) {
-    // Our token was rejected: RequirePartnerAuth then sends the screen to /partner/login.
+    // Our token was rejected: RequirePartnerAuth then sends the screen to /admin/login.
     // Skip if the partner has logged in again with a new token in the meantime.
     if (response.status === 401 && token && usePartnerAuthStore.getState().accessToken === token) {
       logoutPartner('expired')
