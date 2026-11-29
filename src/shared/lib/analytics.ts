@@ -19,11 +19,8 @@ const MAX_BATCH = 50
 /** `VITE_ANALYTICS=off` turns recording off. */
 export const analyticsEnabled = import.meta.env.VITE_ANALYTICS !== 'off'
 
-/**
- * Only the sponsored (brand) events are recorded once C11 (#132) adds `sponsored` to events.
- * Until then every event is recorded. Flip this to true when the field is there.
- */
-const SPONSORED_ONLY = false
+/** Only the sponsored (brand) events are recorded (`sponsored` from C11, #132). */
+const SPONSORED_ONLY = true
 
 /** The part of an event this file reads. */
 export interface TrackableEvent {
