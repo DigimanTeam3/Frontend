@@ -41,6 +41,8 @@ export interface EventDetail extends EventSummary {
   howToJoinJa: string | null
   description: string
   descriptionJa: string | null
+  /** S21: brand that runs this event (link to /brands/:brandId). Null or left out otherwise. */
+  brandId?: number | null
 }
 
 /** One item of GET /api/events: the summary plus the distance from the position sent (issue #13). */
