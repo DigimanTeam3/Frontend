@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { TicketTitle } from '@/features/events/components/ticket/TicketTitle'
 import { PaperGrain, Perforation, PunchHole } from '@/features/events/components/ticket/ticketParts'
@@ -70,6 +70,13 @@ export function EventTicket({ event }: EventTicketProps) {
   const kind = ticketCategory(event)
   const color = TICKET_COLORS[kind]
   const [ref, seen] = useSeenOnce<HTMLAnchorElement>(0.6)
+  // The title motion plays only on the cards of the first screen. Cards reached by scrolling
+  // (and the next pages) show the Japanese title at once, so reading the list is not slowed down.
+  const [onFirstScreen, setOnFirstScreen] = useState(true)
+  useLayoutEffect(() => {
+    const top = ref.current?.getBoundingClientRect().top
+    if (top !== undefined && top >= window.innerHeight) setOnFirstScreen(false)
+  }, [ref])
   const venue = preferJa(event.venueNameJa, event.venueName)
 
   return (
@@ -103,6 +110,7 @@ export function EventTicket({ event }: EventTicketProps) {
           title={event.title}
           titleJa={event.titleJa}
           visible={seen}
+          animate={onFirstScreen}
         />
 
         <dl className="mt-auto flex items-start gap-[18px] pr-1">
