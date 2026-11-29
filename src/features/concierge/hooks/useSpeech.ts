@@ -6,10 +6,16 @@ export function isSpeechSupported() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window
 }
 
-/** How long a chunk may keep us waiting, once it is its turn, before the browser voice takes over. */
-const SERVER_CHUNK_WAIT_MS = 4000
+/**
+ * How long a chunk may keep us waiting, once it is its turn, before the browser voice takes over.
+ * A sentence the server has not read before takes 2–3 s, more on a phone network.
+ */
+const SERVER_CHUNK_WAIT_MS = 8000
 /** Speech requests in flight at once. More slow each other down (measured: 3.1 s instead of 2.0 s). */
 const SERVER_MAX_IN_FLIGHT = 3
+
+/** Why the browser voice took over: no audio in time (or the request failed), play refused, play error. */
+type FallbackReason = 'no-audio' | 'play-rejected' | 'audio-error'
 
 /** Text to read, and the index of the reply part it belongs to. */
 interface Piece {
@@ -77,7 +83,9 @@ export function useSpeech() {
     if (audio) {
       audio.onended = null
       audio.onerror = null
-      audio.pause()
+      // The silent clip of prime() is left to end by itself: pausing it right after the tap that
+      // started it can cancel the unlock on iPhone Safari.
+      if (audio.src !== SILENT_CLIP) audio.pause()
     }
     urlsRef.current.forEach((url) => URL.revokeObjectURL(url))
     urlsRef.current = []
@@ -158,8 +166,9 @@ export function useSpeech() {
       startMore()
 
       // The browser voice reads from chunk i: the rest of its part, then the following parts.
-      const fallBack = (i: number) => {
+      const fallBack = (i: number, reason: FallbackReason) => {
         if (runRef.current !== run || switched) return
+        if (import.meta.env.DEV) console.warn(`[voice] browser voice from chunk ${i}: ${reason}`)
         switched = true
         stopServerVoice()
         const { part } = chunks[i]
@@ -185,7 +194,7 @@ export function useSpeech() {
         try {
           blob = await within(clipFor(i), SERVER_CHUNK_WAIT_MS)
         } catch {
-          fallBack(i)
+          fallBack(i, 'no-audio')
           return
         }
         if (runRef.current !== run || switched) return
@@ -195,12 +204,12 @@ export function useSpeech() {
         audio.onended = () => {
           if (runRef.current === run) void playChunk(i + 1)
         }
-        audio.onerror = () => fallBack(i)
+        audio.onerror = () => fallBack(i, 'audio-error')
         audio.src = url
         try {
           await audio.play()
         } catch {
-          fallBack(i)
+          fallBack(i, 'play-rejected')
           return
         }
         if (runRef.current === run && !switched) setPart(chunks[i].part)
