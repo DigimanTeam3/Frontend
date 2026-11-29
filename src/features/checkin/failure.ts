@@ -7,7 +7,7 @@ import type { JourneyEvent } from '@/shared/types/eventBrief'
 
 // Used only while the event does not carry `verificationRadius` (the mock events of the event
 // screens, until S05 lands).
-const DEFAULT_RADIUS_M = 300
+const DEFAULT_RADIUS_M = 700
 
 /** How far from the venue the check-in passes, in meters. The server judges; this is for the texts. */
 export function venueRadiusM(event: JourneyEvent) {
