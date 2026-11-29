@@ -103,6 +103,8 @@ export const ja = {
   },
   // Event ticket card (S02 home). English codes are printed decoration, hidden from screen readers.
   ticket: {
+    // Chip on a ticket of an event I joined: how far I am with it.
+    visit: { joined: '参加予定', verified: '改札済み', completed: '完走' },
     categoryCode: {
       festival: 'FESTIVAL',
       exhibition: 'EXHIBIT',
@@ -170,6 +172,13 @@ export const ja = {
     performance: '公演',
   },
   eventDetail: {
+    // Box under the info ticket: what the missions of this event ask for.
+    missionPreview: {
+      title: (count: number) => `改札後のミッション（${count}つ）`,
+      photo: (count: number) => `写真 ${count}`,
+      text: (count: number) => `ひとこと ${count}`,
+      body: '写真はアルバムからも選べます。すべて終えると、ポラロイド風の思い出カードができます。',
+    },
     back: '戻る',
     share: '共有',
     linkCopied: 'リンクをコピーしました。',
@@ -483,6 +492,7 @@ export const ja = {
     meet: '集合',
     place: '集合場所',
     seats: '座席',
+    seatsHint: '席は募集人数分です。名前の入った席は、参加が決まった人です。',
     seatEmpty: '空席',
     you: 'あなた',
     members: (count: number, capacity: number) => `参加予定 ${count}/${capacity}人`,
@@ -606,7 +616,9 @@ export const ja = {
     },
     // A category this app does not know yet.
     otherCategory: 'イベント',
-    number: (monthDay: string, serial: string) => `No.${monthDay}-${serial}`,
+    // "入場 No.0042": the entry number of this visit. The day is on the ticket as DATE, so it is
+    // no longer part of the number (testers read "1129-0042" as a code they could not place).
+    number: (_monthDay: string, serial: string) => `入場 No.${serial}`,
     venueLabel: 'VENUE',
     dateLabel: 'DATE',
     date: (month: string, day: string, weekday: string) => `${month}.${day} ${weekday}`,
@@ -629,6 +641,16 @@ export const ja = {
       stepRadius: (radiusM: number) => `会場から ${radiusM}m 以内で確認`,
       stepTear: '切符を切り取って参加バッジ獲得',
       start: '位置情報を許可して確認',
+      // The box under the steps: a look at where the phone thinks I am, and the way to the venue.
+      lookTitle: '改札の前に、現在地を確かめられます',
+      lookStart: '現在地を確かめる',
+      looking: '確認中…',
+      lookResult: (distance: string, accuracyM: number) =>
+        `会場まで 約${distance} ・ 精度 ±${accuracyM}m`,
+      lookInside: '改札できる範囲にいます。',
+      lookOutside: (radiusM: number) => `会場から ${radiusM}m 以内に入ると改札できます。`,
+      lookFailed: '現在地を取得できませんでした。位置情報の設定をご確認ください。',
+      venueMap: '会場への行き方',
       httpsNote: 'HTTPSで接続しているときだけ使えます。',
     },
     checking: '確認中…',
@@ -738,6 +760,13 @@ export const ja = {
       action: 'イベントの詳細へ',
     },
     viewCard: '思い出カードを見る',
+    // Button under the list: opens the first mission I have not done.
+    nextMission: '次のミッションへ',
+    // Link under the list: back to the event list (this screen has no tab bar).
+    otherEvents: 'ほかのイベントを見る',
+    // What a mission asks for, shown after its status in the row: "未完了 · 写真".
+    kind: { photo: '写真', text: 'ひとこと' },
+    statusWithKind: (status: string, kind: string) => `${status} · ${kind}`,
     submittedToast: 'ミッションを提出しました。',
   },
   // Mission submission (S12: src/features/mission/MissionSubmitScreen.tsx).
@@ -747,6 +776,10 @@ export const ja = {
     number: (position: number) => `MISSION ${String(position).padStart(2, '0')}`,
     photoLabel: '写真',
     photoHelp: '1枚 · 自動で小さくして送ります。',
+    // The phone's picker offers the camera and the album: said for a phone without a camera.
+    photoAlbumHelp: 'カメラが使えないときは、アルバムの写真も選べます。',
+    // Above the submit button.
+    finalNote: '提出すると、あとから変更できません。',
     textLabel: 'ひとこと',
     counter: (length: number, max: number) => `${length} / ${max}`,
     submit: '提出する',
@@ -788,6 +821,11 @@ export const ja = {
     metaBeforeVenue: (date: string) => `${date} ・ `,
     number: (cardId: number) => `No.${String(cardId).padStart(3, '0')}`,
   },
+  // The small English lines on the two badge stickers (src/shared/ui/BadgeSticker.tsx).
+  badgeStickerCaption: {
+    participation: { top: 'ADMITTED', bottom: 'GATE' },
+    complete: { top: '', bottom: 'COMPLETE' },
+  },
   // Label on the round badge sticker (src/shared/ui/BadgeSticker.tsx).
   badgeSticker: {
     participation: '参加',
@@ -827,6 +865,7 @@ export const ja = {
     rearrangeSubtitle: '好きな場所にはってください',
     trayTitle: 'バッジをはる',
     trayHint: 'ドラッグして好きな場所に',
+    resetStickers: '最初の位置に戻す',
     save: 'カードを保存する',
     // While the badge places are being saved on the card, and when that failed.
     saving: '保存中…',
@@ -882,6 +921,14 @@ export const ja = {
     toHome: 'ホームへ',
     // Under the card: opens the sticker arrangement (S13) for this card again.
     rearrangeStickers: 'バッジをはり直す',
+    // Under the card: saves the card image on the device (the share button opens the sheet).
+    saveImage: '画像を保存',
+    // Above the card: the cards beside this one in my collection.
+    otherCards: 'ほかのカード',
+    newerCard: '‹ 新しいカード',
+    olderCard: '前のカード ›',
+    // In the memo form while it is empty: fills in what I wrote for the text mission.
+    useMissionText: 'ミッションのひとことを使う',
     // Under the card: puts another photo on the card.
     changePhoto: '写真を変える',
     photoChanging: '変更中…',
@@ -938,6 +985,8 @@ export const ja = {
       verified: '参加',
       complete: '完走',
       companion: '同行',
+      // Accessible name of a count: it is a button to the list behind it.
+      jump: (label: string, count: number) => `${label} ${count}。一覧を見る`,
     },
     // Keys are API error codes of GET /me and GET /me/summary, plus UNKNOWN (network, server and
     // every other error).
@@ -977,6 +1026,9 @@ export const ja = {
         complete: '完走',
       },
       placeholderMark: '?',
+      // Under the row, for the stamp that was tapped.
+      earnedOn: (date: string) => `${date}に獲得`,
+      toEvent: 'イベントを見る',
     },
     cards: {
       title: '思い出カード',
@@ -992,8 +1044,21 @@ export const ja = {
     menu: {
       participations: '参加したイベント',
       companions: '同行の記録',
+      notifications: 'お知らせ',
       tickets: '予約券',
       logout: 'ログアウト',
+      // Asked after the logout row. The note is for a guest only.
+      logoutConfirm: 'ログアウトしますか？',
+      logoutGuestNote: 'ゲストはログアウトすると、いまのカードやバッジにもう戻れません。',
+      logoutYes: 'ログアウトする',
+      logoutNo: 'やめる',
+    },
+    // The alerts LINE sent me, under the menu row "お知らせ".
+    notifications: {
+      empty: 'お知らせはまだありません。',
+      eventGone: '終了したイベント',
+      meta: (date: string) => `${date}に届きました`,
+      metaWithCondition: (date: string, condition: string) => `${date}に届きました ・ ${condition}`,
     },
     // My companion record under "同行の記録": posts I wrote and posts I joined.
     companions: {
@@ -1010,6 +1075,12 @@ export const ja = {
       verified: '認証済み',
       unverified: '未認証',
       empty: '参加したイベントはまだありません。',
+      // Link under an event: the next step of that visit.
+      next: {
+        checkIn: '到着チェックへ',
+        missions: 'ミッションへ',
+        card: 'カードを見る',
+      },
     },
     bookmarks: {
       title: 'ブックマーク',

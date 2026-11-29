@@ -6,6 +6,7 @@ import { preferJa } from '@/features/events/lib/eventText'
 import { homeCategoryLabel, ticketCategory } from '@/features/events/lib/popup'
 import { ticketDate, ticketNumber } from '@/features/events/lib/ticketText'
 import { FREE_STAMP, TICKET_COLORS } from '@/features/events/lib/ticketStyle'
+import { useMyVisitStatus } from '@/shared/api/myVisits'
 import { ja } from '@/shared/i18n/ja'
 import type { EventSummary } from '@/shared/types/event'
 
@@ -69,6 +70,8 @@ export function EventTicket({ event }: EventTicketProps) {
   const t = ja.ticket
   const kind = ticketCategory(event)
   const color = TICKET_COLORS[kind]
+  // Usability test (11/29): after joining, the home list did not show it. Logged in only.
+  const visit = useMyVisitStatus(event.id)
   const [ref, seen] = useSeenOnce<HTMLAnchorElement>(0.6)
   // The title motion plays only on the cards of the first screen. Cards reached by scrolling
   // (and the next pages) show the Japanese title at once, so reading the list is not slowed down.
@@ -97,12 +100,20 @@ export function EventTicket({ event }: EventTicketProps) {
               {t.categoryCode[kind]}
             </span>
           </p>
-          <span
-            aria-hidden="true"
-            className="ml-auto truncate font-mono text-[9px]/[1.4] tracking-[0.1em] text-ink-muted"
-          >
-            No.{ticketNumber(event)}
-          </span>
+          {visit && (
+            <span className="shrink-0 rounded-full bg-ink px-2 py-0.5 text-[10px]/[1.4] font-bold whitespace-nowrap text-surface">
+              {t.visit[visit]}
+            </span>
+          )}
+          {/* The chip takes the room of the number: both do not fit on a narrow phone. */}
+          {!visit && (
+            <span
+              aria-hidden="true"
+              className="ml-auto truncate font-mono text-[9px]/[1.4] tracking-[0.1em] text-ink-muted"
+            >
+              No.{ticketNumber(event)}
+            </span>
+          )}
         </div>
 
         <TicketTitle
