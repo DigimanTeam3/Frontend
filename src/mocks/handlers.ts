@@ -6,6 +6,7 @@ import { conciergeHandlers } from '@/mocks/conciergeHandlers'
 import { badgeHandlers } from '@/mocks/badgeHandlers'
 import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
+import { favoriteHandlers } from '@/mocks/favoriteHandlers'
 import { missionHandlers } from '@/mocks/missionHandlers'
 import { mypageHandlers } from '@/mocks/mypageHandlers'
 import { ticketHandlers } from '@/mocks/ticketHandlers'
@@ -20,6 +21,7 @@ import {
   mockUser,
 } from '@/mocks/data/auth'
 import { eventDetails, mockEventAreas, toEventSummary } from '@/mocks/data/events'
+import { isFavorite } from '@/mocks/data/favorites'
 import type { DemoLoginRequest, LineLoginRequest, LoginResponse } from '@/shared/types/auth'
 import type {
   ApiErrorBody,
@@ -179,6 +181,7 @@ export const handlers = [
       )
       .map((e) => ({
         ...toEventSummary(e),
+        isFavorite: isFavorite(request, e.id),
         distance: position ? distanceMeters(position, e) : null,
       }))
       .sort((a, b) =>
@@ -196,7 +199,7 @@ export const handlers = [
     }
     return HttpResponse.json(body)
   }),
-  http.get('/api/events/:eventId', async ({ params }) => {
+  http.get('/api/events/:eventId', async ({ params, request }) => {
     await delay(400)
     const eventId = Number(params.eventId)
     if (eventId === MOCK_NETWORK_ERROR_EVENT_ID) return HttpResponse.error()
@@ -205,7 +208,7 @@ export const handlers = [
     }
     const event = eventDetails.find((e) => e.id === eventId)
     return event
-      ? HttpResponse.json(event)
+      ? HttpResponse.json({ ...event, isFavorite: isFavorite(request, eventId) })
       : HttpResponse.json(errorBody('EVENT_NOT_FOUND', `Event ${eventId} not found`), {
           status: 404,
         })
@@ -217,6 +220,7 @@ export const handlers = [
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
+  ...favoriteHandlers,
   ...notificationHandlers,
   ...ticketHandlers,
   ...uploadHandlers,

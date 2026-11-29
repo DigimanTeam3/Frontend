@@ -28,6 +28,8 @@ export interface EventSummary {
 
 /** GET /api/events/{eventId} */
 export interface EventDetail extends EventSummary {
+  /** In my bookmarks (S05 button). Always false when the request carries no valid token. */
+  isFavorite: boolean
   address: string
   addressJa: string | null
   hours: string | null
@@ -43,6 +45,8 @@ export interface EventDetail extends EventSummary {
 
 /** One item of GET /api/events: the summary plus the distance from the position sent (issue #13). */
 export interface EventListItem extends EventSummary {
+  /** In my bookmarks. Always false when the request carries no valid token. */
+  isFavorite: boolean
   /** Meters from `lat`/`lng` of the request; null or left out when no position was sent. */
   distance?: number | null
 }
@@ -53,6 +57,12 @@ export interface EventListResponse {
   page: number
   size: number
   total: number
+}
+
+/** POST and DELETE /api/events/{eventId}/favorite */
+export interface FavoriteResponse {
+  eventId: number
+  isFavorite: boolean
 }
 
 /** Error body for every API. */

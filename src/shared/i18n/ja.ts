@@ -173,6 +173,9 @@ export const ja = {
     back: '戻る',
     share: '共有',
     linkCopied: 'リンクをコピーしました。',
+    bookmark: 'ブックマーク',
+    bookmarkFailed: 'ブックマークできませんでした',
+    unbookmarkFailed: 'ブックマークを外せませんでした',
     status: {
       upcoming: '開催前',
       ongoing: '開催中',
@@ -772,7 +775,7 @@ export const ja = {
   },
   // Polaroid experience card (src/shared/ui/PolaroidCard.tsx), shown by S13, S14 and My Page.
   polaroidCard: {
-    // "2026.11.29", from the parts of the card's eventDate.
+    // "2026.11.29", from the parts of the day the card was made.
     date: (year: string, month: string, day: string) => `${year}.${month}.${day}`,
     // The venue name follows as its own element, so a Korean original can be marked lang="ko".
     metaBeforeVenue: (date: string) => `${date} ・ `,
@@ -977,6 +980,13 @@ export const ja = {
       verified: '認証済み',
       unverified: '未認証',
       empty: '参加したイベントはまだありません。',
+    },
+    bookmarks: {
+      title: 'ブックマーク',
+      empty: {
+        title: 'ブックマークはまだありません',
+        body: 'イベント詳細の右上のボタンで追加できます。',
+      },
     },
   },
   // Saved conditions, reservation tickets (S17: src/features/ticket).

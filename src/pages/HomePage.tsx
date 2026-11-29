@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { useAllEventsQuery, useEventPagesQuery } from '@/features/events/api'
+import { useAllEventsQuery, useEventDetailQuery, useEventPagesQuery } from '@/features/events/api'
 import chevronIcon from '@/features/events/assets/chevron.svg'
 import mapEntryIcon from '@/features/events/assets/map-entry.svg'
 import searchIcon from '@/features/events/assets/search.svg'
 import { EventTicket, EventTicketSkeleton } from '@/features/events/components/ticket/EventTicket'
-import { homeCategoryLabel, isPopup, type HomeCategory } from '@/features/events/lib/popup'
+import {
+  homeCategoryLabel,
+  isPopup,
+  ticketCategory,
+  type HomeCategory,
+} from '@/features/events/lib/popup'
 import { seoulDateString, seoulHeaderDate } from '@/features/events/lib/seoulDate'
 import { useNextPageTrigger } from '@/features/events/lib/useNextPageTrigger'
 import { ja } from '@/shared/i18n/ja'
@@ -14,9 +19,22 @@ import type { EventSummary } from '@/shared/types/event'
 
 const PAGE_SIZE = 10
 const CATEGORIES: HomeCategory[] = ['festival', 'exhibition', 'performance', 'popup']
+/** The KOREC demo event (QA #101): first in every tab that shows its category, while it runs. */
+const PINNED_EVENT_ID = 1
 
 function parseCategory(value: string | null): HomeCategory | undefined {
   return CATEGORIES.find((category) => category === value)
+}
+
+/** The pinned event, if this tab shows it: not over yet, and of the chosen category (or all). */
+function pinnedFor(
+  event: EventSummary | undefined,
+  category: HomeCategory | undefined,
+  today: string,
+) {
+  if (!event || event.endDate.slice(0, 10) < today) return undefined
+  if (category !== undefined && ticketCategory(event) !== category) return undefined
+  return event
 }
 
 // S02 home: tickets you can still go to, soonest first (Figma: Concept 切符 / S02-k4).
@@ -34,6 +52,13 @@ export function HomePage() {
     !split,
   )
   const exhibitions = useAllEventsQuery({ category: 'exhibition', dateFrom: today }, split)
+  // Fetched on its own so it is on top from the first render, wherever the list pages it.
+  // If it cannot be loaded, the list is shown as is.
+  const pinnedQuery = useEventDetailQuery(PINNED_EVENT_ID)
+  const pinned = {
+    event: pinnedFor(pinnedQuery.data, category, today),
+    pending: pinnedQuery.isPending,
+  }
 
   const selectCategory = (next: HomeCategory | undefined) =>
     setSearchParams(next ? { category: next } : {}, { replace: true })
@@ -112,27 +137,40 @@ export function HomePage() {
           key={category}
           query={exhibitions}
           popup={category === 'popup'}
+          pinned={pinned}
           onShowAll={() => selectCategory(undefined)}
         />
       ) : (
-        <PagedList query={paged} category={category} onShowAll={() => selectCategory(undefined)} />
+        <PagedList
+          query={paged}
+          category={category}
+          pinned={pinned}
+          onShowAll={() => selectCategory(undefined)}
+        />
       )}
     </section>
   )
 }
 
+interface Pinned {
+  event: EventSummary | undefined
+  pending: boolean
+}
+
 interface PagedListProps {
   query: ReturnType<typeof useEventPagesQuery>
   category: HomeCategory | undefined
+  pinned: Pinned
   onShowAll: () => void
 }
 
 // All, festival and performance: the server pages the list.
-function PagedList({ query, category, onShowAll }: PagedListProps) {
+function PagedList({ query, category, pinned, onShowAll }: PagedListProps) {
   const { fetchNextPage, hasNextPage, isFetching, isFetchingNextPage, isFetchNextPageError } = query
   return (
     <HomeList
       events={query.data?.pages.flatMap((page) => page.items) ?? []}
+      pinned={pinned}
       pending={query.isPending}
       failed={query.isError}
       onRetry={() => void query.refetch()}
@@ -150,16 +188,18 @@ function PagedList({ query, category, onShowAll }: PagedListProps) {
 interface SplitListProps {
   query: ReturnType<typeof useAllEventsQuery>
   popup: boolean
+  pinned: Pinned
   onShowAll: () => void
 }
 
 // Exhibition and pop-up: every exhibition is loaded at once, then shown ten more at a time.
-function SplitList({ query, popup, onShowAll }: SplitListProps) {
+function SplitList({ query, popup, pinned, onShowAll }: SplitListProps) {
   const [shown, setShown] = useState(PAGE_SIZE)
   const events = (query.data ?? []).filter((event) => isPopup(event) === popup)
   return (
     <HomeList
       events={events.slice(0, shown)}
+      pinned={pinned}
       pending={query.isPending}
       failed={query.isError}
       onRetry={() => void query.refetch()}
@@ -175,6 +215,8 @@ function SplitList({ query, popup, onShowAll }: SplitListProps) {
 
 interface HomeListProps {
   events: EventSummary[]
+  /** Shown first, and not again where the list has it. */
+  pinned: Pinned
   pending: boolean
   /** The list could not be loaded (the first time, or a refetch with nothing shown). */
   failed: boolean
@@ -189,7 +231,8 @@ interface HomeListProps {
 }
 
 function HomeList({
-  events,
+  events: listed,
+  pinned,
   pending,
   failed,
   onRetry,
@@ -201,9 +244,12 @@ function HomeList({
   onLoadMore,
 }: HomeListProps) {
   const t = ja.home
+  const pin = pinned.event
+  const events = pin ? [pin, ...listed.filter((event) => event.id !== pin.id)] : listed
   const sentinelRef = useNextPageTrigger(onLoadMore, canLoadMore, events.length)
 
-  if (pending) {
+  // Waits for the pinned event too, so it does not push the list down after it appears.
+  if (pending || pinned.pending) {
     return (
       <div aria-busy="true" className="flex flex-col gap-4">
         <p className="sr-only">{ja.common.loading}</p>
@@ -214,7 +260,7 @@ function HomeList({
     )
   }
 
-  if (failed && events.length === 0) {
+  if (failed && listed.length === 0) {
     return <State kind="error" className="py-16" onRetry={onRetry} />
   }
 

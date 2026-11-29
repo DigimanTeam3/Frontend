@@ -8,7 +8,15 @@ import { errorResponse } from '@/mocks/utils'
 // "cards" also fails the completion screen (S13): both read GET /me/experience-cards.
 export const MYPAGE_MOCK_KEY = 'digiman.mock.mypage'
 
-export type MyPagePart = 'me' | 'summary' | 'badges' | 'cards' | 'participations' | 'companions'
+export type MyPagePart =
+  | 'me'
+  | 'summary'
+  | 'badges'
+  | 'cards'
+  | 'participations'
+  | 'companions'
+  | 'favorites' // GET /me/favorites (the S15 bookmark section)
+  | 'favorite' // POST and DELETE /events/{eventId}/favorite (the S05 button)
 
 interface MyPageMockOptions {
   fail?: MyPagePart[]
