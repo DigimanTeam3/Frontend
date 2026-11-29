@@ -27,6 +27,7 @@ const BARE_PATHS: string[] = [
 const CLOSE_PATHS = [
   '/events/:eventId/check-in', // S09
   '/events/:eventId/badge', // S10
+  '/consent', // S19: closing without an answer asks again at the next check-in
 ]
 
 // Parent screen for the back button when there is no earlier screen in this app

@@ -753,6 +753,58 @@ export const ja = {
       missions: 'ミッションへ',
     },
   },
+  // Visit stats consent, asked once before the first check-in (S19: src/features/consent).
+  consent: {
+    headline: ['あなたの来場を、', '主催者に届けませんか'],
+    body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。',
+    points: [
+      '数えるのは、どのイベントにいつ来たかの件数だけです',
+      '位置の座標は保存しません',
+      '同意しなくても、到着チェックはこれまでどおりできます',
+    ],
+    laterNote: 'あとから切符入れの「プライバシーと同意」で変えられます。',
+    agree: '同意する',
+    decline: '同意しない',
+    saving: '保存中…',
+    saveError: '保存できませんでした。もう一度お試しください。',
+  },
+  // Privacy and consent settings, opened from the ticket wallet (S20: src/features/consent).
+  privacy: {
+    title: 'プライバシーと同意',
+    consentHeading: '同意の設定',
+    visitStats: {
+      label: '来場数の集計に協力する',
+      body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。位置の座標は保存しません。',
+      status: {
+        agreed: '同意しています',
+        declined: '同意していません',
+        unanswered: 'まだ選んでいません',
+      },
+      // Follows the status on the same line, so it starts with the separator.
+      updatedAt: (date: string) => ` · ${date}に変更`,
+      offNote: 'オフにすると、これからの来場は数えません。到着チェックはこれまでどおりできます。',
+    },
+    saveError: '保存できませんでした。もう一度お試しください。',
+    handlingHeading: '個人情報の取り扱い',
+    handling: [
+      {
+        title: 'LINEのプロフィール',
+        body: '表示名とプロフィール画像を、ログインと切符入れ・同行募集の表示に使います。',
+      },
+      {
+        title: '位置情報',
+        body: '到着チェック、近い順の検索、地図の現在地に使います。到着チェックで送った座標は判定だけに使い、保存しません。',
+      },
+      {
+        title: '来場数の集計',
+        body: '上の設定で同意したときだけ、到着チェックした来場をイベントの来場数として数えます。',
+      },
+      {
+        title: '投稿した内容',
+        body: '同行募集の投稿とコメントは、ほかの利用者にも表示されます。',
+      },
+    ],
+  },
   // Participation badge after the ticket is torn (S10: src/features/badge).
   participationBadge: {
     title: '改札完了',
