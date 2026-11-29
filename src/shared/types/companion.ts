@@ -20,10 +20,16 @@ export interface EventSummary {
   endDate: string
 }
 
-/** Only a display name is shared between users. */
+/**
+ * What users see of each other. The server sends the id and the display name today; the photo
+ * and the self-introduction are proposed to the backend and shown where they arrive.
+ */
 export interface UserSummary {
   id: number
   nickname: string
+  pictureUrl?: string | null
+  /** Self-introduction written on My Page. */
+  bio?: string | null
 }
 
 export interface CompanionPostSummary {

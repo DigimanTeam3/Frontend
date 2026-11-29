@@ -32,7 +32,7 @@ export function NameEditor({ name, onClose }: NameEditorProps) {
       onClose()
       return
     }
-    update.mutate(trimmed, { onSuccess: onClose })
+    update.mutate({ displayName: trimmed }, { onSuccess: onClose })
   }
 
   const errorText = update.isError

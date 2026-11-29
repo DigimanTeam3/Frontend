@@ -15,6 +15,11 @@ const LONG_NICKNAME = 'ゆい'.repeat(12) + '_とても長いニックネーム�
 // The name PATCH /me set in this visit (the mock has one user); null: the seeded name.
 let changedNickname: string | null = null
 const NAME_MAX_LENGTH = 50
+// The self-introduction PATCH /me set in this visit ('' at the start).
+let changedBio = ''
+// The profile photo PATCH /me set in this visit; null: none.
+let changedPicture: string | null = null
+const BIO_MAX_LENGTH = 300
 
 function parsePositiveInt(value: string | null, fallback: number) {
   const number = Number(value)
@@ -33,25 +38,51 @@ export const mypageHandlers = [
       id: userId,
       provider: 'line',
       nickname: changedNickname ?? (mypageLongName() ? LONG_NICKNAME : 'ゆい'),
-      profileImage: null,
+      profileImage: changedPicture,
+      bio: changedBio,
     }
     return HttpResponse.json(user)
   }),
 
-  // Only `displayName` is read: 1 to 50 characters, like the server. A name that contains
-  // "error" fails with a 500, to see the failed save.
+  // `displayName` (1 to 50 characters), `bio` (up to 300) and `pictureUrl` are read; a field
+  // that is not sent stays. A name that contains "error" fails with a 500, to see the failed save.
   http.patch('/api/me', async ({ request }) => {
     await mockDelay()
     const userId = currentUserId(request)
     if (userId === null) return unauthorizedResponse()
-    const body = (await request.json().catch(() => null)) as { displayName?: unknown } | null
+    const body = (await request.json().catch(() => null)) as {
+      displayName?: unknown
+      bio?: unknown
+      pictureUrl?: unknown
+    } | null
     const name = body?.displayName
-    if (typeof name !== 'string' || name.length < 1 || name.length > NAME_MAX_LENGTH) {
+    const bio = body?.bio
+    const picture = body?.pictureUrl
+    if (name === undefined && bio === undefined && picture === undefined) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'nothing to change')
+    }
+    if (
+      name !== undefined &&
+      (typeof name !== 'string' || name.length < 1 || name.length > NAME_MAX_LENGTH)
+    ) {
       return errorResponse(400, 'VALIDATION_ERROR', 'displayName: 1 to 50 characters')
     }
-    if (name.includes('error')) return errorResponse(500, 'INTERNAL_ERROR', 'mock failure')
-    changedNickname = name
-    const user: User = { id: userId, provider: 'line', nickname: name, profileImage: null }
+    if (bio !== undefined && (typeof bio !== 'string' || bio.length > BIO_MAX_LENGTH)) {
+      return errorResponse(400, 'VALIDATION_ERROR', 'bio: up to 300 characters')
+    }
+    if (typeof name === 'string' && name.includes('error')) {
+      return errorResponse(500, 'INTERNAL_ERROR', 'mock failure')
+    }
+    if (typeof name === 'string') changedNickname = name
+    if (typeof bio === 'string') changedBio = bio
+    if (typeof picture === 'string') changedPicture = picture
+    const user: User = {
+      id: userId,
+      provider: 'line',
+      nickname: changedNickname ?? (mypageLongName() ? LONG_NICKNAME : 'ゆい'),
+      profileImage: changedPicture,
+      bio: changedBio,
+    }
     return HttpResponse.json(user)
   }),
 

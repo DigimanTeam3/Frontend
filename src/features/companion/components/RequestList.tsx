@@ -1,4 +1,4 @@
-import { InitialAvatar } from '@/features/companion/components/InitialAvatar'
+import { MemberAvatar } from '@/features/companion/components/MemberAvatar'
 import { ja } from '@/shared/i18n/ja'
 import type { CompanionPostDetail } from '@/shared/types/companion'
 
@@ -29,33 +29,41 @@ export function RequestList({ post, busy, onAccept, onReject }: RequestListProps
           {post.requests.map((request) => (
             <li
               key={request.id}
-              className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3"
+              className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3"
             >
-              <InitialAvatar name={request.user.nickname} size="sm" />
-              <span className="min-w-0 flex-1 truncate font-bold">{request.user.nickname}</span>
-              {request.status === 'REJECTED' ? (
-                <span className="text-xs text-ink-muted">{text.requestRejected}</span>
-              ) : !isOpen ? (
-                <span className="text-xs text-ink-muted">{ja.companion.status[post.status]}</span>
-              ) : (
-                <span className="flex shrink-0 gap-2">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => onReject(request.id)}
-                    className="rounded-lg border border-line px-3 py-2 text-sm disabled:opacity-50"
-                  >
-                    {text.reject}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => onAccept(request.id)}
-                    className="rounded-[10px] bg-primary px-3 py-2 text-sm font-bold text-white disabled:opacity-40"
-                  >
-                    {text.accept}
-                  </button>
-                </span>
+              <div className="flex items-center gap-3">
+                <MemberAvatar user={request.user} size="sm" />
+                <span className="min-w-0 flex-1 truncate font-bold">{request.user.nickname}</span>
+                {request.status === 'REJECTED' ? (
+                  <span className="text-xs text-ink-muted">{text.requestRejected}</span>
+                ) : !isOpen ? (
+                  <span className="text-xs text-ink-muted">{ja.companion.status[post.status]}</span>
+                ) : (
+                  <span className="flex shrink-0 gap-2">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => onReject(request.id)}
+                      className="rounded-lg border border-line px-3 py-2 text-sm disabled:opacity-50"
+                    >
+                      {text.reject}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => onAccept(request.id)}
+                      className="rounded-[10px] bg-primary px-3 py-2 text-sm font-bold text-white disabled:opacity-40"
+                    >
+                      {text.accept}
+                    </button>
+                  </span>
+                )}
+              </div>
+              {/* Who is asking, before the answer: the self-introduction where the server shares it. */}
+              {request.user.bio?.trim() && (
+                <p className="text-[13px] leading-[1.6] break-words whitespace-pre-line text-ink-muted">
+                  {request.user.bio.trim()}
+                </p>
               )}
             </li>
           ))}
