@@ -3,6 +3,7 @@ import { http, HttpResponse } from 'msw/http'
 import { companionHandlers } from '@/mocks/companionHandlers'
 import { companionTalkHandlers } from '@/mocks/companionTalkHandlers'
 import { conciergeHandlers } from '@/mocks/conciergeHandlers'
+import { consentHandlers } from '@/mocks/consentHandlers'
 import { badgeHandlers } from '@/mocks/badgeHandlers'
 import { cardHandlers } from '@/mocks/cardHandlers'
 import { checkinHandlers } from '@/mocks/checkinHandlers'
@@ -220,6 +221,7 @@ export const handlers = [
   ...cardHandlers,
   ...missionHandlers,
   ...mypageHandlers,
+  ...consentHandlers,
   ...favoriteHandlers,
   ...notificationHandlers,
   ...ticketHandlers,
