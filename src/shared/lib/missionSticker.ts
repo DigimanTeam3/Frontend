@@ -1,17 +1,20 @@
 import type { Mission } from '@/shared/types/mission'
 
 /** The stickers a mission can give: one drawing each (src/shared/ui/MissionSticker.tsx). */
-export type MissionStickerKind =
-  | 'photoToday'
-  | 'oneLine'
-  | 'favoriteWork'
-  | 'highlight'
-  | 'photoSpot'
-  | 'recommend'
-  | 'newFind'
-  | 'together'
-  | 'oneWord'
-  | 'newExperience'
+export const MISSION_STICKER_KINDS = [
+  'photoToday',
+  'oneLine',
+  'favoriteWork',
+  'highlight',
+  'photoSpot',
+  'recommend',
+  'newFind',
+  'together',
+  'oneWord',
+  'newExperience',
+] as const
+
+export type MissionStickerKind = (typeof MISSION_STICKER_KINDS)[number]
 
 // TODO(api): a mission carries no key for its kind, only its titles. The server writes the ten
 // kinds with fixed titles (「⭐ おすすめしたいもの」 / "⭐ 추천하고 싶은 것"), so the kind is read from
@@ -43,4 +46,21 @@ export function missionStickerKind(
   )
   if (match) return match[0]
   return mission.verificationMethod === 'photo' ? 'photoToday' : 'oneLine'
+}
+
+/**
+ * The stickers I have from a list of missions: one per kind, in the order of the missions, only
+ * from the missions I submitted.
+ */
+export function earnedMissionStickers(
+  missions: Pick<
+    Mission,
+    'title' | 'titleJa' | 'verificationMethod' | 'mySubmission' | 'sortOrder'
+  >[],
+): MissionStickerKind[] {
+  const kinds = missions
+    .filter((mission) => mission.mySubmission !== null)
+    .toSorted((a, b) => a.sortOrder - b.sortOrder)
+    .map(missionStickerKind)
+  return [...new Set(kinds)]
 }

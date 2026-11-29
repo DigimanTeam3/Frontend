@@ -822,7 +822,13 @@ export const ja = {
       participation: '参加バッジ',
       complete: '完走バッジ',
     },
-    lockedBadge: '写真バッジ（まだ持っていません）',
+    // The same labels for a mission sticker, with the word drawn on it.
+    missionSticker: {
+      name: (label: string) => `ステッカー「${label}」`,
+      place: (label: string) => `ステッカー「${label}」をカードにはる`,
+      used: (label: string) => `ステッカー「${label}」（カードにはってあります）`,
+      remove: (label: string) => `ステッカー「${label}」をはがす`,
+    },
     // Screen reader labels of the sticker controls: a tray badge I can put on the card, a tray
     // badge that is on the card already, and the remove button of a sticker.
     placeBadge: {

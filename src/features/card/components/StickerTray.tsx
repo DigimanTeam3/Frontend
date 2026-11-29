@@ -1,38 +1,39 @@
 import { useRef, type MouseEvent, type PointerEvent } from 'react'
-import { STICKER_TYPES } from '@/shared/lib/stickers'
 import { DRAG_THRESHOLD_PX, type StickerBoard } from '@/features/card/useStickerBoard'
 import { ja } from '@/shared/i18n/ja'
-import type { BadgeType } from '@/shared/types/badge'
-import { BadgeSticker } from '@/shared/ui/BadgeSticker'
+import { placeStickerLabel, usedStickerLabel } from '@/shared/lib/stickerName'
+import { isBadgeType, type StickerType } from '@/shared/lib/stickers'
+import { StickerArt } from '@/shared/ui/StickerFace'
 
 export interface StickerTrayProps {
   board: StickerBoard
 }
 
-// Figma: the tray badges are 39.68px wide.
+// Figma: the tray badges are 39.68px wide. A mission sticker has its white edge inside its box,
+// so it gets a wider box to look as big.
 const TRAY_BADGE = 'w-[39.68px] shrink-0'
+const TRAY_MISSION_STICKER = 'w-[46px] shrink-0'
 // A click this soon after a drag ended is the tail of that drag, not a tap.
 const CLICK_AFTER_DRAG_MS = 400
 
-// Sticker tray under the card (Figma: S13 badge tray): the badges I have, and the photo badge
-// that cannot be earned yet.
+// Sticker tray under the card (Figma: S13 badge tray): the two badges, then the stickers of the
+// missions I did at this event. With mission stickers the title takes the first line and the
+// stickers the next, so four or more of them still fit a narrow phone.
 export function StickerTray({ board }: StickerTrayProps) {
   const { complete: copy } = ja
+  const hasMissionStickers = board.types.some((type) => !isBadgeType(type))
 
   return (
-    <div className="flex items-center gap-2 rounded-[20px] bg-surface px-4 py-2.5">
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+    <div className="flex flex-wrap items-center gap-2 rounded-[20px] bg-surface px-4 py-2.5">
+      <div
+        className={`flex min-w-0 flex-col gap-0.5 ${hasMissionStickers ? 'basis-full' : 'flex-1'}`}
+      >
         <p className="text-[13px] leading-normal font-bold text-ink">{copy.trayTitle}</p>
         <p className="text-[11px] leading-normal text-gate-ink">{copy.trayHint}</p>
       </div>
-      {STICKER_TYPES.map((type) => (
+      {board.types.map((type) => (
         <TrayBadge key={type} type={type} board={board} />
       ))}
-      {/* TODO(api): the photo badge is not in the API (BadgeType has no "photo"), so it stays
-          locked: a picture, not a button. */}
-      <span role="img" aria-label={copy.lockedBadge} className={TRAY_BADGE}>
-        <BadgeSticker kind="photo" locked />
-      </span>
     </div>
   )
 }
@@ -46,8 +47,7 @@ interface TrayDrag {
 
 // A badge I have: tap (or Enter / Space) puts it on the card at its default place, dragging
 // carries it there. While it is on the card it is dimmed and disabled.
-function TrayBadge({ type, board }: { type: BadgeType; board: StickerBoard }) {
-  const { complete: copy } = ja
+function TrayBadge({ type, board }: { type: StickerType; board: StickerBoard }) {
   const used = board.placements.some((placement) => placement.type === type)
   // Dimmed while it is carried too, but not disabled: a disabled button would lose the drag.
   const carried = board.ghost?.type === type
@@ -107,17 +107,17 @@ function TrayBadge({ type, board }: { type: BadgeType; board: StickerBoard }) {
       type="button"
       ref={board.trayButtonRef(type)}
       disabled={used}
-      aria-label={used ? copy.usedBadge[type] : copy.placeBadge[type]}
+      aria-label={used ? usedStickerLabel(type) : placeStickerLabel(type)}
       onClick={handleClick}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
-      className={`${TRAY_BADGE} cursor-grab touch-none rounded-full outline-offset-2 outline-gate transition-opacity select-none focus-visible:outline-2 disabled:cursor-default ${
+      className={`${isBadgeType(type) ? TRAY_BADGE : TRAY_MISSION_STICKER} cursor-grab touch-none rounded-full outline-offset-2 outline-gate transition-opacity select-none focus-visible:outline-2 disabled:cursor-default ${
         used || carried ? 'opacity-35' : ''
       }`}
     >
-      <BadgeSticker kind={type} />
+      <StickerArt type={type} />
     </button>
   )
 }

@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { CardInfo } from '@/features/card/components/CardInfo'
 import { ShareImagePreview } from '@/features/card/components/ShareImagePreview'
 import { CardStickers } from '@/shared/ui/CardStickers'
+import { missionStickersOf, readMissionStickers } from '@/shared/lib/missionStickerPlacements'
 import { detailStickers, fromSavedPlacements } from '@/shared/lib/stickers'
 import { useStickerStore } from '@/shared/stores/stickerStore'
 import { useShareCard } from '@/features/card/useShareCard'
@@ -28,9 +29,13 @@ const ACTION_SIZE = 'h-[54px]! flex-1 text-base!'
 export function CardDetail({ card }: CardDetailProps) {
   const { cardDetail: copy } = ja
   // What was arranged on the completion screen in this session, else what the card keeps, else
-  // the Figma places.
+  // the Figma places. The mission stickers: from this session, else as kept on this device.
   const arranged = useStickerStore((state) => state.placementsByCard[card.id])
-  const stickers = detailStickers(arranged ?? fromSavedPlacements(card.stickerPlacements))
+  const keptMissionStickers = useMemo(() => readMissionStickers(card.id), [card.id])
+  const stickers = detailStickers(
+    arranged ?? fromSavedPlacements(card.stickerPlacements),
+    arranged ? missionStickersOf(arranged) : keptMissionStickers,
+  )
   const [editing, setEditing] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const editButton = useRef<HTMLButtonElement>(null)
