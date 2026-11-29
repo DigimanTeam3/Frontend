@@ -95,6 +95,12 @@ export function useStickerBoard(
     pointAt,
     select: setSelected,
     place,
+    /** Back to the places a new card starts with: the two badges on, the mission stickers off. */
+    reset(placementsAtStart: StickerPlacement[]) {
+      setPlacements(placementsAtStart)
+      setSelected(null)
+      setGhost(null)
+    },
     moveTo(type: StickerType, point: CardPoint) {
       setPlacements((list) => list.map((p) => (p.type === type ? onCard(type, point) : p)))
     },

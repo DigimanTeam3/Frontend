@@ -45,7 +45,16 @@ export function CardInfo({
         </dl>
       )}
       {editing ? (
-        <MemoEditor card={card} onSaved={onMemoSaved} onCancel={onEditCancel} />
+        <MemoEditor
+          card={card}
+          onSaved={onMemoSaved}
+          onCancel={onEditCancel}
+          suggestion={
+            missions?.items.find(
+              (mission) => mission.verificationMethod === 'text' && mission.mySubmission?.text,
+            )?.mySubmission?.text ?? undefined
+          }
+        />
       ) : (
         <div className="flex flex-col gap-1 py-3">
           <div className="flex items-center justify-between gap-3">

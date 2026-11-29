@@ -44,8 +44,8 @@ export const DEFAULT_STICKER_POSITION: Record<BadgeType, { x: number; y: number 
 
 // Figma S13: size and tilt are fixed per badge (no resize, no rotation by the user).
 export const STICKER_LOOK: Record<BadgeType, StickerLook> = {
-  complete: { size: 0.2935, tilt: 10 },
-  participation: { size: 0.271, tilt: 0 },
+  complete: { size: 0.34, tilt: 10 },
+  participation: { size: 0.31, tilt: -6 },
 }
 
 // A mission sticker is drawn in a square with its own white edge, so it takes a little more
@@ -85,8 +85,8 @@ export function defaultStickerPosition(type: StickerType, missionIndex = 0) {
 // server). Complete at the top-right corner, participation hanging off the bottom-right one.
 // The Figma "photo" badge cannot be earned yet and is left out.
 const DETAIL_STICKERS: DrawnSticker[] = [
-  { type: 'complete', x: 0.905, y: 0.045, size: 0.278, tilt: 10 },
-  { type: 'participation', x: 0.918, y: 0.93, size: 0.2576, tilt: -8 },
+  { type: 'complete', x: 0.905, y: 0.045, size: 0.32, tilt: 10 },
+  { type: 'participation', x: 0.918, y: 0.93, size: 0.3, tilt: -8 },
 ]
 
 export function defaultPlacements(): StickerPlacement[] {

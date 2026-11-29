@@ -35,6 +35,8 @@ export function MissionList({ event, data }: MissionListProps) {
   const missions = data.items.toSorted((a, b) => a.sortOrder - b.sortOrder)
   const requiredMissions = missions.filter((mission) => mission.required)
   const allDone = isVerified && requiredCount > 0 && myCompletedRequiredCount >= requiredCount
+  const todo = missions.filter((mission) => mission.mySubmission === null)
+  const nextMission = todo.find((mission) => mission.required) ?? todo[0]
 
   return (
     <>
@@ -77,6 +79,26 @@ export function MissionList({ event, data }: MissionListProps) {
             className={buttonClassName({ variant: 'primary', fullWidth: true })}
           >
             {copy.viewCard}
+          </Link>
+        </div>
+      )}
+      {/* Usability test (11/29): this screen has no tab bar, so the other events were out of
+          reach without closing it. */}
+      <Link
+        to={paths.home()}
+        className={`${allDone || (isVerified && nextMission) ? 'order-last mt-3' : 'mt-auto pt-6'} self-center py-2 text-[13px] leading-normal font-bold text-ink-muted underline underline-offset-4`}
+      >
+        {copy.otherEvents}
+      </Link>
+      {/* One tap to the mission that comes next: the first required one I have not done, else
+          the first optional one. */}
+      {isVerified && !allDone && nextMission && (
+        <div className="mt-auto pt-6">
+          <Link
+            to={paths.missionSubmit(event.id, nextMission.id)}
+            className={buttonClassName({ variant: 'primary', fullWidth: true })}
+          >
+            {copy.nextMission}
           </Link>
         </div>
       )}

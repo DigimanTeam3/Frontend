@@ -1,7 +1,7 @@
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import type { MissionStickerKind } from '@/shared/lib/missionSticker'
-import { MissionSticker } from '@/shared/ui/MissionSticker'
+import type { StickerType } from '@/shared/lib/stickers'
+import { StickerArt } from '@/shared/ui/StickerFace'
 
 // The share image is a canvas, and a mission sticker is an SVG drawn by <MissionSticker>. So the
 // sticker is rendered once off screen, its token classes are turned into plain SVG attributes
@@ -32,11 +32,11 @@ function tokenColor(name: string) {
 }
 
 /** The sticker as SVG text that stands on its own (no classes, colours and fonts written out). */
-function stickerSvgText(kind: MissionStickerKind) {
+function stickerSvgText(kind: StickerType) {
   const holder = document.createElement('div')
   const root = createRoot(holder)
   // Rendered at once, into an element that is not in the page.
-  flushSync(() => root.render(<MissionSticker kind={kind} />))
+  flushSync(() => root.render(<StickerArt type={kind} />))
   const svg = holder.querySelector('svg')
   if (!svg) {
     root.unmount()
@@ -76,7 +76,7 @@ function loadImage(source: string) {
   })
 }
 
-async function stickerPicture(kind: MissionStickerKind) {
+async function stickerPicture(kind: StickerType) {
   const text = stickerSvgText(kind)
   if (!text) return null
   const image = await loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(text)}`)
@@ -101,8 +101,8 @@ async function stickerPicture(kind: MissionStickerKind) {
  * Pictures of the mission stickers, ready to be drawn on a canvas. A sticker whose picture
  * could not be made is missing from the map: the card image goes out without it.
  */
-export async function missionStickerPictures(kinds: MissionStickerKind[]) {
-  const pictures = new Map<MissionStickerKind, HTMLCanvasElement>()
+export async function missionStickerPictures(kinds: StickerType[]) {
+  const pictures = new Map<StickerType, HTMLCanvasElement>()
   for (const kind of new Set(kinds)) {
     let picture: HTMLCanvasElement | null = null
     try {

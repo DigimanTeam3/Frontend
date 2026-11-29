@@ -30,6 +30,8 @@ export function MissionItem({ mission, locked }: MissionItemProps) {
     if (done) statusText = mission.required ? status.done : status.doneOptional
     else statusText = mission.required ? status.todo : status.todoOptional
   }
+  // What the mission asks for (a photo or a few words), so it is known before opening it.
+  const kindText = ja.mission.kind[mission.verificationMethod]
 
   const content = (
     <>
@@ -65,7 +67,7 @@ export function MissionItem({ mission, locked }: MissionItemProps) {
             locked ? 'text-ink-faint' : done ? 'text-gate-ink' : 'text-ink-muted'
           }`}
         >
-          {statusText}
+          {ja.mission.statusWithKind(statusText, kindText)}
         </span>
       </span>
       {!locked && !done && (
