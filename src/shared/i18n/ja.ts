@@ -772,7 +772,7 @@ export const ja = {
   },
   // Polaroid experience card (src/shared/ui/PolaroidCard.tsx), shown by S13, S14 and My Page.
   polaroidCard: {
-    // "2026.11.29", from the parts of the card's eventDate.
+    // "2026.11.29", from the parts of the day the card was made.
     date: (year: string, month: string, day: string) => `${year}.${month}.${day}`,
     // The venue name follows as its own element, so a Korean original can be marked lang="ko".
     metaBeforeVenue: (date: string) => `${date} ・ `,
