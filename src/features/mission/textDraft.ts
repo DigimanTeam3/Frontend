@@ -1,7 +1,11 @@
+import { useAuthStore } from '@/shared/stores/authStore'
+
 // The text of a mission that is being written, kept for this browser tab: leaving the screen (the
 // back button, a look at the event page) and coming back does not lose it. A submitted mission
 // has no draft.
-const key = (missionId: number) => `digiman.mission.draft.${missionId}`
+// Per user: on a shared phone (a demo booth) the next guest in the same tab must not see the text.
+const key = (missionId: number) =>
+  `digiman.mission.draft.${useAuthStore.getState().user?.id ?? 0}.${missionId}`
 
 export function readTextDraft(missionId: number) {
   try {

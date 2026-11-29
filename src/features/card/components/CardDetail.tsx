@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useUpdateCardMutation } from '@/features/card/api'
 import { CardInfo } from '@/features/card/components/CardInfo'
 import { ShareImagePreview } from '@/features/card/components/ShareImagePreview'
@@ -33,6 +33,9 @@ const ACTION_SIZE = 'h-[54px]! flex-1 text-base!'
 // under it (another photo, the sticker arrangement again), the info list with the memo (edited
 // with the pencil in its row), and the actions: home and share.
 export function CardDetail({ card, newerCardId, olderCardId }: CardDetailProps) {
+  // Kept on the links to the other cards: right after a card is made (justMade), going back
+  // from any of them still leads home.
+  const location = useLocation()
   const { cardDetail: copy } = ja
   // What was arranged on the completion screen in this session, else what the card keeps, else
   // the Figma places. The mission stickers: from this session, else as kept on this device.
@@ -102,6 +105,7 @@ export function CardDetail({ card, newerCardId, olderCardId }: CardDetailProps) 
             <Link
               to={paths.cardDetail(newerCardId)}
               replace
+              state={location.state}
               className="-ml-2 px-2 py-2 text-[13px] leading-normal font-bold text-gate-ink"
             >
               {copy.newerCard}
@@ -113,6 +117,7 @@ export function CardDetail({ card, newerCardId, olderCardId }: CardDetailProps) 
             <Link
               to={paths.cardDetail(olderCardId)}
               replace
+              state={location.state}
               className="-mr-2 px-2 py-2 text-[13px] leading-normal font-bold text-gate-ink"
             >
               {copy.olderCard}

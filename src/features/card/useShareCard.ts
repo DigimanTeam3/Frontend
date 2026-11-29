@@ -183,6 +183,10 @@ export function useShareCard(
   const save = () => {
     if (busy.current) return
     busy.current = true
+    // An image that could not be made gets a new try with this tap (as in share).
+    if (buildRef.current?.failed) {
+      buildRef.current = startBuild(JSON.parse(imageKey) as CardImageInput, fileName)
+    }
     setPreparing(true)
     builtFile()
       .then((file) => {
@@ -190,7 +194,7 @@ export function useShareCard(
         setPreviewUrl(URL.createObjectURL(file))
       })
       .catch((error: unknown) => {
-        if (!isAbortError(error)) notify(ja.cardDetail.shareFailed)
+        if (!isAbortError(error)) notify(ja.cardDetail.saveFailed)
       })
       .finally(() => {
         setPreparing(false)
