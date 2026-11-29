@@ -90,6 +90,10 @@ export const queryKeys = {
     all: ['partner'] as const,
     // My events (S23).
     events: () => [...queryKeys.partner.all, 'events'] as const,
+    // S24 event report and S25 organization stats. Range is `{ from, to }` or `{}`.
+    report: (eventId: number, range: object) =>
+      [...queryKeys.partner.all, 'report', eventId, range] as const,
+    org: (range: object) => [...queryKeys.partner.all, 'org', range] as const,
   },
   // My consents (S19 before the first check-in, S20 settings).
   consents: {

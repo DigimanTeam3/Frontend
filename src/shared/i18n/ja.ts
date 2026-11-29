@@ -1199,6 +1199,97 @@ export const ja = {
       },
     },
   },
+  // Partner web: S24 verified visit report and S25 organization stats.
+  partnerReport: {
+    badge: 'PARTNER',
+    reportTitle: '到着認証レポート',
+    orgTitle: '機関の統計',
+    period: {
+      label: '集計期間',
+      all: '全期間',
+      '7d': '直近7日',
+      today: '今日',
+    },
+    updating: '更新中…',
+    eventPeriod: (range: string) => `開催 ${range}`,
+    count: (count: string) => `${count}件`,
+    countUnit: '件',
+    noRate: '—',
+    hero: {
+      label: '到着認証',
+      body: 'GPSで会場への到着が確認された来場数です。',
+      missionLine: (rate: string) => `うちミッションをすべて完了 ${rate}`,
+    },
+    totals: {
+      impressions: '露出',
+      detailViews: '詳細閲覧',
+      verifiedVisits: '到着認証',
+      missionCompletions: 'ミッション完了',
+      eventCount: 'イベント数',
+      jaGuideViews: '日本語案内の表示',
+      conciergeRecommendations: 'AI窓口のおすすめ',
+    },
+    daily: {
+      title: '日別の到着認証',
+      peak: '最多',
+      today: '今日（集計中）',
+      selected: (day: string, count: string) => `${day}　${count}`,
+      detail: (impressions: string, detailViews: string) =>
+        `露出 ${impressions}・詳細閲覧 ${detailViews}`,
+      bar: (day: string, count: string) => `${day} 到着認証 ${count}`,
+    },
+    funnel: {
+      title: '露出から到着まで',
+      lead: '一覧・地図・AI窓口での露出から、会場での到着認証までの流れです。',
+      stepRate: (rate: string) => `次へ ${rate}`,
+    },
+    missions: {
+      title: 'ミッション完了率',
+      lead: '到着認証した来場者のうち、ミッションを終えた割合です。',
+      all: 'すべて完了',
+      none: 'このイベントにはミッションがありません。',
+    },
+    photos: {
+      title: 'ミッション写真',
+      lead: '来場者がミッションで提出した写真です。',
+      empty: 'この期間に提出された写真はまだありません。',
+      alt: (mission: string) => `「${mission}」で提出された写真`,
+      more: (count: number) => `ほか${count}枚を見る`,
+      less: '閉じる',
+    },
+    empty: {
+      title: 'まだデータがありません',
+      body: 'この期間には露出も到着認証もありません。期間を変えてみてください。',
+    },
+    privacy: '数字はすべて件数です。個人を特定できる情報は含みません。',
+    org: {
+      tableTitle: 'イベント別の比較',
+      tableCaption: 'イベント別の露出・到着認証の比較',
+      event: 'イベント',
+      verifyRate: '詳細→認証',
+      empty: 'この期間に開催されたイベントはありません。',
+    },
+    // Keys are API error codes of the two partner report APIs.
+    errors: {
+      EVENT_NOT_FOUND: {
+        title: 'イベントが見つかりません',
+        body: 'URLが間違っている可能性があります。',
+      },
+      FORBIDDEN: {
+        title: '見る権限がありません',
+        body: 'このアカウントで管理しているイベントのレポートだけを見られます。',
+      },
+      ORG_FORBIDDEN: {
+        title: '機関アカウントのみ見られます',
+        body: '機関として登録したアカウントでログインしてください。',
+      },
+      INVALID_PARAMETER: {
+        title: '期間を読み込めませんでした',
+        body: '全期間に戻して、もう一度お試しください。',
+        action: '全期間に戻す',
+      },
+    },
+  },
   // Partner web for event organizers (S22 login, S23 event list, and the shared layout).
   // Other partner screens (S24–S26) keep their own sections.
   partner: {

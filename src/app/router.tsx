@@ -161,7 +161,18 @@ export const router = createBrowserRouter([
             lazy: () =>
               import('@/pages/PartnerEventsPage').then((m) => ({ Component: m.PartnerEventsPage })),
           },
-          // S24 'events/:eventId' and S25 'org' go here.
+          {
+            path: 'events/:eventId', // S24
+            lazy: () =>
+              import('@/pages/partner/EventReportPage').then((m) => ({
+                Component: m.EventReportPage,
+              })),
+          },
+          {
+            path: 'org', // S25
+            lazy: () =>
+              import('@/pages/partner/OrgStatsPage').then((m) => ({ Component: m.OrgStatsPage })),
+          },
         ],
       },
       {
