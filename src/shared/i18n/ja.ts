@@ -672,6 +672,21 @@ export const ja = {
       missions: 'ミッションへ',
     },
   },
+  // Visit stats consent, asked once before the first check-in (S19: src/features/consent).
+  consent: {
+    headline: ['あなたの来場を、', '主催者に届けませんか'],
+    body: '到着チェックした来場を、イベントの来場数として主催者の集計に使います。',
+    points: [
+      '数えるのは、どのイベントにいつ来たかの件数だけです',
+      '位置の座標は保存しません',
+      '同意しなくても、到着チェックはこれまでどおりできます',
+    ],
+    laterNote: 'あとから切符入れの「プライバシーと同意」で変えられます。',
+    agree: '同意する',
+    decline: '同意しない',
+    saving: '保存中…',
+    saveError: '保存できませんでした。もう一度お試しください。',
+  },
   // Participation badge after the ticket is torn (S10: src/features/badge).
   participationBadge: {
     title: '改札完了',

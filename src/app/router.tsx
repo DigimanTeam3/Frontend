@@ -72,6 +72,10 @@ export const router = createBrowserRouter([
             lazy: () => import('@/pages/CheckInPage').then((m) => ({ Component: m.CheckInPage })),
           },
           {
+            path: 'consent', // S19 (asked once before the first check-in)
+            lazy: () => import('@/pages/ConsentPage').then((m) => ({ Component: m.ConsentPage })),
+          },
+          {
             path: 'events/:eventId/badge', // S10
             lazy: () =>
               import('@/pages/ParticipationBadgePage').then((m) => ({

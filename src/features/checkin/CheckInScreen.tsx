@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { Navigate, useNavigate, useParams } from 'react-router'
 import { CheckInFailed } from '@/features/checkin/components/CheckInFailed'
 import { CheckInIntro } from '@/features/checkin/components/CheckInIntro'
 import { CheckInReady } from '@/features/checkin/components/CheckInReady'
 import { venueRadiusM } from '@/features/checkin/failure'
 import { useCheckIn } from '@/features/checkin/useCheckIn'
+import { useVisitStatsConsentGate } from '@/features/consent/useVisitStatsConsentGate'
 import { useJourneyEventQuery, useParticipationQuery } from '@/shared/api/journey'
 import { ja } from '@/shared/i18n/ja'
 import { isEventNotFound } from '@/shared/lib/apiError'
@@ -21,12 +22,18 @@ export function CheckInScreen() {
   const eventId = parseIdParam(useParams().eventId)
   const eventQuery = useJourneyEventQuery(eventId)
   const participationQuery = useParticipationQuery(eventId)
+  // S19 comes first while the visit stats consent has not been answered.
+  const consentGate = useVisitStatsConsentGate()
 
   const event = eventQuery.data
   const participation = participationQuery.data
 
+  if (consentGate.kind === 'ask' && eventId !== null) {
+    return <Navigate to={consentGate.to} replace />
+  }
+
   let content: ReactNode
-  if (event && participation !== undefined) {
+  if (consentGate.kind === 'pass' && event && participation !== undefined) {
     // Checked before the error states: a failed background refetch must not close a check-in
     // that is already on screen.
     content = <CheckInFlow key={event.id} event={event} initialParticipation={participation} />

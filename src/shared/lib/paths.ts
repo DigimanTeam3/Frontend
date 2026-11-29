@@ -15,6 +15,9 @@ export const paths = {
   companionPost: (postId: number) => `/companions/${postId}`,
   me: () => '/me',
   tickets: () => '/me/tickets',
+  /** S19, then back to `redirect` (a path inside this app) once answered. */
+  consent: (redirect?: string) =>
+    redirect ? `/consent?redirect=${encodeURIComponent(redirect)}` : '/consent',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
 }
 
