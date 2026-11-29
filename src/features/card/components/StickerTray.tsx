@@ -2,7 +2,7 @@ import { useRef, type MouseEvent, type PointerEvent } from 'react'
 import { DRAG_THRESHOLD_PX, type StickerBoard } from '@/features/card/useStickerBoard'
 import { ja } from '@/shared/i18n/ja'
 import { placeStickerLabel, usedStickerLabel } from '@/shared/lib/stickerName'
-import { isBadgeType, type StickerType } from '@/shared/lib/stickers'
+import { defaultPlacements, isBadgeType, type StickerType } from '@/shared/lib/stickers'
 import { StickerArt } from '@/shared/ui/StickerFace'
 
 export interface StickerTrayProps {
@@ -11,7 +11,7 @@ export interface StickerTrayProps {
 
 // Figma: the tray badges are 39.68px wide. A mission sticker has its white edge inside its box,
 // so it gets a wider box to look as big.
-const TRAY_BADGE = 'w-[39.68px] shrink-0'
+const TRAY_BADGE = 'w-[46px] shrink-0'
 const TRAY_MISSION_STICKER = 'w-[46px] shrink-0'
 // A click this soon after a drag ended is the tail of that drag, not a tap.
 const CLICK_AFTER_DRAG_MS = 400
@@ -34,6 +34,14 @@ export function StickerTray({ board }: StickerTrayProps) {
       {board.types.map((type) => (
         <TrayBadge key={type} type={type} board={board} />
       ))}
+      {/* Pushed to the end of its line: the way out of an arrangement that went wrong. */}
+      <button
+        type="button"
+        onClick={() => board.reset(defaultPlacements())}
+        className="-mr-2 ml-auto shrink-0 px-2 py-2 text-xs leading-normal font-bold text-ink-muted underline underline-offset-4"
+      >
+        {copy.resetStickers}
+      </button>
     </div>
   )
 }

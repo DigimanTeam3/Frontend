@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useSubmitMissionMutation } from '@/features/mission/api'
 import { MissionHeader } from '@/features/mission/components/MissionHeader'
+import { clearTextDraft, readTextDraft, saveTextDraft } from '@/features/mission/textDraft'
 import { ja } from '@/shared/i18n/ja'
 import { apiErrorCode, isApiError } from '@/shared/api/errors'
 import { paths } from '@/shared/lib/paths'
@@ -70,7 +71,8 @@ export function MissionSubmitForm({
   const [uploading, setUploading] = useState(false)
   // The uploader keeps its own preview; a new key is the way to empty it from here.
   const [uploaderKey, setUploaderKey] = useState(0)
-  const [text, setText] = useState('')
+  // Starts with what was written before leaving this screen (see textDraft).
+  const [text, setText] = useState(() => readTextDraft(mission.id))
 
   const isPhoto = mission.verificationMethod === 'photo'
   const body = submissionBody(mission, image, text)
@@ -86,6 +88,7 @@ export function MissionSubmitForm({
     if (!body || uploading || submitting) return
     try {
       const result = await submit.mutateAsync({ missionId: mission.id, body })
+      clearTextDraft(mission.id)
       // The server sends the card again with every submission once the required missions are
       // done, so the card alone does not say that this one finished them.
       if (mission.required && result.progress.isAllCompleted) {
@@ -129,6 +132,7 @@ export function MissionSubmitForm({
             disabled={submitting}
           />
           <p className="text-xs leading-normal text-ink-faint">{copy.photoHelp}</p>
+          <p className="text-xs leading-normal text-ink-faint">{copy.photoAlbumHelp}</p>
         </div>
       )}
 
@@ -143,6 +147,7 @@ export function MissionSubmitForm({
             value={text}
             onChange={(event) => {
               setText(event.target.value)
+              saveTextDraft(mission.id, event.target.value)
               clearError()
             }}
             maxLength={TEXT_MAX_LENGTH}
@@ -177,6 +182,8 @@ export function MissionSubmitForm({
             )}
           </div>
         )}
+        {/* A submission cannot be changed afterwards (the API has no edit): said before the tap. */}
+        <p className="text-center text-xs leading-normal text-ink-muted">{copy.finalNote}</p>
         <Button
           type="submit"
           fullWidth

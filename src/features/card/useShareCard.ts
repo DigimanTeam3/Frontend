@@ -63,6 +63,8 @@ function startBuild(input: CardImageInput, fileName: string): ImageBuild {
 
 export interface ShareCard {
   share: () => void
+  /** Saves the image on the device instead of opening the share sheet. */
+  save: () => void
   /** The image is being made: the share button shows its busy label. */
   preparing: boolean
   /**
@@ -176,5 +178,25 @@ export function useShareCard(
       })
   }
 
-  return { share, preparing, previewUrl, closePreview: () => setPreviewUrl(null) }
+  // The image as a file on the device. Where a download is ignored (in-app browsers), the image
+  // is also shown so it can be saved by hand.
+  const save = () => {
+    if (busy.current) return
+    busy.current = true
+    setPreparing(true)
+    builtFile()
+      .then((file) => {
+        downloadFile(file)
+        setPreviewUrl(URL.createObjectURL(file))
+      })
+      .catch((error: unknown) => {
+        if (!isAbortError(error)) notify(ja.cardDetail.shareFailed)
+      })
+      .finally(() => {
+        setPreparing(false)
+        busy.current = false
+      })
+  }
+
+  return { share, save, preparing, previewUrl, closePreview: () => setPreviewUrl(null) }
 }

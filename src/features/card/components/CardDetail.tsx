@@ -20,6 +20,9 @@ import { Toast } from '@/shared/ui/Toast'
 
 export interface CardDetailProps {
   card: ExperienceCard
+  /** The cards beside this one in my collection (newer / older), when there are any. */
+  newerCardId?: number
+  olderCardId?: number
 }
 
 // Figma S14 draws the action buttons 54px high with 16px text. The `!` makes these win over the
@@ -29,7 +32,7 @@ const ACTION_SIZE = 'h-[54px]! flex-1 text-base!'
 // The loaded screen (Figma: S14 カード詳細): the saved card with its stickers, the two buttons
 // under it (another photo, the sticker arrangement again), the info list with the memo (edited
 // with the pencil in its row), and the actions: home and share.
-export function CardDetail({ card }: CardDetailProps) {
+export function CardDetail({ card, newerCardId, olderCardId }: CardDetailProps) {
   const { cardDetail: copy } = ja
   // What was arranged on the completion screen in this session, else what the card keeps, else
   // the Figma places. The mission stickers: from this session, else as kept on this device.
@@ -43,7 +46,11 @@ export function CardDetail({ card }: CardDetailProps) {
   const [toast, setToast] = useState<string | null>(null)
   const editButton = useRef<HTMLButtonElement>(null)
   const shareButton = useRef<HTMLButtonElement>(null)
-  const { share, preparing, previewUrl, closePreview } = useShareCard(card, stickers, setToast)
+  const { share, save, preparing, previewUrl, closePreview } = useShareCard(
+    card,
+    stickers,
+    setToast,
+  )
   // Another photo for the card: picked, shrunk and uploaded like a mission photo, then set on
   // the card. Until both steps are done the card keeps its photo.
   const photoInput = useRef<HTMLInputElement>(null)
@@ -88,6 +95,31 @@ export function CardDetail({ card }: CardDetailProps) {
       {/* Stretched over the page padding and clipped there: a sticker arranged at the very edge
           of the card would reach past the screen and make the page scroll sideways. The padding
           is the layout's gutter token, or the 16px of the layout that has no token yet. */}
+      {(newerCardId !== undefined || olderCardId !== undefined) && (
+        // My collection, one card at a time. `replace`: going back still leaves the cards.
+        <nav aria-label={copy.otherCards} className="flex items-center justify-between pt-2">
+          {newerCardId !== undefined ? (
+            <Link
+              to={paths.cardDetail(newerCardId)}
+              replace
+              className="-ml-2 px-2 py-2 text-[13px] leading-normal font-bold text-gate-ink"
+            >
+              {copy.newerCard}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {olderCardId !== undefined && (
+            <Link
+              to={paths.cardDetail(olderCardId)}
+              replace
+              className="-mr-2 px-2 py-2 text-[13px] leading-normal font-bold text-gate-ink"
+            >
+              {copy.olderCard}
+            </Link>
+          )}
+        </nav>
+      )}
       <div className="-mx-[var(--spacing-gutter,16px)] overflow-x-clip px-[var(--spacing-gutter,16px)] pt-6">
         <div className="mx-auto w-full max-w-[310px]">
           <PolaroidCard {...polaroidCardText(card)}>
@@ -132,6 +164,14 @@ export function CardDetail({ card }: CardDetailProps) {
         >
           {copy.rearrangeStickers}
         </Link>
+        <button
+          type="button"
+          disabled={editing || preparing}
+          onClick={save}
+          className={buttonClassName({ variant: 'accentOutline', size: 'sm', shape: 'pill' })}
+        >
+          {copy.saveImage}
+        </button>
       </div>
       {photoFailed && (
         <p
