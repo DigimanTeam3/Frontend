@@ -117,4 +117,32 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+
+  // Partner web for event organizers (S22–S26). Outside RootLayout: no tab bar, wide-screen layout,
+  // and its own login (partnerAuthStore), separate from the app user's.
+  {
+    path: 'partner',
+    lazy: () => import('@/app/PartnerLayout').then((m) => ({ Component: m.PartnerLayout })),
+    hydrateFallbackElement: <p className="p-4 text-ink-muted">{ja.common.loading}</p>,
+    children: [
+      // No partner login needed
+      // S26 'apply' goes here.
+
+      // Partner login needed
+      {
+        lazy: () =>
+          import('@/app/RequirePartnerAuth').then((m) => ({ Component: m.RequirePartnerAuth })),
+        children: [
+          // S24 'events/:eventId' and S25 'org' go here.
+        ],
+      },
+      {
+        path: '*',
+        lazy: () =>
+          import('@/features/partner/components/PartnerNotFound').then((m) => ({
+            Component: m.PartnerNotFound,
+          })),
+      },
+    ],
+  },
 ])

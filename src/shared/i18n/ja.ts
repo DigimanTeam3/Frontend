@@ -1037,4 +1037,21 @@ export const ja = {
       },
     },
   },
+  // Partner web for event organizers (S22 login, S23 event list, and the shared layout).
+  // Other partner screens (S24–S26) keep their own sections.
+  partner: {
+    brand: 'DigiMan',
+    brandSub: 'パートナー',
+    nav: {
+      label: 'パートナーメニュー',
+      events: 'イベント一覧',
+      org: '機関の統計',
+    },
+    logout: 'ログアウト',
+    notFound: {
+      title: 'ページが見つかりません',
+      body: 'アドレスが正しいか、もう一度ご確認ください。',
+      back: 'イベント一覧へ',
+    },
+  },
 } as const
