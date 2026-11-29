@@ -1,7 +1,9 @@
 import { Marker } from '@vis.gl/react-maplibre'
 import { homeCategoryLabel, ticketCategory, type HomeCategory } from '@/features/events/lib/popup'
 import { preferJa } from '@/shared/lib/eventText'
+import { ja } from '@/shared/i18n/ja'
 import type { EventSummary } from '@/shared/types/event'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 // Category print colors from Figma kippu/* (祭り festival, 展示 exhibit, 公演 stage), and the
 // gate pink for pop-up stores.
@@ -35,7 +37,11 @@ export interface EventPinProps {
 export function EventPin({ event, selected = false, onSelect }: EventPinProps) {
   const title = preferJa(event.titleJa, event.title)
   const kind = ticketCategory(event)
-  const label = `${homeCategoryLabel(kind)} ${title}`
+  const category = homeCategoryLabel(kind)
+  // The pin is read by its aria-label alone, so 「広告」 goes into the name.
+  const label = event.sponsored
+    ? `${ja.sponsored.spoken} ${category} ${title}`
+    : `${category} ${title}`
   const tag = (
     <>
       <span
@@ -47,8 +53,9 @@ export function EventPin({ event, selected = false, onSelect }: EventPinProps) {
         <span
           className={`px-1.5 py-0.5 font-mincho text-[11px] leading-[1.5] font-bold ${CATEGORY_TEXT[kind]}`}
         >
-          {homeCategoryLabel(kind)}
+          {category}
         </span>
+        {event.sponsored && <SponsoredLabel className="mr-1 self-center" />}
         {selected && (
           <span className="max-w-[140px] truncate border-l border-dashed border-line px-1.5 py-0.5 text-[11px] leading-[1.5] font-bold text-ink">
             {title}

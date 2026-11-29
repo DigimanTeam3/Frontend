@@ -20,6 +20,9 @@ export const eventDetails: MockEventDetail[] = [
     imageUrl: null,
     isFree: true,
     companionCount: 3,
+    sponsored: true,
+    sponsorName: '서울관광재단',
+    sponsorNameJa: 'ソウル観光財団',
     address: '서울 종로구 세종대로 175',
     addressJa: '鍾路区 世宗大路 175',
     hours: '매일 17:00 – 23:00',
@@ -338,6 +341,9 @@ export const eventDetails: MockEventDetail[] = [
     imageUrl: null,
     isFree: true,
     companionCount: 0,
+    sponsored: true,
+    sponsorName: '말랑마켓',
+    sponsorNameJa: 'マルランマーケット',
     address: '서울 마포구 양화로 188',
     addressJa: '麻浦区 楊花路 188',
     hours: '11:00 – 21:00',
@@ -370,6 +376,9 @@ export function toEventSummary(event: MockEventDetail): EventSummary {
     isFree: event.isFree,
     companionCount: event.companionCount,
     source: event.source ?? null,
+    sponsored: event.sponsored ?? false,
+    sponsorName: event.sponsorName ?? null,
+    sponsorNameJa: event.sponsorNameJa ?? null,
   }
 }
 

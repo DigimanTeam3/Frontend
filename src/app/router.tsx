@@ -47,6 +47,13 @@ export const router = createBrowserRouter([
         path: 'concierge', // S16
         lazy: () => import('@/pages/ConciergePage').then((m) => ({ Component: m.ConciergePage })),
       },
+      {
+        path: 'partner/apply', // S26 plans and inquiry for partners
+        lazy: () =>
+          import('@/pages/partner/PartnerApplyPage').then((m) => ({
+            Component: m.PartnerApplyPage,
+          })),
+      },
 
       // Login needed
       {
@@ -74,6 +81,10 @@ export const router = createBrowserRouter([
           {
             path: 'events/:eventId/check-in', // S09
             lazy: () => import('@/pages/CheckInPage').then((m) => ({ Component: m.CheckInPage })),
+          },
+          {
+            path: 'consent', // S19 (asked once before the first check-in)
+            lazy: () => import('@/pages/ConsentPage').then((m) => ({ Component: m.ConsentPage })),
           },
           {
             path: 'events/:eventId/badge', // S10
@@ -108,6 +119,10 @@ export const router = createBrowserRouter([
           {
             path: 'me/tickets', // S17
             lazy: () => import('@/pages/TicketsPage').then((m) => ({ Component: m.TicketsPage })),
+          },
+          {
+            path: 'me/privacy', // S20
+            lazy: () => import('@/pages/PrivacyPage').then((m) => ({ Component: m.PrivacyPage })),
           },
           {
             path: 'notifications/:notificationId', // S18 (link in the LINE message)
