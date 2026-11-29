@@ -118,7 +118,12 @@ export const handlers = [
     const response: LoginResponse = {
       accessToken: MOCK_ACCESS_TOKEN,
       expiresAt: toJstIso(new Date(Date.now() + MOCK_TOKEN_LIFETIME_MS)),
-      user: { id: 2, displayName: body?.displayName || MOCK_GUEST_NAME, pictureUrl: null },
+      user: {
+        id: 2,
+        displayName: body?.displayName || MOCK_GUEST_NAME,
+        pictureUrl: null,
+        avatarEmoji: null,
+      },
     }
     return HttpResponse.json(response, { status: 201 })
   }),

@@ -1,10 +1,12 @@
 import { useId, useState, type ChangeEvent } from 'react'
 import { useUpdateProfileMutation } from '@/features/mypage/api'
 import { BioEditor } from '@/features/mypage/components/BioEditor'
+import { EmojiPicker } from '@/features/mypage/components/EmojiPicker'
 import { NameEditor } from '@/features/mypage/components/NameEditor'
 import { uploadImage } from '@/shared/api/uploadImage'
 import { ja } from '@/shared/i18n/ja'
 import type { User } from '@/shared/types/me'
+import { EmojiAvatar } from '@/shared/ui/EmojiAvatar'
 import { PenIcon } from '@/shared/ui/icons/PenIcon'
 
 export interface ProfileBlockProps {
@@ -23,6 +25,11 @@ export function ProfileBlock({ user }: ProfileBlockProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   const photo = user.profileImage && user.profileImage !== failedUrl ? user.profileImage : null
   const initial = Array.from(user.nickname.trim())[0] ?? ''
+  // An emoji instead of a photo: drawn before the photo. Missing in the answer: none.
+  const emoji = user.avatarEmoji || null
+  const [pickingEmoji, setPickingEmoji] = useState(false)
+  // Back from the picker: the focus returns to its button.
+  const [emojiCameBack, setEmojiCameBack] = useState(false)
   // Another profile photo: picked from the phone, uploaded, then saved on the profile.
   const photoInputId = useId()
   const update = useUpdateProfileMutation()
@@ -38,7 +45,8 @@ export function ProfileBlock({ user }: ProfileBlockProps) {
     setPhotoFailed(false)
     try {
       const image = await uploadImage(file)
-      await update.mutateAsync({ pictureUrl: image.url })
+      // A new photo takes the emoji off, or the emoji would still cover it.
+      await update.mutateAsync({ pictureUrl: image.url, ...(emoji ? { avatarEmoji: null } : {}) })
     } catch {
       setPhotoFailed(true)
     } finally {
@@ -56,7 +64,9 @@ export function ProfileBlock({ user }: ProfileBlockProps) {
           className={`relative shrink-0 rounded-full outline-offset-2 outline-gate has-focus-visible:outline-2 ${photoBusy ? 'opacity-60' : ''}`}
         >
           <span className="flex size-[72px] items-center justify-center overflow-hidden rounded-full bg-exhibit-soft text-[22px] leading-[1.4] font-bold text-exhibit">
-            {photo ? (
+            {emoji ? (
+              <EmojiAvatar emoji={emoji} className="size-full text-[40px]" />
+            ) : photo ? (
               <img
                 src={photo}
                 alt=""
@@ -125,6 +135,26 @@ export function ProfileBlock({ user }: ProfileBlockProps) {
         <p role="alert" className="text-[13px] leading-[1.6] text-danger">
           {ja.myPage.profile.photoFailed}
         </p>
+      )}
+      {/* An emoji instead of a photo: picked from a fixed set, and taken off again, here. */}
+      {pickingEmoji ? (
+        <EmojiPicker
+          emoji={emoji}
+          onClose={() => {
+            setEmojiCameBack(true)
+            setPickingEmoji(false)
+          }}
+        />
+      ) : (
+        <button
+          type="button"
+          autoFocus={emojiCameBack}
+          disabled={photoBusy}
+          onClick={() => setPickingEmoji(true)}
+          className="-my-1.5 flex min-h-11 items-center self-start text-[13px] leading-[1.6] text-ink-muted underline underline-offset-2 disabled:opacity-50"
+        >
+          {emoji ? ja.myPage.profile.emojiChange : ja.myPage.profile.emojiAdd}
+        </button>
       )}
       {/* My self-introduction (what I like), under the name: written and changed here. */}
       {editingBio ? (

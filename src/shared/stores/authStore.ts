@@ -27,6 +27,7 @@ function toUser(value: unknown): AuthUser | null {
     id: user.id,
     displayName: user.displayName,
     pictureUrl: typeof user.pictureUrl === 'string' ? user.pictureUrl : null,
+    avatarEmoji: typeof user.avatarEmoji === 'string' ? user.avatarEmoji : null,
   }
 }
 

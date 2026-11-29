@@ -15,4 +15,5 @@ export const mockUser: AuthUser = {
   id: 1,
   displayName: 'さくら',
   pictureUrl: null,
+  avatarEmoji: null,
 }

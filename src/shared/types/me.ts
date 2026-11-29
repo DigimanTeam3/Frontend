@@ -8,6 +8,8 @@ export interface User {
   provider: 'line' | 'demo'
   nickname: string
   profileImage: string | null
+  /** The emoji chosen instead of a photo; null or missing: none. */
+  avatarEmoji?: string | null
   /** Self-introduction ('' when there is none). */
   bio?: string
 }

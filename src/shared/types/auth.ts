@@ -3,6 +3,8 @@ export interface AuthUser {
   id: number
   displayName: string
   pictureUrl: string | null
+  /** The emoji chosen instead of a photo; null or missing: none. */
+  avatarEmoji?: string | null
 }
 
 export interface LineLoginRequest {
