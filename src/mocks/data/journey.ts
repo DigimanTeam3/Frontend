@@ -113,7 +113,7 @@ export const journeyEvents: JourneyEvent[] = [
     // Position and radius of the backend demo seed (demo-korec-shinchon-2026).
     lat: 37.5582,
     lng: 126.937,
-    verificationRadius: 500,
+    verificationRadius: 700,
     imageUrl: null,
   },
   {
