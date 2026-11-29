@@ -4,7 +4,7 @@ import { State } from '@/shared/ui/State'
 
 const t = ja.partner.notFound
 
-// Unknown /partner/* address. Stays inside the partner frame instead of the app's 404.
+// Unknown /admin/* address. Stays inside the partner frame instead of the app's 404.
 export function PartnerNotFound() {
   return (
     <State

@@ -1,4 +1,5 @@
 import { ApiError, parseRetryAfter } from '@/shared/api/errors'
+import { isPartnerDemo } from '@/shared/api/partnerDemo'
 import { queryClient } from '@/shared/api/queryClient'
 import { queryKeys } from '@/shared/api/queryKeys'
 import {
@@ -25,6 +26,11 @@ export async function partnerApiClient<T>(path: string, init: RequestInit = {}):
     logoutPartner('expired')
     throw new ApiError(401, JSON.stringify({ code: 'UNAUTHORIZED', message: 'login expired' }))
   }
+  // Guest view (S22 「ゲストで見る」): sample numbers in the app, nothing goes to the server.
+  if (isPartnerDemo(token)) {
+    const { answerPartnerDemo } = await import('@/shared/api/partnerDemoData')
+    return answerPartnerDemo<T>(path, init)
+  }
 
   const headers = new Headers(init.headers)
   if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
@@ -34,7 +40,7 @@ export async function partnerApiClient<T>(path: string, init: RequestInit = {}):
 
   const response = await fetch(`${BASE_URL}${path}`, { ...init, headers })
   if (!response.ok) {
-    // Our token was rejected: RequirePartnerAuth then sends the screen to /partner/login.
+    // Our token was rejected: RequirePartnerAuth then sends the screen to /admin/login.
     // Skip if the partner has logged in again with a new token in the meantime.
     if (response.status === 401 && token && usePartnerAuthStore.getState().accessToken === token) {
       logoutPartner('expired')

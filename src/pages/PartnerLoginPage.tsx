@@ -8,7 +8,7 @@ import { usePartnerAuthStore } from '@/shared/stores/partnerAuthStore'
 
 const t = ja.partner.login
 
-// S22 partner login. /partner/login?redirect=<partner path> comes back there after login.
+// S22 partner login. /admin/login?redirect=<partner path> comes back there after login.
 export function PartnerLoginPage() {
   const [searchParams] = useSearchParams()
   const isLoggedIn = usePartnerAuthStore((state) => state.accessToken !== null)

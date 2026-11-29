@@ -68,6 +68,7 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
   // Set before mutate: a fast double click lands before isPending is on screen.
   const sending = useRef(false)
   const locked = secondsLeft > 0
+  const [openingDemo, setOpeningDemo] = useState(false)
 
   const focusField = (field: Field) => (field === 'email' ? emailRef : passwordRef).current?.focus()
 
@@ -118,6 +119,23 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
         },
       },
     )
+  }
+
+  // Guest view: the sample session is loaded on demand, so its data stays out of the login page.
+  const openDemo = async () => {
+    if (isPending || sending.current) return
+    sending.current = true
+    setOpeningDemo(true)
+    setFormError(null)
+    try {
+      const { partnerDemoSession } = await import('@/shared/api/partnerDemoData')
+      onLoggedIn(partnerDemoSession())
+    } catch (error) {
+      setFormError(isNetworkError(error) ? ja.common.offline : ja.common.error)
+    } finally {
+      sending.current = false
+      setOpeningDemo(false)
+    }
   }
 
   const message = locked
@@ -212,9 +230,38 @@ export function PartnerLoginForm({ notice, onLoggedIn }: PartnerLoginFormProps) 
         )}
       </div>
 
-      <Button type="submit" fullWidth disabled={isPending || locked} className="mt-1">
+      <Button
+        type="submit"
+        fullWidth
+        disabled={isPending || locked || openingDemo}
+        className="mt-1"
+      >
         {isPending ? t.submitting : t.submit}
       </Button>
+
+      <div className="flex items-center gap-3 text-[12px] text-ink-muted" aria-hidden="true">
+        <span className="h-px flex-1 bg-line" />
+        {t.or}
+        <span className="h-px flex-1 bg-line" />
+      </div>
+      <div className="flex flex-col gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          fullWidth
+          disabled={isPending || openingDemo}
+          onClick={() => void openDemo()}
+          aria-describedby={`${id}-demo-hint`}
+        >
+          {openingDemo ? t.demoOpening : t.demo}
+        </Button>
+        <p
+          id={`${id}-demo-hint`}
+          className="text-center text-[12px] leading-relaxed text-ink-muted"
+        >
+          {t.demoHint}
+        </p>
+      </div>
     </form>
   )
 }

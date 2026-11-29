@@ -133,7 +133,7 @@ export const router = createBrowserRouter([
   // Partner web for event organizers (S22–S26). Outside RootLayout: no tab bar, wide-screen layout,
   // and its own login (partnerAuthStore), separate from the app user's.
   {
-    path: 'partner',
+    path: 'admin',
     lazy: () => import('@/app/PartnerLayout').then((m) => ({ Component: m.PartnerLayout })),
     hydrateFallbackElement: <p className="p-4 text-ink-muted">{ja.common.loading}</p>,
     children: [

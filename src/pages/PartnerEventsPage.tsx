@@ -8,7 +8,7 @@ import { State } from '@/shared/ui/State'
 
 const t = ja.partner.events
 
-// S23 partner event list (/partner): totals, then one row per event → S24 report.
+// S23 partner event list (/admin): totals, then one row per event → S24 report.
 export function PartnerEventsPage() {
   const partner = usePartnerAuthStore((state) => state.partner)
   const { data: events, dataUpdatedAt, isPending, isError, refetch } = usePartnerEventsQuery()
