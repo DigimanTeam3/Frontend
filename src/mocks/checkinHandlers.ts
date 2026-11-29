@@ -35,7 +35,7 @@ import type { VerifyRequest, VerifyResult } from '@/shared/types/participation'
 // (OUT_OF_RANGE), event 3 has not started (EVENT_NOT_STARTED), and checking in twice answers
 // ALREADY_VERIFIED (event 5 is seeded as checked in, so it shows this one from the start).
 
-const DEFAULT_RADIUS_M = 300
+const DEFAULT_RADIUS_M = 700
 const MAX_ACCURACY_M = 200
 
 const NETWORK_ERROR_EVENT_ID = 9001
