@@ -71,6 +71,12 @@ export const queryKeys = {
     all: ['tickets'] as const,
     list: () => [...queryKeys.tickets.all, 'list'] as const,
   },
+  // Brand page (S21). signedIn is part of the key: `events[].isFavorite` differs after login.
+  brands: {
+    all: ['brands'] as const,
+    detail: (brandId: number, signedIn: boolean) =>
+      [...queryKeys.brands.all, 'detail', brandId, signedIn] as const,
+  },
   // The page a LINE alert opens (S18).
   notifications: {
     all: ['notifications'] as const,

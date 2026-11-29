@@ -16,6 +16,7 @@ export const paths = {
   me: () => '/me',
   tickets: () => '/me/tickets',
   notification: (notificationId: number) => `/notifications/${notificationId}`,
+  brand: (brandId: number) => `/brands/${brandId}`,
 }
 
 /** Number in a route param ("12" → 12), or null when it is not a positive whole number. */
