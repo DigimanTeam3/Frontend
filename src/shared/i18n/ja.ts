@@ -640,6 +640,12 @@ export const ja = {
     message: 'ページが見つかりません。',
     backHome: 'ホームに戻る',
   },
+  // PR label on events a brand or organization runs (C11: src/shared/ui/SponsoredLabel.tsx).
+  sponsored: {
+    mark: 'PR',
+    spoken: '広告',
+    by: (name: string) => `提供：${name}`,
+  },
   // Shared loading / empty / error block (C9: src/shared/ui/State.tsx).
   state: {
     errorTitle: '読み込めませんでした',

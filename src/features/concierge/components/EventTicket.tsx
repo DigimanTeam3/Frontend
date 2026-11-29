@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { serial, ticketPeriod } from '@/features/concierge/lib/format'
 import { ja } from '@/shared/i18n/ja'
 import type { ConciergeEventCategory, ConciergeRecommendation } from '@/shared/types/concierge'
+import { SponsoredLabel } from '@/shared/ui/SponsoredLabel'
 
 const t = ja.concierge.ticket
 
@@ -46,6 +47,7 @@ export function EventTicket({ recommendation, revealDelay }: EventTicketProps) {
               <span className="font-mono text-[9px] font-semibold tracking-[0.16em]">
                 {category.code}
               </span>
+              {event.sponsored && <SponsoredLabel className="ml-0.5" />}
             </p>
             <p className="font-mono text-[10px] tracking-[0.08em] text-ink-muted">
               {serial(event.id)}
