@@ -32,13 +32,16 @@ function useSeenOnce<T extends Element>(threshold: number) {
   return [ref, seen] as const
 }
 
-function Field({ label, value, spoken, muted = false, grow = false }: FieldProps) {
+function Field({ label, value, spoken, lang, muted = false, grow = false }: FieldProps) {
   return (
     <div className={`flex flex-col gap-px leading-[1.4] ${grow ? 'min-w-0 flex-1' : 'shrink-0'}`}>
       <dt aria-hidden="true" className="font-mono text-[8px] tracking-[0.14em] text-ink-muted">
         {label}
       </dt>
-      <dd className={`truncate text-xs font-medium ${muted ? 'text-ink-faint' : 'text-ink'}`}>
+      <dd
+        lang={lang}
+        className={`truncate text-xs font-medium ${muted ? 'text-ink-faint' : 'text-ink'}`}
+      >
         {spoken ? (
           <>
             <span aria-hidden="true">{value}</span>
@@ -57,6 +60,8 @@ interface FieldProps {
   value: string
   /** Read out instead of `value` (the printed 「¥0」 is read as 「無料」). */
   spoken?: string
+  /** "ko" when `value` is the original text. */
+  lang?: string
   muted?: boolean
   grow?: boolean
 }
@@ -81,6 +86,7 @@ export function EventTicket({ event }: EventTicketProps) {
     if (top !== undefined && top >= window.innerHeight) setOnFirstScreen(false)
   }, [ref])
   const venue = preferJa(event.venueNameJa, event.venueName)
+  const organizer = preferJa(event.organizerJa ?? null, event.organizer ?? null)
 
   return (
     <Link
@@ -124,16 +130,32 @@ export function EventTicket({ event }: EventTicketProps) {
           animate={onFirstScreen}
         />
 
-        <dl className="mt-auto flex items-start gap-[18px] pr-1">
-          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} />
-          <Field label={t.venue} value={venue} grow />
-          <Field
-            label={t.fare}
-            value={event.isFree ? t.fareFree : t.farePaid}
-            spoken={event.isFree ? t.freeStamp : undefined}
-            muted={event.isFree}
-          />
-        </dl>
+        <div className="mt-auto flex flex-col gap-1.5 pr-1">
+          {/* Usability test (11/29): the organizer was hard to notice. It gets a row of its own,
+              because the row below has no room for it on a narrow phone. On a free ticket the
+              name ends before the FREE stamp, which is printed over the right end of this row. */}
+          {organizer && (
+            <dl className={`flex ${event.isFree ? 'pr-8' : ''}`}>
+              <Field
+                label={t.organizer}
+                value={organizer}
+                spoken={t.organizerLabel(organizer)}
+                lang={event.organizerJa ? undefined : 'ko'}
+                grow
+              />
+            </dl>
+          )}
+          <dl className="flex items-start gap-[18px]">
+            <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} />
+            <Field label={t.venue} value={venue} grow />
+            <Field
+              label={t.fare}
+              value={event.isFree ? t.fareFree : t.farePaid}
+              spoken={event.isFree ? t.freeStamp : undefined}
+              muted={event.isFree}
+            />
+          </dl>
+        </div>
       </article>
 
       <Perforation />

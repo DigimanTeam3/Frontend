@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import calendarIcon from '@/features/events/assets/calendar.svg'
+import flagIcon from '@/features/events/assets/flag.svg'
 import peopleIcon from '@/features/events/assets/people.svg'
 import pinIcon from '@/features/events/assets/pin.svg'
 import yenIcon from '@/features/events/assets/yen.svg'
@@ -56,6 +57,7 @@ export function EventInfoTicket({ event, pick }: EventInfoTicketProps) {
   const t = ja.eventDetail
   const hours = pick(event.hoursJa, event.hours)
   const fee = event.isFree ? t.free : (pick(event.feeJa, event.fee) ?? '—')
+  const organizer = pick(event.organizerJa ?? null, event.organizer ?? null)
 
   return (
     <div className="rounded-[14px] border border-line bg-surface">
@@ -90,6 +92,13 @@ export function EventInfoTicket({ event, pick }: EventInfoTicketProps) {
         main={fee}
         sub={event.reservationRequired ? t.reservationRequired : t.noReservation}
       />
+      {organizer && (
+        <InfoRow
+          icon={flagIcon}
+          label={t.organizer}
+          main={<span lang={organizer === event.organizerJa ? undefined : 'ko'}>{organizer}</span>}
+        />
+      )}
       <InfoRow
         icon={peopleIcon}
         label={t.howToJoin}
