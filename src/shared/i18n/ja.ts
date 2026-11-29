@@ -815,6 +815,9 @@ export const ja = {
     screenName: 'カード生成',
     title: '完走！',
     subtitle: 'カードができました',
+    // The same screen opened from the card detail, to arrange the stickers again.
+    rearrangeTitle: 'はり直す',
+    rearrangeSubtitle: '好きな場所にはってください',
     trayTitle: 'バッジをはる',
     trayHint: 'ドラッグして好きな場所に',
     save: 'カードを保存する',
@@ -870,6 +873,8 @@ export const ja = {
     memoSaved: 'メモを保存しました。',
     // Button beside the share button: leaves the card for the home screen.
     toHome: 'ホームへ',
+    // Under the card: opens the sticker arrangement (S13) for this card again.
+    rearrangeStickers: 'バッジをはり直す',
     // Keys are API error codes of PATCH /experience-cards/{cardId}, plus UNKNOWN (network,
     // server and every other error).
     memoErrors: {

@@ -1,5 +1,5 @@
 import { useState, type PointerEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { useUpdateCardMutation } from '@/features/card/api'
 import { StickerLayer } from '@/features/card/components/StickerLayer'
 import { StickerTray } from '@/features/card/components/StickerTray'
@@ -26,6 +26,9 @@ export interface CardCreatorProps {
 // (see missionStickerPlacements).
 export function CardCreator({ card }: CardCreatorProps) {
   const navigate = useNavigate()
+  // Opened from the card detail (S14) to arrange the stickers again: other heading, and saving
+  // goes back to that screen.
+  const rearranging = (useLocation().state as { rearrange?: unknown } | null)?.rearrange === true
   const { complete: copy } = ja
   const savePlacements = useStickerStore((state) => state.savePlacements)
   const { mutateAsync: updateCard, isPending: saving } = useUpdateCardMutation(card.id)
@@ -57,6 +60,11 @@ export function CardCreator({ card }: CardCreatorProps) {
     setSaveFailed(false)
     try {
       await updateCard({ stickerPlacements: toSavedPlacements(board.placements) })
+      if (rearranging) {
+        // Back to the card detail this screen was opened from: no second copy in the history.
+        void navigate(-1)
+        return
+      }
       // justMade: on the card detail, going back then leads home (see CardDetailScreen).
       void navigate(paths.cardDetail(card.id), { replace: true, state: { justMade: true } })
     } catch {
@@ -67,8 +75,12 @@ export function CardCreator({ card }: CardCreatorProps) {
   return (
     <div className="flex flex-1 flex-col" onPointerDown={handlePointerDown}>
       <div className="mt-4 flex flex-col items-center gap-0.5 text-center">
-        <h1 className="text-[26px] leading-[1.4] font-bold text-ink">{copy.title}</h1>
-        <p className="text-[13px] leading-normal font-medium text-gate-ink">{copy.subtitle}</p>
+        <h1 className="text-[26px] leading-[1.4] font-bold text-ink">
+          {rearranging ? copy.rearrangeTitle : copy.title}
+        </h1>
+        <p className="text-[13px] leading-normal font-medium text-gate-ink">
+          {rearranging ? copy.rearrangeSubtitle : copy.subtitle}
+        </p>
       </div>
 
       {/* Figma stage: the card is 283.5px of the 342px content width. The margin beside it is
