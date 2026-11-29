@@ -882,6 +882,11 @@ export const ja = {
     toHome: 'ホームへ',
     // Under the card: opens the sticker arrangement (S13) for this card again.
     rearrangeStickers: 'バッジをはり直す',
+    // Under the card: puts another photo on the card.
+    changePhoto: '写真を変える',
+    photoChanging: '変更中…',
+    photoChanged: '写真を変えました。',
+    photoFailed: '写真を変えられませんでした。もう一度お試しください。',
     // Keys are API error codes of PATCH /experience-cards/{cardId}, plus UNKNOWN (network,
     // server and every other error).
     memoErrors: {
