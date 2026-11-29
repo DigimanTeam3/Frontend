@@ -32,13 +32,23 @@ function useSeenOnce<T extends Element>(threshold: number) {
   return [ref, seen] as const
 }
 
-function Field({ label, value, spoken, muted = false, grow = false }: FieldProps) {
+// Feedback (11/29): DATE and VENUE were too small to read. They are printed as label rows
+// (label, then value) so the venue gets the whole width and up to two lines.
+function Field({ label, value, spoken, muted = false, row = false }: FieldProps) {
   return (
-    <div className={`flex flex-col gap-px leading-[1.4] ${grow ? 'min-w-0 flex-1' : 'shrink-0'}`}>
-      <dt aria-hidden="true" className="font-mono text-[8px] tracking-[0.14em] text-ink-muted">
+    <div
+      className={
+        row
+          ? 'col-start-1 col-end-3 grid grid-cols-subgrid items-baseline'
+          : 'col-start-3 row-span-2 row-start-1 flex flex-col gap-px self-end'
+      }
+    >
+      <dt aria-hidden="true" className="font-mono text-[9px] tracking-[0.14em] text-ink-muted">
         {label}
       </dt>
-      <dd className={`truncate text-xs font-medium ${muted ? 'text-ink-faint' : 'text-ink'}`}>
+      <dd
+        className={`text-sm/[1.35] font-semibold break-words ${row ? 'line-clamp-2' : 'whitespace-nowrap'} ${muted ? 'text-ink-faint' : 'text-ink'}`}
+      >
         {spoken ? (
           <>
             <span aria-hidden="true">{value}</span>
@@ -58,7 +68,8 @@ interface FieldProps {
   /** Read out instead of `value` (the printed 「¥0」 is read as 「無料」). */
   spoken?: string
   muted?: boolean
-  grow?: boolean
+  /** A label row on the left (DATE, VENUE). Otherwise the FARE column on the right. */
+  row?: boolean
 }
 
 export interface EventTicketProps {
@@ -124,9 +135,9 @@ export function EventTicket({ event }: EventTicketProps) {
           animate={onFirstScreen}
         />
 
-        <dl className="mt-auto flex items-start gap-[18px] pr-1">
-          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} />
-          <Field label={t.venue} value={venue} grow />
+        <dl className="mt-auto grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2.5 gap-y-1 pr-1">
+          <Field label={t.date} value={ticketDate(event.startDate, event.endDate)} row />
+          <Field label={t.venue} value={venue} row />
           <Field
             label={t.fare}
             value={event.isFree ? t.fareFree : t.farePaid}
