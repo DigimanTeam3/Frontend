@@ -10,7 +10,7 @@ export interface ExperienceCard {
   event: EventBrief | null
   eventTitle?: string | null
   eventTitleJa?: string | null
-  /** Day of the check-in as ISO 8601 in Seoul time ("2026-11-26T00:00:00+09:00"), or null. */
+  /** First day of the event as ISO 8601 in Seoul time ("2026-11-26T00:00:00+09:00"), or null. */
   eventDate: string | null
   /** Original (Korean) venue name. */
   venue: string
@@ -28,6 +28,7 @@ export interface ExperienceCard {
    * they were never saved; an empty list when every sticker was taken off.
    */
   stickerPlacements?: StickerPlacement[] | null
+  /** When the card was made (the last required mission was submitted): the day of my visit. */
   createdAt: string
 }
 

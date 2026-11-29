@@ -6,10 +6,11 @@ import type { ExperienceCard } from '@/shared/types/card'
  * The photo is my own one when I added it, else the event picture.
  */
 export function polaroidCardText(card: ExperienceCard) {
-  // eventDate is the Seoul day of the check-in as ISO 8601 ("2026-11-26T00:00:00+09:00"): its
-  // first ten characters are that day, no time zone math needed. A card without it shows the day
-  // it was made.
-  const [year = '', month = '', day = ''] = (card.eventDate ?? card.createdAt)
+  // The card prints the day of my visit: the day it was made (the last required mission is
+  // submitted at the venue). Not eventDate: that is the first day of the event, months back for a
+  // long one. Both are ISO 8601 in Seoul time ("2026-11-29T10:43:00+09:00"), so the first ten
+  // characters are the day, no time zone math needed.
+  const [year = '', month = '', day = ''] = (card.createdAt || card.eventDate || '')
     .slice(0, 10)
     .split('-')
   const titleJa = card.event?.titleJa ?? card.eventTitleJa ?? null
